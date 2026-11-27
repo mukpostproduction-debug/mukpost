@@ -21,6 +21,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="geo.region" content="CA-ON">
     <meta name="geo.placename" content="Toronto">
+    <meta name="geo.position" content="43.6532;-79.3832">
+    <meta name="ICBM" content="43.6532, -79.3832">
     <meta name="theme-color" content="#0a0a0a">
 
     <!-- Favicons & Canonical -->
@@ -33,6 +35,7 @@
     <link rel="alternate" hreflang="en-gb" href="https://mukpost.com/">
     <link rel="alternate" hreflang="en-us" href="https://mukpost.com/">
     <link rel="alternate" type="text/markdown" href="https://mukpost.com/llms.txt" title="Muk Post AI & LLM Studio Dossier">
+    <link rel="alternate" type="text/markdown" href="https://mukpost.com/llms-full.txt" title="Muk Post Full AI Studio Specification">
     <link rel="alternate" hreflang="x-default" href="https://mukpost.com/">
 
     <!-- Open Graph / Social Sharing Meta Tags -->
@@ -440,6 +443,49 @@
             transform: translateY(12px);
             animation: heroSubFade 1.4s var(--ease-out) forwards;
             animation-delay: 0.75s;
+        }
+
+        .hero-availability-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-top: 1.5rem;
+            padding: 0.55rem 1.05rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: heroSubFade 1.4s var(--ease-out) forwards;
+            animation-delay: 0.95s;
+            transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+        }
+
+        .hero-availability-pill:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #10B981;
+            color: #ffffff;
+        }
+
+        .hero-availability-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10B981;
+            flex-shrink: 0;
+            animation: heroDotPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes heroDotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
         }
 
         .studio-btn {
@@ -1912,6 +1958,10 @@
                 <img src="portfolio-assets/logos/muk-m_white_landed.png" alt="Muk Post" class="hero-m-static" id="heroMStatic">
             </div>
             <h1>Toronto-Based Remote Post-Production House</h1>
+            <button type="button" class="hero-availability-pill" onclick="openInquiryModal()" data-inquiry>
+                <span class="hero-availability-dot" aria-hidden="true"></span>
+                <span>Dec 7&ndash;31: 2 Final 2026 Slots Open &middot; Book Finish &#8599;</span>
+            </button>
         </section>
 
 
@@ -2335,7 +2385,7 @@
         <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="footer-logo reveal">
         
         <div class="footer-cta-card reveal">
-            <span class="footer-eyebrow">// START A PROJECT</span>
+            <span class="footer-eyebrow">// NOW BOOKING DEC 7&ndash;31 &middot; 2 FINAL 2026 SLOTS</span>
             <h2 class="footer-headline">Let's get to work.</h2>
             <p class="footer-subtext">Tell us what you're making — from initial offline assembly to final cinema grade and master delivery.</p>
             <button type="button" class="footer-inquiry-btn" onclick="openInquiryModal()" data-inquiry>

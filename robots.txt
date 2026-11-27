@@ -1,3 +1,7 @@
+# Muk Post — Production Crawl, Search & AI Discovery Policy
+# https://mukpost.com/
+# AI Studio Dossiers: https://mukpost.com/llms.txt | https://mukpost.com/llms-full.txt | https://mukpost.com/ai.txt
+
 User-agent: *
 Allow: /
 Disallow: /client-delivery-portal/
@@ -9,7 +13,20 @@ Disallow: /balence.html
 Disallow: /youtube.html
 Disallow: /delivery/
 
-# Explicitly allow AI Search & Recommendation Crawlers (ChatGPT, Gemini, Claude, Perplexity, Bing)
+# Explicitly allow Search Engines, AI Search & LLM Assistants
+# (ChatGPT, Gemini, Claude, Perplexity, Apple Intelligence, Meta AI, Bing Copilot, DuckDuckGo)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -19,25 +36,46 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: bingbot
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://mukpost.com/sitemap.xml

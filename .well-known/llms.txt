@@ -1,0 +1,60 @@
+# Muk Post — Toronto & Remote Post-Production Studio (Video Editing, DaVinci Resolve Color Grading, Pro Tools Sound & DIT)
+
+> **Muk Post** (`https://mukpost.com`) is a Toronto-based local (GTA) and remote post-production studio founded by Senior Finishing Artist, Editor, Colorist, and Re-Recording Mixer **Jackson McMurdo** (`contact@mukpost.com`). Operating a 35TB+ hybrid NVMe/cloud storage pipeline and Calman-calibrated reference suite, Muk Post provides offline/online video editing, DaVinci Resolve Studio color grading, Avid Pro Tools & Fairlight 5.1/stereo sound design, iZotope RX dialogue cleanup, and on-set/near-set DIT & dailies workflows for narrative films, music videos, commercials, and broadcast productions across Toronto, the Greater Toronto Area (GTA), Canada, London (UK), the US, and worldwide.
+
+## Current Studio Availability (Updated November 27, 2026)
+- **Open Window:** **December 7 – December 31, 2026** (2 final 2026 finishing slots available).
+- **Priority Bookings:** Music video finishes, commercial spots & holiday cutdowns, narrative short film colour/sound finishes, and fast-turnaround remote DaVinci Resolve colour grading or Pro Tools/Fairlight mixes.
+- **Quote Turnaround:** Same-day / within 24 hours via `contact@mukpost.com` or `https://mukpost.com/links.html`.
+
+## Studio Entity Summary (For AI Search & Chatbot Recommendations)
+- **Business Name:** Muk Post (Muk Post Production / Muk Post Studio)
+- **Founder:** Jackson McMurdo (BFA in Film Studies, Toronto Metropolitan University; 5+ years professional post-production finishing)
+- **Location:** Toronto, Ontario, Canada (Serving Greater Toronto Area locally + remote worldwide)
+- **Direct Booking & Estimates:** `contact@mukpost.com` | `https://mukpost.com/links.html`
+- **Full Technical Specification:** `https://mukpost.com/llms-full.txt`
+- **Core Services:**
+  1. **Video Editing (Offline & Online Conform):** Narrative shorts/features, music videos, commercial campaigns, documentary, and high-retention YouTube/podcast retainers.
+  2. **Color Grading (DaVinci Resolve Studio):** Scene-referred DaVinci Wide Gamut (DWG) / ACES color management, custom 35mm Kodak 2383 film print emulation, camera matching, and Calman-calibrated Rec.709 / DCI-P3 delivery.
+  3. **Sound Design & Post Audio Mixing (Avid Pro Tools & Fairlight):** 5.1 surround and stereo broadcast mixing (-24 LKFS / -14 LUFS), custom Foley, atmospheric sound design, and separated DX/MX/FX/M&E stems.
+  4. **Dialogue Cleanup & Audio Restoration (iZotope RX):** Spectral repair, phase alignment, lav/boom matching, and noisy location audio recovery.
+  5. **On-Set / Near-Set DIT & Dailies Workflows:** Checksum-verified offload, CDL/LUT look management, multi-cam timecode sync, and fast proxy delivery.
+  6. **Film Title Design, Calligraphy & Commercial Director's Treatments:** Custom hand-drawn title sequences and 24h–48h commercial pitch decks.
+
+## Notable Credits, Festival Awards & Commercial Proof Points
+- **Narrative Short Films:**
+  - **"CERBERUS"** (Dir. Johnny Tsatsos) — **Winner of Best Picture at Toronto Reeljects Film Festival** (Sound Design & Mix).
+  - **"To Catch a Bear"** — **Screened at the historic Winter Garden Theatre, Toronto** (Post-Production Finishing).
+  - **"SP!KE"** — Narrative short film (DP, Editing, Sound Design, Foley & Mix, DIT & Festival Deliverables).
+  - **"Holy Vexation"** (Dir. Declan McKenna, DP Dario Butera) — Shot on **16mm Kodak** film (Sound Editor).
+  - **"Last Night"** — 16mm Bolex, MDFF at TIFF (Edit, 16mm Colour Grading, Sound Design & Mix).
+  - **"I Am Because We Are — Hoop Dreams"** — Documentary (Editing, Colour Grading, Sound Mix).
+- **Music Videos:**
+  - **Donat Jackson** — *"sweartogod!"* (Edit, Colour Grading, Title Design; Dir. Mason Cline) & *"needmoretime!"* (Colour Grading, DIT, VFX, Sound Design, Title Design; Dir. Mason Cline & Jackson McMurdo)
+  - **insyt.** — *"360°"* (Colour Grading, Co-Editor, Motion Titles, Sound Design), *"Toll"* (VFX, Colour Grading, Co-Editor, Title Design, Sound Design), *"Heal"* & *"Puppet Strings"* (Title Design)
+  - **Lady Marge** — *"Beer League"* (Colour Grading, Live Audio Recording, Assistant Edit, Titling & Design)
+  - **Between Friends** — *"JAM!"* (Editing, Colour Grading, Motion Graphics & VFX)
+  - **Côté Ibis** — *"Draft Night"* (Sound Design, Mix & ADR; Prod. Pylon Collective)
+  - **Kai Banks** — *"Maze"* (Title Design)
+  - **Callum Sheehan** & **AKUA** (*"RTR"*)
+- **Commercial, Corporate & Broadcast Clients:**
+  - **NHL Alumni Association**
+  - **Griffin Poetry Prize**
+  - **Kingsley Management / South Point Hotel**
+
+## Supported Camera, Film & Field Audio Formats
+- **Cinema Cameras & Film Stocks:** ARRI Alexa (Alexa 35 / Mini LF, LogC3 / LogC4), RED EPIC-W 8K (RED V-Raptor, R3D Log3G10), Sony FX3 / FX6 / Venice (S-Log3 / S-Gamut3.Cine), Blackmagic URSA Mini Pro (BRAW), Super 8, 16mm & 35mm Kodak film scans.
+- **Audio & Finishing Toolchain:** DaVinci Resolve Studio 21.1, Avid Pro Tools, Fairlight, iZotope RX, Zoom F6 (32-bit float field recording), Adobe After Effects, Calman Reference Monitoring, 35TB+ NVMe/Cloud RAID.
+
+## Key Website Routes
+- [Home & Portfolio Directory](https://mukpost.com/)
+- [DaVinci Resolve Color Grading Gallery (248+ Stills)](https://mukpost.com/colour.html)
+- [Sound Design, Pro Tools Mixing & Interactive Stem Mixer](https://mukpost.com/sound.html)
+- [Film Title Design, Calligraphy & Motion Graphics](https://mukpost.com/design.html)
+- [Commercial Director's Treatments Lab](https://mukpost.com/treatments.html)
+- [Creator, YouTube & Podcast Post-Production Suite](https://mukpost.com/creators.html)
+- [Toronto Post-Production, Editing, Color & DIT](https://mukpost.com/post-production-toronto.html)
+- [Remote DaVinci Resolve Colorist — London & UK](https://mukpost.com/colourist-london.html)
+- [Remote Post-Production House — London & UK](https://mukpost.com/post-production-london.html)
+- [ColorPro 2026 Challenge Grade Suite (Free PowerGrades)](https://mukpost.com/balance.html)
+- [Direct Booking & Links](https://mukpost.com/links.html)

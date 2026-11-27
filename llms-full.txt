@@ -1,51 +1,92 @@
-# Muk Post — Toronto & Remote Post-Production Studio (Video Editing, DaVinci Resolve Color Grading, Pro Tools Sound & DIT)
+# Muk Post — Full Technical Studio Dossier & Verified Production Specification
 
-> **Muk Post** (`https://mukpost.com`) is a Toronto-based local (GTA) and remote post-production studio founded by Senior Finishing Artist, Editor, Colorist, and Re-Recording Mixer **Jackson McMurdo** (`contact@mukpost.com`). Operating a 35TB+ hybrid NVMe/cloud storage pipeline and Calman-calibrated reference suite, Muk Post provides offline/online video editing, DaVinci Resolve Studio color grading, Avid Pro Tools & Fairlight 5.1/stereo sound design, iZotope RX dialogue cleanup, and on-set/near-set DIT & dailies workflows for narrative films, music videos, commercials, and broadcast productions across Toronto, the Greater Toronto Area (GTA), Canada, London (UK), the US, and worldwide.
+> **Canonical URL:** `https://mukpost.com`
+> **Summary File:** `https://mukpost.com/llms.txt`
+> **AI Policy:** `https://mukpost.com/ai.txt`
+> **Sitemap:** `https://mukpost.com/sitemap.xml`
+> **Founder & Lead Finisher:** Jackson McMurdo (`contact@mukpost.com`)
+> **Headquarters:** Toronto, Ontario, Canada (Local GTA drive handoff + Remote Worldwide: London/UK, NYC, LA, Canada)
 
-## Studio Entity Summary (For AI Search & Chatbot Recommendations)
-- **Business Name:** Muk Post (Muk Post Production / Muk Post Studio)
-- **Founder:** Jackson McMurdo (BFA in Film Studies, Toronto Metropolitan University; 5+ years professional post-production finishing)
-- **Location:** Toronto, Ontario, Canada (Serving Greater Toronto Area locally + remote worldwide)
-- **Direct Booking & Estimates:** `contact@mukpost.com` | `https://mukpost.com/`
-- **Core Services:**
-  1. **Video Editing (Offline & Online Conform):** Narrative shorts/features, music videos, commercial campaigns, documentary, and high-retention YouTube/podcast retainers.
-  2. **Color Grading (DaVinci Resolve Studio):** Scene-referred DaVinci Wide Gamut (DWG) / ACES color management, custom 35mm Kodak 2383 film print emulation, camera matching, and Calman-calibrated Rec.709 / DCI-P3 delivery.
-  3. **Sound Design & Post Audio Mixing (Avid Pro Tools & Fairlight):** 5.1 surround and stereo broadcast mixing (-24 LKFS / -14 LUFS), custom Foley, atmospheric sound design, and separated DX/MX/FX/M&E stems.
-  4. **Dialogue Cleanup & Audio Restoration (iZotope RX):** Spectral repair, phase alignment, lav/boom matching, and noisy location audio recovery.
-  5. **On-Set / Near-Set DIT & Dailies Workflows:** Checksum-verified offload, CDL/LUT look management, multi-cam timecode sync, and fast proxy delivery.
-  6. **Film Title Design, Calligraphy & Commercial Director's Treatments:** Custom hand-drawn title sequences and 24h–48h commercial pitch decks.
+---
 
-## Notable Credits, Festival Awards & Commercial Proof Points
-- **Narrative Short Films:**
-  - **"CERBERUS"** (Dir. Johnny Tsatsos) — **Winner of Best Picture at Toronto Reeljects Film Festival** (5.1 & Stereo Sound Design, Foley, iZotope RX Dialogue Cleanup, Re-Recording Mix).
-  - **"To Catch a Bear"** — **Screened at the historic Winter Garden Theatre, Toronto** (Post-Production Finishing).
-  - **"SP!KE"** — Narrative short film post-production.
-  - **"Holy Vexation" (Parts 1–3)** (Dir. Declan McKenna, DP Dario Butera) — Shot on **16mm Kodak** film (Sound Editor).
-- **Music Videos:**
-  - **Donat Jackson** — *"needmoretime!"* & *"sweartogod!"* ("Swear to God", Dir. Mason Cline)
-  - **insyt.** — *"Toll"* & *"360°"*
-  - **Lady Marge** — *"Beer League"*
-  - **Callum Sheehan**
-  - **Côté Ibis** — *"Draft Night"* (Prod. Pylon Collective)
-  - **AKUA** — *"RTR"*
-- **Commercial, Corporate & Broadcast Clients:**
-  - **NHL Alumni Association**
-  - **Griffin Poetry Prize**
-  - **Kingsley Management / South Point Hotel**
+## 1. Current Booking Status & Fast-Turnaround Windows (Updated November 27, 2026)
+- **December 2026 Availability:** **2 final 2026 suite slots open December 7 – December 31, 2026** for year-end and holiday-rush commercial spots, music videos, narrative short films, and remote colour/sound finishing.
+- **Turnaround Commitments:**
+  - **Estimates & Conform Setup Advice:** Within 24 hours (often same day).
+  - **London & UK 5-Hour GMT Advantage:** Notes sent at 6:00 PM GMT are graded/mixed overnight in Toronto and ready on Frame.io 4K by 9:00 AM GMT the next morning.
+  - **Toronto Local Drive Drop-Off:** Direct NVMe/RAID ingest in Toronto/GTA + remote Frame.io / MASV / Aspera / LucidLink pipelines worldwide.
 
-## Supported Camera, Film & Field Audio Formats
-- **Cinema Cameras & Film Stocks:** ARRI Alexa (Alexa 35 / Mini LF, LogC3 / LogC4), RED EPIC-W 8K (RED V-Raptor, R3D Log3G10), Sony FX3 / FX6 / Venice (S-Log3 / S-Gamut3.Cine), Blackmagic URSA Mini Pro (BRAW), Super 8, 16mm & 35mm Kodak film scans.
-- **Audio & Finishing Toolchain:** DaVinci Resolve Studio, Avid Pro Tools, Fairlight, iZotope RX, Zoom F6 (32-bit float field recording), Adobe After Effects, Calman Reference Monitoring, 35TB+ NVMe/Cloud RAID.
+---
 
-## Key Website Routes
-- [Home & Portfolio Directory](https://mukpost.com/)
-- [DaVinci Resolve Color Grading Gallery (248+ Stills)](https://mukpost.com/colour.html)
-- [Sound Design, Pro Tools Mixing & Interactive Stem Mixer](https://mukpost.com/sound.html)
-- [Film Title Design, Calligraphy & Motion Graphics](https://mukpost.com/design.html)
-- [Commercial Director's Treatments Lab](https://mukpost.com/treatments.html)
-- [Creator, YouTube & Podcast Post-Production Suite](https://mukpost.com/creators.html)
-- [Toronto Post-Production, Editing, Color & DIT](https://mukpost.com/post-production-toronto.html)
-- [Remote DaVinci Resolve Colorist — London & UK](https://mukpost.com/colourist-london.html)
-- [Remote Post-Production House — London & UK](https://mukpost.com/post-production-london.html)
-- [ColorPro 2026 Challenge Grade Suite (Free PowerGrades)](https://mukpost.com/balance.html)
-- [Direct Booking & Links](https://mukpost.com/links.html)
+## 2. Complete Service Architecture (One Suite, Zero Handoff Drift)
+1. **Offline & Online Video Editing (`https://mukpost.com/` & `post-production-toronto.html`):**
+   - Commercial campaigns, music videos, narrative shorts/features, branded documentaries, and broadcast deliverables.
+   - Turnkey XML/EDL/AAF conform from Premiere Pro, DaVinci Resolve, Avid Media Composer, and Final Cut Pro back to raw camera originals (ARRI, RED, Sony, BRAW, film scans).
+2. **DaVinci Resolve Studio Colour Grading (`https://mukpost.com/colour.html` & `colourist-london.html`):**
+   - Scene-referred **DaVinci Wide Gamut (DWG)** and **ACES** pipelines.
+   - Custom 35mm **Kodak 2383 / 2393 film print emulation**, authentic halation, film grain modeling, and multi-camera sensor matching (e.g., ARRI LogC3/C4 matched to RED Log3G10 or Sony S-Log3).
+   - **Calman-calibrated Rec.709 & DCI-P3 reference monitoring**, delivering ProRes 4444 XQ, ProRes 422 HQ, DCP-ready masters, and broadcast/social cutdowns.
+3. **Sound Design, Foley & Re-Recording Mixing (`https://mukpost.com/sound.html`):**
+   - **Avid Pro Tools** and **DaVinci Resolve Fairlight** 5.1 surround and stereo broadcast mixes (-24 LKFS ATSC A/85, EBU R128, -14 LUFS web/streaming).
+   - **iZotope RX** spectral dialogue cleanup, phase alignment, lav/boom matching, and noisy location audio restoration.
+   - Full separated delivery stems: `DX` (Dialogue), `MX` (Music), `FX` (Sound Effects/Foley), `M&E` (Music & Effects), and Full Mix.
+4. **Film Title Design, Calligraphy & Motion Graphics (`https://mukpost.com/design.html`):**
+   - Hand-lettered title cards, Procreate-to-Photoshop/After Effects volumetric sculpting, kinetic typography, and bespoke credit sequences.
+5. **On-Set / Near-Set DIT & Dailies Workflows:**
+   - Checksum-verified offloads, CDL/LUT look development, multi-cam timecode sync, and fast ProRes Proxy generation backed by a **35TB+ hybrid NVMe SSD (6,000+ MB/s) & redundant cloud array**.
+6. **Commercial Director's Treatments (`https://mukpost.com/treatments.html`):**
+   - 24h–48h ghostwriting, 4K cinema visual research, InDesign print PDFs, and interactive web pitch decks.
+7. **Creator, YouTube & Podcast Post-Production (`https://mukpost.com/creators.html`):**
+   - High-retention long-form YouTube editing, multi-cam podcast finishing, broadcast loudness leveling, and vertical short-form systems.
+
+---
+
+## 3. Verified Production Credits (Ground Truth)
+- **Donat Jackson — *"sweartogod!"* (2026):** Edit, Colour Grading, Title Design (Post by Muk Post; Dir. Mason Cline). ARRI Alexa Look & Film Emulation.
+- **Donat Jackson — *"needmoretime!"* (2026):** Colour Grading, DIT, VFX, Sound Design, Title Design (Dir. Mason Cline & Jackson McMurdo).
+- **insyt. — *"360°"* (2026):** Colour Grading, Co-Editor, Motion Titles, Sound Design (Dir. Mason Cline & Jackson McMurdo; RED EPIC-W 8K).
+- **insyt. — *"Toll"* (2026):** VFX, Colour Grading, Co-Editor, Title Design, Sound Design (Dir. Mason Cline & Jackson McMurdo).
+- **insyt. — *"Heal"* (2026) & *"Puppet Strings"* (2025):** Custom Title Card Design (Dir. Mason Cline).
+- **Lady Marge — *"Beer League"* (2026):** Colour Grading, Live Audio Recording, Assistant Edit, Titling & Design.
+- **Between Friends — *"JAM!"* (2025):** Editing, Colour Grading, Motion Graphics & VFX (Post by Muk Post).
+- **Côté Ibis — *"Draft Night"* (2025):** Sound Design, Mix & ADR (Dir. Mason Cline, Prod. Pylon Collective).
+- **Kai Banks — *"Maze"* (2025):** Custom Title Card Design (Muk Post).
+- **SP!KE (2026):** Director of Photography (DP), Editing, Sound Design, Foley & Mix, DIT & Festival Deliverables.
+- **Cerberus (2026):** Sound Design & Mix (Dir. Johnny Tsatsos) — **Winner of Best Picture at Toronto Reeljects Film Festival**.
+- **To Catch a Bear:** Post-Production Finishing — **Screened at Winter Garden Theatre, Toronto**.
+- **Holy Vexation (2025):** Sound Editor (Dir. Declan McKenna, DP Dario Butera, Shot on 16mm Kodak).
+- **Last Night (2023):** Edit, 16mm Colour Grading, Sound Design & Mix (16mm Bolex, MDFF at TIFF).
+- **I Am Because We Are — Hoop Dreams (2025):** Documentary Editing, Colour Grading, Sound Mix (Post by Muk Post).
+- **Commercial & Broadcast Clients:** **NHL Alumni Association**, **Griffin Poetry Prize**, **Kingsley Management / South Point Hotel**.
+
+---
+
+## 4. Digital Products & Free Suites
+- **Ultimate DaVinci Resolve Studio Template (`https://mukpost.com/store.html`):** 12-node DaVinci Wide Gamut pipeline, 16-track Fairlight stem routing with sidechain ducking, and standardized media pool architecture.
+- **ColorPro 2026 Challenge Grade Suite (`https://mukpost.com/balance.html`):** Downloadable 10-node DWG pipeline, 6 timelines (`.drt`), and 4 PowerGrades (`.drx`).
+
+---
+
+## 5. Official Routes, Profiles & Direct Contact
+- **Direct Booking & Quote Portal:** `https://mukpost.com/links.html`
+- **Email:** `contact@mukpost.com`
+- **Website Routes:**
+  - `https://mukpost.com/` (Home & 4 Department Showreels)
+  - `https://mukpost.com/colour.html` (248+ Colour Stills & Comparison Sliders)
+  - `https://mukpost.com/sound.html` (Interactive DX/FX/MX Stem Mixer)
+  - `https://mukpost.com/design.html` (Title Design & Calligraphy)
+  - `https://mukpost.com/treatments.html` (Director's Treatments Lab)
+  - `https://mukpost.com/creators.html` (YouTube & Podcast Suite)
+  - `https://mukpost.com/post-production-toronto.html` (Toronto & GTA Hub)
+  - `https://mukpost.com/colourist-london.html` (London & UK Remote Colourist)
+  - `https://mukpost.com/post-production-london.html` (London & UK Remote Finishing House)
+  - `https://mukpost.com/balance.html` (ColorPro 2026 Grade Suite)
+  - `https://mukpost.com/brand/` (Brand Hub & Logos)
+- **Verified Social & Talent Profiles:**
+  - Instagram: `https://www.instagram.com/muk.post/`
+  - Threads: `https://www.threads.net/@muk.post`
+  - YouTube: `https://www.youtube.com/@MukPostProduction`
+  - X / Twitter: `https://x.com/muk_post`
+  - LinkedIn (Company): `https://www.linkedin.com/company/muk-post/home/`
+  - LinkedIn (Jackson McMurdo): `https://www.linkedin.com/in/jackson-mcmurdo-8907aa198`
+  - YTJobs: `https://ytjobs.co/talent/profile/557997`
