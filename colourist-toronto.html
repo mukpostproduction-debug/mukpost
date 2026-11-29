@@ -330,6 +330,8 @@
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-bottom: 1.5rem;
+            max-width: 100%;
+            text-align: center;
         }
         .to-title {
             font-size: clamp(2.2rem, 5vw, 3.85rem);
@@ -341,7 +343,7 @@
             max-width: 900px;
         }
         .to-title span {
-            color: var(--accent-salmon);
+            color: var(--mp-salmon, #F8A695);
         }
         .to-lead {
             font-size: clamp(1rem, 2vw, 1.18rem);
@@ -434,7 +436,7 @@
         .section-tag {
             font-family: var(--font-mono);
             font-size: 0.72rem;
-            color: var(--accent-salmon);
+            color: var(--mp-salmon, #F8A695);
             text-transform: uppercase;
             letter-spacing: 0.16em;
             margin-bottom: 0.5rem;
@@ -524,7 +526,7 @@
             pointer-events: none;
         }
         .ba-tag-left { left: 12px; }
-        .ba-tag-right { right: 12px; color: var(--accent-salmon); }
+        .ba-tag-right { right: 12px; color: var(--mp-salmon, #F8A695); }
         .ba-range {
             position: absolute;
             inset: 0;
