@@ -70,6 +70,7 @@
 ## 5. Official Routes, Profiles & Direct Contact
 - **Direct Booking & Quote Portal:** `https://mukpost.com/links.html`
 - **Email:** `contact@mukpost.com`
+- **Toronto Studio Phone:** `+1 (647) 947-6292`
 - **Website Routes:**
   - `https://mukpost.com/` (Home & 4 Department Showreels)
   - `https://mukpost.com/colour.html` (248+ Colour Stills & Comparison Sliders)
@@ -78,6 +79,8 @@
   - `https://mukpost.com/treatments.html` (Director's Treatments Lab)
   - `https://mukpost.com/creators.html` (YouTube & Podcast Suite)
   - `https://mukpost.com/post-production-toronto.html` (Toronto & GTA Hub)
+  - `https://mukpost.com/colourist-toronto.html` (Toronto DaVinci Resolve Colourist & DI Suite)
+  - `https://mukpost.com/sound-design-toronto.html` (Toronto Post Sound Design, 5.1 Mix & iZotope RX Cleanup)
   - `https://mukpost.com/colourist-london.html` (London & UK Remote Colourist)
   - `https://mukpost.com/post-production-london.html` (London & UK Remote Finishing House)
   - `https://mukpost.com/balance.html` (ColorPro 2026 Grade Suite)
