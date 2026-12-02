@@ -1307,9 +1307,29 @@
           state.runtimeDeliverables.trim()
         ].filter(Boolean).join(' | ') || 'Standard 16:9';
 
+        var signatureImage = '';
+        if (state.signatureMode === 'draw' && state.hasCanvasStroke) {
+          // Re-ink the white-on-dark pad as dark-on-white JPEG so it prints legibly on the PDF spec sheet
+          try {
+            var off = document.createElement('canvas');
+            off.width = canvas.width;
+            off.height = canvas.height;
+            var octx = off.getContext('2d');
+            var srcPx = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            var outImg = octx.createImageData(off.width, off.height);
+            for (var p = 0; p < srcPx.length; p += 4) {
+              var v = Math.round(255 - srcPx[p + 3]);
+              outImg.data[p] = v; outImg.data[p + 1] = v; outImg.data[p + 2] = v; outImg.data[p + 3] = 255;
+            }
+            octx.putImageData(outImg, 0, 0);
+            signatureImage = off.toDataURL('image/jpeg', 0.85);
+          } catch (sigErr) { signatureImage = ''; }
+        }
+
         var payload = {
           type: 'production_intake',
           returnPdf: true,
+          signatureImage: signatureImage,
           clientName: state.clientName.trim(),
           clientEmail: state.clientEmail.trim(),
           clientPhone: state.clientPhone.trim(),
