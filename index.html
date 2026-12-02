@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Muk Post | Toronto Video Editing, Color Grading & Sound</title>
     <meta name="description" content="Toronto & remote post-production by Jackson McMurdo. DaVinci Resolve color grading, Pro Tools 5.1 sound, RX dialogue cleanup, editing & DIT workflows.">
@@ -364,7 +373,7 @@
           "name": "How do I book a project or request a post-production quote from Muk Post?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can use the interactive 'Get in touch' quote walkthrough on mukpost.com or email contact@mukpost.com directly with your brief, camera format, and delivery timeline for a same-day estimate."
+            "text": "Submit the 4-field project quote form in the contact section on mukpost.com, launch the optional 3-step spec walkthrough, or email contact@mukpost.com directly with your timeline for a same-day estimate."
           }
         }
       ]
@@ -378,14 +387,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome for Social & Media Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- FontAwesome for Social & Media Icons (Non-Blocking) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Core Muk Post Studio Design System -->
     <link rel="stylesheet" href="styles.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
     <!-- Metricool Tracking Script -->
-    <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"94e33d4ae0fb314a9f07b7e43a242b4d"})});</script>
+    <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}if(!window.__MUK_IS_TEAM)loadScript(function(){if(window.beTracker)beTracker.t({hash:"94e33d4ae0fb314a9f07b7e43a242b4d"})});</script>
 
     <style>
         /* ==========================================================================
@@ -428,7 +439,7 @@
             background: transparent;
             border: none;
             outline: none;
-            mix-blend-mode: screen; /* Eliminates any black background or compression border artifacts */
+            mix-blend-mode: lighten; /* Eliminates black background & TV-range pedestal without brightening #0a0a0a */
             transition: transform 0.4s var(--ease-out), opacity 0.3s ease;
         }
 
@@ -459,23 +470,89 @@
         }
 
         .hero h1 {
-            font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            font-weight: 800;
+            max-width: 880px;
+            margin: 0 auto 1rem;
+            opacity: 1;
+            transform: none;
+            text-wrap: balance;
+        }
+
+        .hero-subhead {
+            font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 740px;
+            margin: 0 auto 1.85rem;
+            opacity: 1;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+            padding: 0.92rem 1.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            letter-spacing: 0.36em;
-            color: var(--text-dim);
-            font-weight: 500;
-            opacity: 0;
-            transform: translateY(12px);
-            animation: heroSubFade 1.4s var(--ease-out) forwards;
-            animation-delay: 0.75s;
+            text-decoration: none;
+            transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+        }
+
+        .hero-cta-primary:hover {
+            background: #e5e5ea;
+            transform: translateY(-1px);
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            background: #111111;
+            color: #ffffff;
+            border: 1px solid #2e2e2e;
+            padding: 0.92rem 1.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+        }
+
+        .hero-cta-secondary:hover {
+            border-color: #ffffff;
+            transform: translateY(-1px);
         }
 
         .hero-availability-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.65rem;
-            margin-top: 1.5rem;
-            padding: 0.55rem 1.05rem;
+            margin-top: 1.35rem;
+            padding: 0.52rem 1rem;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 3px;
@@ -486,10 +563,8 @@
             text-transform: uppercase;
             color: var(--text-secondary);
             cursor: pointer;
-            opacity: 0;
-            transform: translateY(12px);
-            animation: heroSubFade 1.4s var(--ease-out) forwards;
-            animation-delay: 0.95s;
+            opacity: 1;
+            transform: none;
             transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), color 0.25s var(--ease-out);
         }
 
@@ -1920,45 +1995,79 @@
 
     <nav>
         <div class="container">
-            <a href="#">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="nav-logo">
+            <a href="#" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
                     <a href="#work">Work</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="#selected-works">Directory</a>
-                    <a href="#about">Workflow</a>
                     <a href="colour.html">Colour</a>
                     <a href="sound.html">Sound</a>
                     <a href="design.html">Design</a>
-                    <button type="button" class="nav-contact-btn" onclick="openInquiryModal()" data-inquiry>Get in touch ↗</button>
+                    <a href="creators.html">Creators</a>
+                    <a href="#contact" class="nav-contact-btn">Request Quote ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="#work">Work</a>
-                <a href="#selected-works">Directory</a>
-                <a href="#about">Workflow</a>
-                <a href="colour.html">Colour</a>
-                <a href="sound.html">Sound</a>
-                <a href="design.html">Design</a>
-                <button type="button" class="mobile-contact-btn" onclick="openInquiryModal()" data-inquiry>Get in touch ↗</button>
+                <a href="#work">Showreels &amp; Work</a>
+                <a href="#selected-works">Selected Works Directory</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html">Sound &amp; RX</a>
+                    <a href="design.html">Title Design</a>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#contact" class="mobile-contact-btn">Request Project Quote ↗</a>
             </div>
             <div class="mobile-socials">
-                <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
@@ -1966,26 +2075,24 @@
     <main id="main">
         <!-- HERO -->
         <section class="hero container">
-            
             <div class="hero-m-stage" id="heroMStage" title="Muk Post · Click to replay animation">
                 <video id="heroMVideo" 
                        class="hero-m-video"
                        poster="portfolio-assets/logos/muk-m_white_landed.png" 
-                       autoplay muted playsinline preload="auto">
-                    <!-- Apple Safari / iOS HEVC with Alpha -->
-                    <source src="portfolio-assets/videos/muk_m_logo_white_land_alpha.mov" type='video/mp4; codecs="hvc1"'>
-                    <source src="portfolio-assets/videos/muk_m_logo_white_land_alpha.mp4" type='video/mp4; codecs="hvc1"'>
-                    <!-- Chrome / Firefox / Edge / Android VP9 with Alpha -->
-                    <source src="portfolio-assets/videos/muk_m_logo_white_land_alpha.webm" type="video/webm">
-                    <!-- Universal Fallback MP4 -->
+                       autoplay muted playsinline preload="metadata">
                     <source src="portfolio-assets/videos/muk_m_logo_white_land_web.mp4" type="video/mp4">
                 </video>
-                <img src="portfolio-assets/logos/muk-m_white_landed.png" alt="Muk Post" class="hero-m-static" id="heroMStatic">
+                <img src="portfolio-assets/logos/muk-m_white_landed.png" alt="Muk Post M mark" class="hero-m-static" id="heroMStatic" width="720" height="720">
             </div>
-            <h1>Toronto-Based Remote Post-Production House</h1>
+            <h1>Video editing, colour grading, and sound post in Toronto.</h1>
+            <p class="hero-subhead">Offline/online editorial, DaVinci Resolve Studio colour, and Pro Tools 5.1 mixing for commercials, music videos, and narrative film — locally in Toronto and remotely worldwide.</p>
+            <div class="hero-cta-row">
+                <a href="#contact" class="hero-cta-primary">Request a Project Quote &rarr;</a>
+                <a href="#work" class="hero-cta-secondary">Watch Showreels</a>
+            </div>
             <button type="button" class="hero-availability-pill" onclick="openInquiryModal()" data-inquiry>
                 <span class="hero-availability-dot" aria-hidden="true"></span>
-                <span>Dec 7&ndash;31: 2 Final 2026 Slots Open &middot; Book Finish &#8599;</span>
+                <span>Dec 7&ndash;31: 2 Final 2026 Slots Open &middot; 3-Step Spec Estimator &#8599;</span>
             </button>
         </section>
 
@@ -1998,33 +2105,22 @@
                 <div>
                     <span class="works-eyebrow">// CORE DISCIPLINES &amp; SHOWREELS</span>
                     <h2 class="works-title" style="font-size: clamp(2rem, 3.8vw, 3.2rem); margin-bottom: 0.35rem;">Selected Work.</h2>
-                    <p class="works-subtitle" style="font-size: 0.95rem;">Watch full reels across Colour, Editing, Sound, and Motion Titles. Click any reel to launch in cinema resolution.</p>
+                    <p class="works-subtitle" style="font-size: 0.95rem;">Watch full reels across Editing, Colour, Sound, and Motion Titles. Click any reel to launch in cinema resolution.</p>
                 </div>
                 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <a href="video-editing-toronto.html" class="studio-btn" style="font-size: 0.76rem; padding: 0.55rem 1.15rem;">Editing Suite ↗</a>
                     <a href="colour.html" class="studio-btn" style="font-size: 0.76rem; padding: 0.55rem 1.15rem;">Colour Suite ↗</a>
                     <a href="sound.html" class="studio-btn" style="font-size: 0.76rem; padding: 0.55rem 1.15rem;">Sound Suite ↗</a>
                     <a href="design.html" class="studio-btn" style="font-size: 0.76rem; padding: 0.55rem 1.15rem;">Design Suite ↗</a>
                 </div>
             </div>
 
-            <!-- THE FOUR MAIN REELS IN WIDESCREEN 2-COLUMN GRID (WAQAS QAZI STYLE) -->
+            <!-- THE FOUR MAIN REELS IN WIDESCREEN 2-COLUMN GRID -->
             <div class="reels-grid reveal">
-                <!-- 1. Colour Grading Reel -->
-                <div class="film" onclick="openVideoModal('portfolio-assets/videos/reels/colour-reel-1080p.mp4', 'Colour Grading Reel', 'Colourist: Jackson McMurdo &bull; DaVinci Resolve Studio &bull; Film Emulation', 'https://www.youtube.com/watch?v=yaZ__LsubwY')">
+                <!-- 1. Offline Editing Reel -->
+                <div class="film" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/reels/editing-reel-1080p.mp4', 'Offline Editing Reel', 'Editor: Jackson McMurdo &bull; Narrative Assembly &bull; Commercial Pacing', 'https://www.youtube.com/watch?v=kE3bO4kxMgM')">
                     <div class="film-frame">
-                        <img src="portfolio-assets/thumbs/reels/poster-colour-reel.jpg?v=4" alt="Colour Grading Reel" loading="eager">
-                        <span class="play" aria-label="Play Colour Grading Reel"><i class="play-icon"></i></span>
-                    </div>
-                    <div class="film-caption">
-                        <h3>Colour Grading Reel</h3>
-                        <span class="film-tag">DaVinci Resolve &bull; Film Emulation</span>
-                    </div>
-                </div>
-
-                <!-- 2. Offline Editing Reel -->
-                <div class="film" onclick="openVideoModal('portfolio-assets/videos/reels/editing-reel-1080p.mp4', 'Offline Editing Reel', 'Editor: Jackson McMurdo &bull; Narrative Assembly &bull; Commercial Pacing', 'https://www.youtube.com/watch?v=kE3bO4kxMgM')">
-                    <div class="film-frame">
-                        <img src="portfolio-assets/thumbs/reels/poster-editing-reel.jpg?v=4" alt="Offline Editing Reel" loading="eager">
+                        <img src="portfolio-assets/thumbs/reels/poster-editing-reel.jpg?v=4" srcset="portfolio-assets/thumbs/reels/poster-editing-reel-640w.webp 640w, portfolio-assets/thumbs/reels/poster-editing-reel.jpg?v=4 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Offline Editing Reel" loading="lazy" decoding="async" width="1280" height="720">
                         <span class="play" aria-label="Play Offline Editing Reel"><i class="play-icon"></i></span>
                     </div>
                     <div class="film-caption">
@@ -2033,10 +2129,22 @@
                     </div>
                 </div>
 
-                <!-- 3. Sound Design & Mix Reel -->
-                <div class="film" onclick="openVideoModal('portfolio-assets/videos/reels/sound-reel-1080p.mp4', 'Sound Design &amp; Mix Reel', 'Sound Editor &amp; Re-Recording Mixer: Jackson McMurdo &bull; Pro Tools &bull; Fairlight', 'https://www.youtube.com/watch?v=9Wv0WVDgzEU')">
+                <!-- 2. Colour Grading Reel -->
+                <div class="film" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/reels/colour-reel-1080p.mp4', 'Colour Grading Reel', 'Colourist: Jackson McMurdo &bull; DaVinci Resolve Studio &bull; Film Emulation', 'https://www.youtube.com/watch?v=yaZ__LsubwY')">
                     <div class="film-frame">
-                        <img src="portfolio-assets/thumbs/reels/poster-sound-reel.jpg?v=4" alt="Sound Design & Mix Reel" loading="lazy">
+                        <img src="portfolio-assets/thumbs/reels/poster-colour-reel.jpg?v=4" srcset="portfolio-assets/thumbs/reels/poster-colour-reel-640w.webp 640w, portfolio-assets/thumbs/reels/poster-colour-reel.jpg?v=4 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Colour Grading Reel" loading="lazy" decoding="async" width="1280" height="720">
+                        <span class="play" aria-label="Play Colour Grading Reel"><i class="play-icon"></i></span>
+                    </div>
+                    <div class="film-caption">
+                        <h3>Colour Grading Reel</h3>
+                        <span class="film-tag">DaVinci Resolve &bull; Film Emulation</span>
+                    </div>
+                </div>
+
+                <!-- 3. Sound Design & Mix Reel -->
+                <div class="film" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/reels/sound-reel-1080p.mp4', 'Sound Design &amp; Mix Reel', 'Sound Editor &amp; Re-Recording Mixer: Jackson McMurdo &bull; Pro Tools &bull; Fairlight', 'https://www.youtube.com/watch?v=9Wv0WVDgzEU')">
+                    <div class="film-frame">
+                        <img src="portfolio-assets/thumbs/reels/poster-sound-reel.jpg?v=4" srcset="portfolio-assets/thumbs/reels/poster-sound-reel-640w.webp 640w, portfolio-assets/thumbs/reels/poster-sound-reel.jpg?v=4 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Sound Design &amp; Mix Reel" loading="lazy" decoding="async" width="1280" height="720">
                         <span class="play" aria-label="Play Sound Design Reel"><i class="play-icon"></i></span>
                     </div>
                     <div class="film-caption">
@@ -2046,10 +2154,10 @@
                 </div>
 
                 <!-- 4. Title Design & Motion Reel -->
-                <div class="film" onclick="openVideoModal('portfolio-assets/videos/reels/title-cards-reel-1080p.mp4', 'Title Design &amp; Motion Reel', 'Title Designer &amp; Motion Artist: Jackson McMurdo &bull; After Effects &bull; Illustrator', 'https://www.youtube.com/watch?v=9u2EourejMM')">
+                <div class="film" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/reels/title-cards-reel-1080p.mp4', 'Title Design &amp; Motion Reel', 'Title Designer &amp; Motion Artist: Jackson McMurdo &bull; After Effects &bull; Illustrator', 'https://www.youtube.com/watch?v=9u2EourejMM')">
                     <div class="film-frame">
-                        <img src="portfolio-assets/thumbs/reels/poster-design-reel.jpg?v=4" alt="Title Design & Motion Reel" loading="lazy">
-                        <span class="play" aria-label="Play Titling & Design Reel"><i class="play-icon"></i></span>
+                        <img src="portfolio-assets/thumbs/reels/poster-design-reel.jpg?v=4" srcset="portfolio-assets/thumbs/reels/poster-design-reel-640w.webp 640w, portfolio-assets/thumbs/reels/poster-design-reel.jpg?v=4 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Title Design &amp; Motion Reel" loading="lazy" decoding="async" width="1280" height="720">
+                        <span class="play" aria-label="Play Titling &amp; Design Reel"><i class="play-icon"></i></span>
                     </div>
                     <div class="film-caption">
                         <h3>Title Design &amp; Motion Reel</h3>
@@ -2072,30 +2180,30 @@
                     </div>
                     <div class="slider-grid">
                         <div class="comparison-slider">
-                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-1-after.jpg" alt="Coloured Grade 1">
-                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-1-before.jpg" alt="Log Image 1">
+                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-1-after.jpg" alt="Coloured Grade 1" loading="lazy" decoding="async" width="1280" height="960">
+                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-1-before.jpg" alt="Log Image 1" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="slider-handle"><span class="handle-arrow">&#10094;&#10095;</span></div>
                             <span class="slider-label label-left">Log</span>
                             <span class="slider-label label-right">Graded</span>
-                            <input type="range" min="0" max="100" value="25" class="slider-input" oninput="updateComparisonSlider(this)">
+                            <input type="range" min="0" max="100" value="25" class="slider-input" aria-label="Compare Log and Graded Frame 1" oninput="updateComparisonSlider(this)">
                             <div class="expand-btn" onclick="toggleFullscreen(this)" title="Fullscreen"><i class="fa-solid fa-expand"></i></div>
                         </div>
                         <div class="comparison-slider">
-                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-2-after.jpg" alt="Coloured Grade 2">
-                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-2-before.jpg" alt="Log Image 2">
+                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-2-after.jpg" alt="Coloured Grade 2" loading="lazy" decoding="async" width="1280" height="675">
+                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-2-before.jpg" alt="Log Image 2" loading="lazy" decoding="async" width="1280" height="675">
                             <div class="slider-handle"><span class="handle-arrow">&#10094;&#10095;</span></div>
                             <span class="slider-label label-left">Log</span>
                             <span class="slider-label label-right">Graded</span>
-                            <input type="range" min="0" max="100" value="50" class="slider-input" oninput="updateComparisonSlider(this)">
+                            <input type="range" min="0" max="100" value="50" class="slider-input" aria-label="Compare Log and Graded Frame 2" oninput="updateComparisonSlider(this)">
                             <div class="expand-btn" onclick="toggleFullscreen(this)" title="Fullscreen"><i class="fa-solid fa-expand"></i></div>
                         </div>
                         <div class="comparison-slider">
-                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-3-after.jpg" alt="Coloured Grade 3">
-                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-3-before.jpg" alt="Log Image 3">
+                            <img class="img-after" src="portfolio-assets/site-media/grade-compare-3-after.jpg" alt="Coloured Grade 3" loading="lazy" decoding="async" width="1280" height="960">
+                            <img class="img-before" src="portfolio-assets/site-media/grade-compare-3-before.jpg" alt="Log Image 3" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="slider-handle"><span class="handle-arrow">&#10094;&#10095;</span></div>
                             <span class="slider-label label-left">Log</span>
                             <span class="slider-label label-right">Graded</span>
-                            <input type="range" min="0" max="100" value="75" class="slider-input" oninput="updateComparisonSlider(this)">
+                            <input type="range" min="0" max="100" value="75" class="slider-input" aria-label="Compare Log and Graded Frame 3" oninput="updateComparisonSlider(this)">
                             <div class="expand-btn" onclick="toggleFullscreen(this)" title="Fullscreen"><i class="fa-solid fa-expand"></i></div>
                         </div>
                     </div>
@@ -2113,23 +2221,23 @@
                     </div>
                     <div class="titling-grid">
                         <div class="titling-item" onclick="this.classList.toggle('isolated-view')">
-                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-1-isolated.jpg" alt="Title 1 Isolated">
-                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-1-context.jpg" alt="Title 1 Context">
+                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-1-isolated.jpg" alt="Title 1 Isolated" loading="lazy" decoding="async" width="1280" height="960">
+                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-1-context.jpg" alt="Title 1 Context" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="toggle-indicator"><span class="view-isolated">Isolate</span><span class="view-context">Context</span></div>
                         </div>
                         <div class="titling-item" onclick="this.classList.toggle('isolated-view')">
-                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-2-isolated.jpg" alt="Title 2 Isolated">
-                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-2-context.jpg" alt="Title 2 Context">
+                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-2-isolated.jpg" alt="Title 2 Isolated" loading="lazy" decoding="async" width="1280" height="675">
+                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-2-context.jpg" alt="Title 2 Context" loading="lazy" decoding="async" width="1280" height="675">
                             <div class="toggle-indicator"><span class="view-isolated">Isolate</span><span class="view-context">Context</span></div>
                         </div>
                         <div class="titling-item" onclick="this.classList.toggle('isolated-view')">
-                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-3-isolated.jpg" alt="Title 3 Isolated">
-                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-3-context.jpg" alt="Title 3 Context">
+                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-3-isolated.jpg" alt="Title 3 Isolated" loading="lazy" decoding="async" width="1280" height="720">
+                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-3-context.jpg" alt="Title 3 Context" loading="lazy" decoding="async" width="1280" height="720">
                             <div class="toggle-indicator"><span class="view-isolated">Isolate</span><span class="view-context">Context</span></div>
                         </div>
                         <div class="titling-item" onclick="this.classList.toggle('isolated-view')">
-                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-4-isolated.jpg" alt="Title 4 Isolated">
-                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-4-context.jpg" alt="Title 4 Context">
+                            <img class="title-isolated" src="portfolio-assets/site-media/title-compare-4-isolated.jpg" alt="Title 4 Isolated" loading="lazy" decoding="async" width="1920" height="1080">
+                            <img class="title-with-bg" src="portfolio-assets/site-media/title-compare-4-context.jpg" alt="Title 4 Context" loading="lazy" decoding="async" width="1280" height="720">
                             <div class="toggle-indicator"><span class="view-isolated">Isolate</span><span class="view-context">Context</span></div>
                         </div>
                     </div>
@@ -2155,9 +2263,9 @@
 
                                 <div class="works-grid">
                     <!-- Donat Jackson - "sweartogod!" -->
-                    <div class="work-video-card" data-category="editing colour design" onclick="openVideoModal('portfolio-assets/videos/donatjackson-sweartogod-1080p.mp4', 'Donat Jackson — &ldquo;sweartogod!&rdquo;', 'Editing &bull; Colour Grading &bull; Title Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=a3y5_lFqbsE')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour design" onclick="openVideoModal('portfolio-assets/videos/donatjackson-sweartogod-1080p.mp4', 'Donat Jackson — &ldquo;sweartogod!&rdquo;', 'Editing &bull; Colour Grading &bull; Title Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=a3y5_lFqbsE')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg?v=3" alt="Donat Jackson — sweartogod!" loading="lazy">
+                            <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg?v=3" alt="Donat Jackson — sweartogod!" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Official Video</span>
                         </div>
@@ -2172,15 +2280,15 @@
                     </div>
 
                     <!-- Donat Jackson - "needmoretime!" -->
-                    <div class="work-video-card" data-category="editing colour sound design" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="colour sound design" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy">
+                            <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Official Video</span>
                         </div>
                         <div class="work-card-info">
                             <div class="work-card-top">
-                                <span class="work-role-tag">Colour &bull; DIT &bull; VFX &bull; Design</span>
+                                <span class="work-role-tag">Colour &bull; DIT &bull; VFX &bull; Sound &bull; Design</span>
                                 <span class="work-year">2026</span>
                             </div>
                             <div class="work-card-title">Donat Jackson — "needmoretime!"</div>
@@ -2189,9 +2297,9 @@
                     </div>
 
                     <!-- Lady Marge - Beer League -->
-                    <div class="work-video-card" data-category="editing colour sound design" onclick="openVideoModal('portfolio-assets/videos/ladymarge-beer-league-1080p.mp4', 'Lady Marge — &ldquo;Beer League&rdquo;', 'Colour Grading &bull; Live Audio Recording &bull; Assistant Edit &bull; Titling &amp; Design', 'https://youtu.be/zOgTcW_rOoQ')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour sound design" onclick="openVideoModal('portfolio-assets/videos/ladymarge-beer-league-1080p.mp4', 'Lady Marge — &ldquo;Beer League&rdquo;', 'Colour Grading &bull; Live Audio Recording &bull; Assistant Edit &bull; Titling &amp; Design', 'https://youtu.be/zOgTcW_rOoQ')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg?v=3" alt="Lady Marge — Beer League" loading="lazy">
+                            <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg?v=3" alt="Lady Marge — Beer League" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Live Session</span>
                         </div>
@@ -2206,9 +2314,9 @@
                     </div>
 
                     <!-- Between Friends - JAM! -->
-                    <div class="work-video-card" data-category="editing colour design" onclick="openVideoModal('portfolio-assets/videos/between-friends-jam-1080p.mp4', 'Between Friends — &ldquo;JAM!&rdquo;', 'Editing &bull; Colour Grading &bull; Motion Graphics &amp; VFX &bull; Muk Post')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour design" onclick="openVideoModal('portfolio-assets/videos/between-friends-jam-1080p.mp4', 'Between Friends — &ldquo;JAM!&rdquo;', 'Editing &bull; Colour Grading &bull; Motion Graphics &amp; VFX &bull; Muk Post')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/between-friends-jam.jpg?v=3" alt="Between Friends — JAM!" loading="lazy">
+                            <img src="portfolio-assets/thumbs/between-friends-jam.jpg?v=3" alt="Between Friends — JAM!" loading="lazy" decoding="async" width="1440" height="1080">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Music Video</span>
                         </div>
@@ -2223,15 +2331,15 @@
                     </div>
 
                     <!-- insyt. - 360° -->
-                    <div class="work-video-card" data-category="editing colour design sound" onclick="openVideoModal('portfolio-assets/videos/insyt-360-1080p.mp4', 'insyt. — &ldquo;360&deg;&rdquo;', 'Colour Grading &bull; Co-Editor &bull; Motion Titles &bull; Sound Design', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour design sound" onclick="openVideoModal('portfolio-assets/videos/insyt-360-1080p.mp4', 'insyt. — &ldquo;360&deg;&rdquo;', 'Colour Grading &bull; Co-Editor &bull; Motion Titles &bull; Sound Design', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/insyt-360.jpg?v=3" alt="insyt. — 360°" loading="lazy">
+                            <img src="portfolio-assets/thumbs/insyt-360.jpg?v=3" alt="insyt. — 360°" loading="lazy" decoding="async" width="1280" height="675">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Full Video</span>
                         </div>
                         <div class="work-card-info">
                             <div class="work-card-top">
-                                <span class="work-role-tag">Colour &bull; Design &bull; Sound</span>
+                                <span class="work-role-tag">Co-Edit &bull; Colour &bull; Design &bull; Sound</span>
                                 <span class="work-year">2026</span>
                             </div>
                             <div class="work-card-title">insyt. — "360°"</div>
@@ -2240,9 +2348,9 @@
                     </div>
 
                     <!-- insyt. - Heal -->
-                    <div class="work-video-card" data-category="design" onclick="openVideoModal('portfolio-assets/videos/insyt-heal-1080p.mp4', 'insyt. — &ldquo;Heal&rdquo;', 'Custom Title Card Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=2i1VwJyLIs0')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="design" onclick="openVideoModal('portfolio-assets/videos/insyt-heal-1080p.mp4', 'insyt. — &ldquo;Heal&rdquo;', 'Custom Title Card Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=2i1VwJyLIs0')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/insyt-heal.jpg?v=3" alt="insyt. — Heal" loading="lazy">
+                            <img src="portfolio-assets/thumbs/insyt-heal.jpg?v=3" alt="insyt. — Heal" loading="lazy" decoding="async" width="1280" height="720">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Music Video</span>
                         </div>
@@ -2257,9 +2365,9 @@
                     </div>
 
                     <!-- Kai Banks - Maze -->
-                    <div class="work-video-card" data-category="design" onclick="openVideoModal('portfolio-assets/videos/kai-banks-maze-1080p.mp4', 'Kai Banks — &ldquo;Maze&rdquo;', 'Title Card Design &bull; Muk Post')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="design" onclick="openVideoModal('portfolio-assets/videos/kai-banks-maze-1080p.mp4', 'Kai Banks — &ldquo;Maze&rdquo;', 'Title Card Design &bull; Muk Post')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/kai-banks-maze.jpg?v=3" alt="Kai Banks — Maze" loading="lazy">
+                            <img src="portfolio-assets/thumbs/kai-banks-maze.jpg?v=3" alt="Kai Banks — Maze" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Music Video</span>
                         </div>
@@ -2274,9 +2382,9 @@
                     </div>
 
                     <!-- Maya Chariandy - SP!KE -->
-                    <div class="work-video-card" data-category="editing sound" onclick="openVideoModal('portfolio-assets/videos/spike-1080p.mp4', 'SP!KE', 'Director of Photography &bull; Editing &bull; Sound Design, Foley &amp; Mix &bull; DIT &amp; Festival Deliverables &bull; Directed by Maya Chariandy')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing sound" onclick="openVideoModal('portfolio-assets/videos/spike-1080p.mp4', 'SP!KE', 'Director of Photography &bull; Editing &bull; Sound Design, Foley &amp; Mix &bull; DIT &amp; Festival Deliverables &bull; Directed by Maya Chariandy')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/spike.jpg?v=3" alt="SP!KE — Narrative Short Film" loading="lazy">
+                            <img src="portfolio-assets/thumbs/spike.jpg?v=3" alt="SP!KE — Narrative Short Film" loading="lazy" decoding="async" width="1280" height="720">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Short Film</span>
                         </div>
@@ -2291,9 +2399,9 @@
                     </div>
 
                     <!-- Johnny Tsatsos - Cerberus -->
-                    <div class="work-video-card" data-category="sound" onclick="openVideoModal('portfolio-assets/videos/cerberus-1080p.mp4', 'Cerberus', 'Sound Design &amp; Mix &bull; Directed by Johnny Tsatsos', 'sound.html')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="sound" onclick="openVideoModal('portfolio-assets/videos/cerberus-1080p.mp4', 'Cerberus', 'Sound Design &amp; Mix &bull; Directed by Johnny Tsatsos', 'sound.html')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/cerberus.jpg?v=4" alt="Cerberus — Narrative Short Film" loading="lazy">
+                            <img src="portfolio-assets/thumbs/cerberus.jpg?v=4" alt="Cerberus — Narrative Short Film" loading="lazy" decoding="async" width="1280" height="480">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Short Film</span>
                         </div>
@@ -2308,9 +2416,9 @@
                     </div>
 
                     <!-- Last Night -->
-                    <div class="work-video-card" data-category="editing" onclick="openVideoModal('portfolio-assets/videos/last-night-1080p.mp4', 'Last Night', 'Editing &bull; 16mm Colour Grading &bull; Sound Design &amp; Mix &bull; MDFF at TIFF')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour sound" onclick="openVideoModal('portfolio-assets/videos/last-night-1080p.mp4', 'Last Night', 'Editing &bull; 16mm Colour Grading &bull; Sound Design &amp; Mix &bull; MDFF at TIFF')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/last-night.jpg?v=3" alt="Last Night — Bolex 16mm Short Film" loading="lazy">
+                            <img src="portfolio-assets/thumbs/last-night.jpg?v=3" alt="Last Night — Bolex 16mm Short Film" loading="lazy" decoding="async" width="1280" height="960">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">16mm Short</span>
                         </div>
@@ -2325,9 +2433,9 @@
                     </div>
 
                     <!-- I Am Because We Are - Hoop Dreams Documentary -->
-                    <div class="work-video-card" data-category="editing colour sound" onclick="openVideoModal('portfolio-assets/videos/hoop-dreams-doc-1080p.mp4', 'I Am Because We Are — Hoop Dreams', 'Documentary Editing &bull; Colour Grading &bull; Sound Mix &bull; Muk Post')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="editing colour sound" onclick="openVideoModal('portfolio-assets/videos/hoop-dreams-doc-1080p.mp4', 'I Am Because We Are — Hoop Dreams', 'Documentary Editing &bull; Colour Grading &bull; Sound Mix &bull; Muk Post')">
                         <div class="work-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/hoop-dreams-doc.jpg?v=3" alt="I Am Because We Are — Hoop Dreams Documentary" loading="lazy">
+                            <img src="portfolio-assets/thumbs/hoop-dreams-doc.jpg?v=3" alt="I Am Because We Are — Hoop Dreams Documentary" loading="lazy" decoding="async" width="1280" height="720">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                             <span class="work-duration">Documentary</span>
                         </div>
@@ -2387,15 +2495,15 @@
 
             <!-- AWARDS & LAURELS -->
             <div class="laurels-wrapper reveal">
-                <img src="portfolio-assets/site-media/film-laurel-1.png" alt="Film Laurel 1">
-                <img src="portfolio-assets/site-media/film-laurel-2.png" alt="Film Laurel 2">
-                <img src="portfolio-assets/site-media/film-laurel-3.png" alt="Film Laurel 3">
-                <img src="portfolio-assets/site-media/film-laurel-4.png" alt="Film Laurel 4">
+                <img src="portfolio-assets/site-media/film-laurel-1.png" alt="Cerberus — Best Picture Winner Laurel, Toronto Reeljects Film Festival" loading="lazy" decoding="async" width="1920" height="1080">
+                <img src="portfolio-assets/site-media/film-laurel-2.png" alt="To Catch a Bear — Official Screening Laurel, Winter Garden Theatre Toronto" loading="lazy" decoding="async" width="1920" height="1080">
+                <img src="portfolio-assets/site-media/film-laurel-3.png" alt="Last Night — 16mm Short Film Selection Laurel, MDFF at TIFF" loading="lazy" decoding="async" width="1920" height="1080">
+                <img src="portfolio-assets/site-media/film-laurel-4.png" alt="Muk Post — Official Film Festival Selection Laurel" loading="lazy" decoding="async" width="1920" height="1080">
             </div>
 
             <!-- Studio Hardware & Storage Spec Button -->
             <div class="storage-wrapper reveal">
-                <button type="button" class="storage-banner storage-btn-interactive" onclick="openInquiryModal()" title="Inquire about direct RAW ingest & remote workflow">
+                <button type="button" class="storage-banner storage-btn-interactive" onclick="openInquiryModal()" title="Inquire about direct RAW ingest &amp; remote workflow">
                     <span class="storage-badge-dot"></span>
                     <i class="fa-solid fa-hard-drive" style="font-size: 0.82rem; color: #ffffff; opacity: 0.85;"></i>
                     <span>35TB+ Hybrid NVMe SSD &amp; Redundant Cloud Array</span>
@@ -2403,19 +2511,114 @@
                 </button>
             </div>
         </section>
+
+        <!-- PRODUCER & AGENCY FAQS (VISIBLE MATCH TO FAQPAGE JSON-LD) -->
+        <section class="muk-faq-section container" id="faq">
+            <div class="muk-faq-header">
+                <span class="muk-faq-eyebrow">// STUDIO WORKFLOW &amp; BOOKING FAQS</span>
+                <h2 class="muk-faq-title">Producer questions on conform, remote finishing, and quotes.</h2>
+            </div>
+            <div class="muk-faq-list">
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">What post-production services does Muk Post provide?</summary>
+                    <p class="muk-faq-a">Muk Post is a full-service boutique finishing house founded by Jackson McMurdo in Toronto, providing scene-referred DaVinci Resolve colour grading, offline and online commercial/music video editing, Fairlight and Pro Tools 5.1/stereo sound design, custom hand-drawn film titling, and commercial director's treatments.</p>
+                </details>
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">Does Muk Post work with remote clients in London, the UK, and the US?</summary>
+                    <p class="muk-faq-a">Yes. Muk Post operates a 35TB+ hybrid NVMe/cloud storage pipeline with real-time Frame.io 4K review and calibrated Rec.709/DCI-P3 mastering, serving directors, agencies, and production companies across Toronto, London, New York, Los Angeles, and worldwide.</p>
+                </details>
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">How do I book a project or request a post-production quote from Muk Post?</summary>
+                    <p class="muk-faq-a">Submit the 4-field project quote form in the contact section on mukpost.com, launch the optional 3-step spec walkthrough, or email contact@mukpost.com directly with your timeline for a same-day estimate.</p>
+                </details>
+            </div>
+        </section>
     </main>
 
     <!-- CONTACT / FOOTER -->
     <footer id="contact" class="container">
-        <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="footer-logo reveal">
-        
-        <div class="footer-cta-card reveal">
-            <span class="footer-eyebrow">// NOW BOOKING DEC 7&ndash;31 &middot; 2 FINAL 2026 SLOTS</span>
-            <h2 class="footer-headline">Let's get to work.</h2>
-            <p class="footer-subtext">Tell us what you're making — from initial offline assembly to final cinema grade and master delivery.</p>
-            <button type="button" class="footer-inquiry-btn" onclick="openInquiryModal()" data-inquiry>
-                Get in touch ↗
-            </button>
+        <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="footer-logo reveal" loading="lazy" decoding="async" width="256" height="256">
+
+        <div class="muk-intake-wrap">
+            <div class="proof-scope-strip">
+                <div class="proof-cards-grid">
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Best Picture Winner</span>
+                        <span class="proof-card-title">CERBERUS</span>
+                        <span class="proof-card-sub">Toronto Reeljects Film Festival &middot; 5.1 &amp; Stereo Sound Post</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Theatrical Screening</span>
+                        <span class="proof-card-title">To Catch a Bear</span>
+                        <span class="proof-card-sub">Winter Garden Theatre, Toronto &middot; Post Finishing</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Commercial &amp; Broadcast</span>
+                        <span class="proof-card-title">NHL Alumni &amp; Griffin Prize</span>
+                        <span class="proof-card-sub">Editorial, Colour &amp; Broadcast Mix Deliverables</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">16mm Festival Finish</span>
+                        <span class="proof-card-title">Last Night (MDFF at TIFF)</span>
+                        <span class="proof-card-sub">Offline Edit, 16mm Kodak Grade &amp; Sound Mix</span>
+                    </div>
+                </div>
+                <div class="scope-standards-bar">
+                    <span><i class="scope-dot" aria-hidden="true"></i> Same-Day / 24h Itemized Quotes</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Local Toronto NVMe Handoff or Frame.io 4K</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Flat Project or Day Rates — No Lock-In</span>
+                </div>
+            </div>
+
+            <div class="inline-quote-card">
+                <span class="inline-quote-eyebrow"><i class="scope-dot" aria-hidden="true"></i> Dec 7&ndash;31: 2 Final 2026 Slots Open</span>
+                <h2 class="inline-quote-title">Request a project quote.</h2>
+                <p class="inline-quote-sub">Tell us what you are making — from offline assembly to DaVinci Resolve colour and Pro Tools 5.1 delivery. Rough cuts and links are optional if you are still in pre-production.</p>
+
+                <form class="js-muk-inline-quote" id="inlineQuoteHome" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                    <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+                    <div class="inline-quote-grid">
+                        <div class="inline-quote-field">
+                            <label for="homeQuoteName">Your Name *</label>
+                            <input type="text" id="homeQuoteName" name="name" placeholder="First &amp; Last Name" required autocomplete="name">
+                        </div>
+                        <div class="inline-quote-field">
+                            <label for="homeQuoteEmail">Email Address *</label>
+                            <input type="email" id="homeQuoteEmail" name="email" placeholder="you@production.com" required autocomplete="email">
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="homeQuoteService">Project / Service Needed *</label>
+                            <select id="homeQuoteService" name="service_needed" required>
+                                <option value="Full Post-Production (Edit + Colour + Sound)" selected>Full Post-Production (Edit + Colour + 5.1/Stereo Sound)</option>
+                                <option value="Video Editing (Commercial / Narrative / Music Video)">Video Editing (Commercial, Narrative, or Music Video)</option>
+                                <option value="DaVinci Resolve Colour Grading">DaVinci Resolve Colour Grading &amp; 2383 Film Emulation</option>
+                                <option value="Sound Design, 5.1 Mix & RX Dialogue Cleanup">Sound Design, Pro Tools 5.1 Mix &amp; RX Dialogue Cleanup</option>
+                                <option value="Film Title Design & Motion Graphics">Film Title Design, Calligraphy &amp; Motion Graphics</option>
+                                <option value="Creator / Podcast Retainer">YouTube Channel or Multi-Cam Podcast Retainer</option>
+                                <option value="Commercial Director's Treatment">Commercial Director's Treatment (24h–48h Rush)</option>
+                            </select>
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="homeQuoteNotes">Brief, Timeline, or Link <span class="opt">(Optional)</span></label>
+                            <textarea id="homeQuoteNotes" name="project_details" rows="3" placeholder="Optional: target dates, runtime, camera package, or Frame.io / Drive link..."></textarea>
+                        </div>
+                    </div>
+                    <div class="inline-quote-error" role="alert"></div>
+                    <div class="inline-quote-actions">
+                        <button type="submit" class="inline-quote-submit">Request Project Quote &rarr;</button>
+                        <div class="inline-quote-direct">
+                            <a href="tel:+16479476292">+1 (647) 947-6292</a>
+                            <a href="mailto:contact@mukpost.com">contact@mukpost.com</a>
+                            <button type="button" class="inline-quote-modal-link" onclick="openInquiryModal()" data-inquiry>Open 3-step spec estimator ↗</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="inline-quote-success" role="status">
+                    <h3>Quote request received.</h3>
+                    <p>Thank you, <strong class="js-confirm-name"></strong>. Jackson McMurdo has received your inquiry at <strong>contact@mukpost.com</strong> and will reply to <strong class="js-confirm-email"></strong> within 24 hours.</p>
+                </div>
+            </div>
         </div>
 
         <div class="footer-socials reveal">
@@ -2425,25 +2628,63 @@
             <a href="tel:+16479476292" class="social-btn">
                 <i class="fa-solid fa-phone"></i> +1 (647) 947-6292
             </a>
-            <a href="https://www.instagram.com/muk.post/" target="_blank" class="social-btn">
+            <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" class="social-btn">
                 <i class="fa-brands fa-instagram"></i> Instagram
             </a>
-            <a href="https://x.com/muk_post" target="_blank" class="social-btn">
+            <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" class="social-btn">
                 <i class="fa-brands fa-x-twitter"></i> X / Twitter
             </a>
-            <a href="https://www.threads.net/@muk.post" target="_blank" class="social-btn">
+            <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" class="social-btn">
                 <i class="fa-brands fa-threads"></i> Threads
             </a>
-            <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" class="social-btn">
+            <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" class="social-btn">
                 <i class="fa-brands fa-linkedin-in"></i> LinkedIn
             </a>
         </div>
-        <div style="margin-top: 1.4rem; display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;">
-            <a href="post-production-toronto.html" style="color: var(--text-dim); text-decoration: none;">Toronto Post House</a>
-            <a href="colourist-toronto.html" style="color: var(--text-dim); text-decoration: none;">Toronto Colourist</a>
-            <a href="sound-design-toronto.html" style="color: var(--text-dim); text-decoration: none;">Toronto 5.1 Sound &amp; RX</a>
-            <a href="colourist-london.html" style="color: var(--text-dim); text-decoration: none;">London Remote Colourist</a>
-            <a href="treatments.html" style="color: var(--text-dim); text-decoration: none;">Director's Treatments</a>
+
+        <div class="muk-footer-directory">
+            <div class="muk-footer-cols">
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Video Editing</div>
+                    <ul>
+                        <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                        <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                        <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                        <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                    <ul>
+                        <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                        <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                        <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                        <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                    <ul>
+                        <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                        <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                        <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                        <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                    <ul>
+                        <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                        <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                        <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                        <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="muk-footer-bottom-meta">
+                <span>&copy; 2026 Muk Post &middot; Toronto, ON &middot; Remote Finishing Worldwide.</span>
+                <span>Jackson McMurdo &middot; contact@mukpost.com &middot; +1 (647) 947-6292</span>
+            </div>
         </div>
 
     </footer>
@@ -2874,26 +3115,42 @@
                 stage.classList.add('settled');
             }
 
-            // Once the video finishes playing through, lock onto the crisp White M
-            video.addEventListener('ended', settleOnWhite);
-
-            video.addEventListener('timeupdate', () => {
-                // When reached the final White M hold
-                if (video.currentTime >= 3.65) {
-                    settleOnWhite();
-                }
-            });
-
-            // If browser blocks autoplay, settle immediately on crisp White M stencil
-            video.play().catch(() => {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                video.pause();
                 settleOnWhite();
-            });
+            } else {
+                const skipBlackLeadIn = () => {
+                    if (video.currentTime < 0.68) {
+                        try { video.currentTime = 0.68; } catch (_) {}
+                    }
+                };
+                if (video.readyState >= 1) skipBlackLeadIn();
+                else video.addEventListener('loadedmetadata', skipBlackLeadIn, { once: true });
+
+                // Once the video finishes playing through, lock onto the crisp White M
+                video.addEventListener('ended', settleOnWhite);
+
+                video.addEventListener('timeupdate', () => {
+                    // When reached the final White M hold
+                    if (video.currentTime >= 3.65) {
+                        settleOnWhite();
+                    }
+                });
+
+                // If browser blocks autoplay or Low Power Mode stalls on black frame 0, settle on crisp White M stencil
+                video.play().catch(() => {
+                    settleOnWhite();
+                });
+                setTimeout(() => {
+                    if (video.paused || video.currentTime < 0.72) settleOnWhite();
+                }, 1400);
+            }
 
             // Replay animation on click
             stage.addEventListener('click', () => {
                 stage.classList.remove('settled');
-                video.currentTime = 0;
-                video.play().catch(e => console.log('Replay error:', e));
+                try { video.currentTime = 0.68; } catch (_) { video.currentTime = 0; }
+                video.play().catch(e => { settleOnWhite(); });
             });
         })();
     </script>
@@ -2914,7 +3171,7 @@
         </div>
 
         <form id="inquiryForm" novalidate>
-            <!-- Formspree anti-spam honeypot -->
+            <!-- Studio anti-spam honeypot -->
             <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
 
             <!-- STEP 1: What are you making? -->
@@ -2974,7 +3231,11 @@
                     <label class="inquiry-label">Services Required <small>(Select all that apply)</small></label>
                     <div class="services-pills-wrap">
                         <label class="service-pill">
-                            <input type="checkbox" name="services" value="Colour Grading" checked>
+                            <input type="checkbox" name="services" value="Full Post / Video Editing" checked>
+                            <span>Full Post / Video Editing</span>
+                        </label>
+                        <label class="service-pill">
+                            <input type="checkbox" name="services" value="Colour Grading">
                             <span>Colour Grading</span>
                         </label>
                         <label class="service-pill">
@@ -2988,10 +3249,6 @@
                         <label class="service-pill">
                             <input type="checkbox" name="services" value="Motion & Titling">
                             <span>Motion &amp; Titling</span>
-                        </label>
-                        <label class="service-pill">
-                            <input type="checkbox" name="services" value="Full Post Package">
-                            <span>Full Post Package</span>
                         </label>
                     </div>
                 </div>
@@ -3007,13 +3264,14 @@
             <!-- STEP 2: Scope & Technical Specs -->
             <div class="inquiry-step-pane" id="inquiryStep2" data-step="2" style="display: none;">
                 <h3 class="inquiry-heading">Scope &amp; Technical Specs</h3>
-                <p class="inquiry-helper">Share your footage format, timeline, target budget, and rough cut or reference links.</p>
+                <p class="inquiry-helper">Optional if you are still in pre-production — share whatever specs or links you have.</p>
 
                 <div class="inquiry-two-cols">
                     <div class="inquiry-field-group">
                         <label class="inquiry-label" for="inquiryCamera">Camera / Footage Spec</label>
                         <select id="inquiryCamera" name="camera_format" class="inquiry-select">
-                            <option value="Arri Alexa / Mini LF (ProRes / ARRIRAW)" selected>Arri Alexa / Mini LF (ProRes / RAW)</option>
+                            <option value="Not sure yet / Pre-production" selected>Not sure yet / Pre-production</option>
+                            <option value="Arri Alexa / Mini LF (ProRes / ARRIRAW)">Arri Alexa / Mini LF (ProRes / RAW)</option>
                             <option value="RED Cinema (REDCODE RAW / R3D)">RED Cinema (REDCODE RAW / R3D)</option>
                             <option value="Sony Cinema (FX3 / FX6 / Venice / S-Log3)">Sony Cinema (FX3 / FX6 / Venice / S-Log3)</option>
                             <option value="16mm / 35mm Film Scan">16mm / 35mm Film Scan</option>
@@ -3053,8 +3311,8 @@
                 </div>
 
                 <div class="inquiry-field-group">
-                    <label class="inquiry-label" for="inquiryDetails">Rough Cut / Reference Links &amp; Brief <span class="required">*</span></label>
-                    <textarea id="inquiryDetails" name="project_details" class="inquiry-textarea" rows="4" placeholder="Share links to rough cuts or footage (Google Drive, Dropbox, Frame.io, Vimeo), references, and notes on desired look / creative direction..." required></textarea>
+                    <label class="inquiry-label" for="inquiryDetails">Rough Cut / Reference Links &amp; Brief <small>(Optional)</small></label>
+                    <textarea id="inquiryDetails" name="project_details" class="inquiry-textarea" rows="4" placeholder="Optional: share links to rough cuts or footage (Drive, Dropbox, Frame.io, Vimeo), references, or notes..."></textarea>
                 </div>
 
                 <div class="inquiry-error-msg" id="step2Error" style="display: none;"></div>
@@ -3223,7 +3481,7 @@
                     const hash = window.location.hash.toLowerCase();
                     const isTrial = urlParams.get('trial') === 'free' || urlParams.get('trial') === 'true' || urlParams.get('ref') === 'free' || hash.includes('trial');
 
-                    if (hash === '#contact' || hash === '#inquiry' || isTrial) {
+                    if (hash === '#inquiry' || isTrial) {
                         setTimeout(() => {
                             window.openInquiryModal();
                             if (isTrial) {
@@ -3275,15 +3533,6 @@
                 }
                 if (step2Next) {
                     step2Next.addEventListener('click', () => {
-                        const detailsInput = document.getElementById('inquiryDetails');
-                        if (!detailsInput || !detailsInput.value.trim()) {
-                            if (step2Error) {
-                                step2Error.textContent = 'Please share a brief note, rough cut link, or reference for your project so we can quote accurately.';
-                                step2Error.style.display = 'block';
-                            }
-                            if (detailsInput) detailsInput.focus();
-                            return;
-                        }
                         goToStep(3);
                     });
                 }
@@ -3299,6 +3548,8 @@
                 if (form) {
                     form.addEventListener('submit', async (e) => {
                         e.preventDefault();
+                        const gotcha = form.querySelector('input[name="_gotcha"]');
+                        if (gotcha && gotcha.value) return;
 
                         const nameInput = document.getElementById('inquiryName');
                         const emailInput = document.getElementById('inquiryEmail');
@@ -3358,6 +3609,7 @@
                             ? `[FREE TRIAL PILOT — 3 CLIPS] ${nameVal} (@${instagram || 'creator'})`
                             : `[Muk Post Quote Request] ${projectType} — ${nameVal} (${services})`;
 
+                        const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
                         const payload = {
                             "_replyto": emailVal,
                             "_subject": emailSubject,
@@ -3371,7 +3623,13 @@
                             "Estimated Runtime & Deliverables": runtime,
                             "Delivery Timeline": timeline,
                             "Target Budget": budget,
-                            "Rough Cut / Reference Links & Brief": projectDetails
+                            "Rough Cut / Reference Links & Brief": projectDetails || 'Optional / Pre-production',
+                            "Source Page": attr.source_page || '/',
+                            "Landing Page": attr.landing_page || '/',
+                            "First-Touch Referrer": attr.first_touch_referrer || 'direct',
+                            "UTM Source": attr.utm_source || 'direct',
+                            "UTM Medium": attr.utm_medium || 'none',
+                            "UTM Campaign": attr.utm_campaign || 'none'
                         };
 
                         if (step3Submit) {
@@ -3381,7 +3639,7 @@
                         if (step3Error) step3Error.style.display = 'none';
 
                         try {
-                            const response = await fetch('https://formspree.io/f/xrpzyngg', {
+                            const response = await fetch('https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry', {
                                 method: 'POST',
                                 headers: {
                                     'Accept': 'application/json',
@@ -3391,6 +3649,13 @@
                             });
 
                             if (response.ok) {
+                                if (window.mukTrackEvent) {
+                                    window.mukTrackEvent('generate_lead', {
+                                        form_id: 'inquiry_modal_home',
+                                        service_needed: services,
+                                        event_label: projectType
+                                    });
+                                }
                                 form.style.display = 'none';
                                 if (confirmEmail) confirmEmail.textContent = emailVal;
                                 if (confirmName) confirmName.textContent = nameVal;
@@ -3402,13 +3667,13 @@
                                 const errMessage = (errData && errData.errors && errData.errors.map(err => err.message).join(', ')) ||
                                     'There was an issue dispatching your inquiry. Please email us directly at contact@mukpost.com';
                                 if (step3Error) {
-                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">Email directly</a>`;
+                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> &bull; <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>`;
                                     step3Error.style.display = 'block';
                                 }
                             }
                         } catch (err) {
                             if (step3Error) {
-                                step3Error.innerHTML = 'Network error. Please email us directly at <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a>';
+                                step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
                                 step3Error.style.display = 'block';
                             }
                         } finally {
@@ -3428,5 +3693,6 @@
             }
         })();
     </script>
+    <script src="assets/js/muk-analytics.js"></script>
 </body>
 </html>

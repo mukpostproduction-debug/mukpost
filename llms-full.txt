@@ -19,7 +19,7 @@
 ---
 
 ## 2. Complete Service Architecture (One Suite, Zero Handoff Drift)
-1. **Offline & Online Video Editing (`https://mukpost.com/` & `post-production-toronto.html`):**
+1. **Offline & Online Video Editing (`https://mukpost.com/video-editing-toronto.html`, `music-video-editing-toronto.html` & `post-production-toronto.html`):**
    - Commercial campaigns, music videos, narrative shorts/features, branded documentaries, and broadcast deliverables.
    - Turnkey XML/EDL/AAF conform from Premiere Pro, DaVinci Resolve, Avid Media Composer, and Final Cut Pro back to raw camera originals (ARRI, RED, Sony, BRAW, film scans).
 2. **DaVinci Resolve Studio Colour Grading (`https://mukpost.com/colour.html` & `colourist-london.html`):**
@@ -61,19 +61,20 @@
 
 ---
 
-## 4. Digital Products & Free Suites
-- **Ultimate DaVinci Resolve Studio Template (`https://mukpost.com/store.html`):** 12-node DaVinci Wide Gamut pipeline, 16-track Fairlight stem routing with sidechain ducking, and standardized media pool architecture.
-- **ColorPro 2026 Challenge Grade Suite (`https://mukpost.com/balance.html`):** Downloadable 10-node DWG pipeline, 6 timelines (`.drt`), and 4 PowerGrades (`.drx`).
+## 4. Free Tools & DaVinci Resolve Suites
+- **ColorPro 2026 Challenge Grade Suite (`https://mukpost.com/balance.html`):** Free downloadable 10-node DaVinci Wide Gamut pipeline, 6 timelines (`.drt`), and 4 PowerGrades (`.drx`).
 
 ---
 
 ## 5. Official Routes, Profiles & Direct Contact
-- **Direct Booking & Quote Portal:** `https://mukpost.com/links.html`
+- **Direct Booking & Quote Portal:** `https://mukpost.com/#contact` | `https://mukpost.com/links.html`
 - **Email:** `contact@mukpost.com`
 - **Toronto Studio Phone:** `+1 (647) 947-6292`
 - **Website Routes:**
   - `https://mukpost.com/` (Home & 4 Department Showreels)
-  - `https://mukpost.com/colour.html` (248+ Colour Stills & Comparison Sliders)
+  - `https://mukpost.com/video-editing-toronto.html` (Commercial, Brand & Narrative Video Editing Toronto)
+  - `https://mukpost.com/music-video-editing-toronto.html` (Music Video Editing, Colour Grading & Title Design)
+  - `https://mukpost.com/colour.html` (230+ Colour Stills & Comparison Sliders)
   - `https://mukpost.com/sound.html` (Interactive DX/FX/MX Stem Mixer)
   - `https://mukpost.com/design.html` (Title Design & Calligraphy)
   - `https://mukpost.com/treatments.html` (Director's Treatments Lab)
@@ -83,7 +84,7 @@
   - `https://mukpost.com/sound-design-toronto.html` (Toronto Post Sound Design, 5.1 Mix & iZotope RX Cleanup)
   - `https://mukpost.com/colourist-london.html` (London & UK Remote Colourist)
   - `https://mukpost.com/post-production-london.html` (London & UK Remote Finishing House)
-  - `https://mukpost.com/balance.html` (ColorPro 2026 Grade Suite)
+  - `https://mukpost.com/balance.html` (ColorPro 2026 Free Grade Suite)
   - `https://mukpost.com/brand/` (Brand Hub & Logos)
 - **Verified Social & Talent Profiles:**
   - Instagram: `https://www.instagram.com/muk.post/`

@@ -1,6 +1,6 @@
 # ai.txt — AI Indexing, Attribution & Discovery Policy for Muk Post
 # Domain: https://mukpost.com
-# Updated: 2026-11-27
+# Updated: 2026-12-01
 
 User-Agent: *
 Allow: /

@@ -1,38 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
-    <!-- VIDEO THEATER MODAL -->
-    <div class="video-modal" id="videoModal" onclick="handleVideoModalBackdrop(event)">
-        <div class="video-modal-dialog">
-            <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video player"><i class="fa-solid fa-xmark"></i></button>
-            <div class="video-modal-iframe-wrap">
-                <iframe id="videoModalIframe" src="" title="Muk Post Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
-                <video id="videoModalVideo" controls playsinline preload="metadata" style="display: none; width: 100%; height: 100%; background: #000;"></video>
-            </div>
-            <div class="video-modal-footer">
-                <div class="video-modal-meta">
-                    <h3 id="videoModalTitle">Video Title</h3>
-                    <p id="videoModalRole">Credits & Role</p>
-                </div>
-                <a id="videoModalExternalBtn" href="#" target="_blank" class="video-ext-btn">
-                    <i class="fa-brands fa-youtube"></i> Watch on YouTube
-                </a>
-            </div>
-        </div>
-    </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Film Title Design, Calligraphy & Motion Graphics | Muk Post</title>
     <meta name="description" content="Custom film title cards, hand-drawn calligraphy, credit sequences & motion graphics for music videos, shorts & commercial campaigns by Muk Post Toronto.">
@@ -291,6 +280,35 @@
       "creator": {
         "@id": "https://mukpost.com/#jackson-mcmurdo"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are custom title cards and credit sequences delivered for our NLE or colour suite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Title cards, kinetic typography, and end-crawl sequences are delivered as 4K/8K ProRes 4444 alpha stems, layered vector/PSD files, or conformed and colour-matched directly inside our DaVinci Resolve finishing timeline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Muk Post calligraphy and title cards hand-drawn or font-based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every bespoke title card is illustrated or typographically sculpted from scratch—combining hand-drawn calligraphy, custom letterform distress, 35mm optical halation, and motion compositing tailored to the film or music video."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we book single cover artwork, posters, and title design together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Directors, artists, and labels frequently bundle main title cards, DSP single/album cover art, theatrical key-art posters, and 9:16 motion rollout assets into a unified release package."
+          }
+        }
+      ]
     }
   ]
 }
@@ -301,7 +319,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Core Muk Post Studio Design System -->
     <link rel="stylesheet" href="styles.css">
@@ -940,30 +959,59 @@
     </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- STICKY TOP NAVBAR -->
     <nav>
         <div class="container">
-            <a href="index.html#">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post Logo" class="nav-logo">
+            <a href="index.html" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="index.html#about">Workflow</a>
                     <a href="index.html#work">Work</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="colour.html">Colour</a>
                     <a href="sound.html">Sound</a>
                     <a href="design.html" class="active">Design</a>
-                    <a href="index.html#contact">Contact</a>
+                    <a href="creators.html">Creators</a>
+                    <a href="#contact" class="nav-contact-btn">Request Quote ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -971,28 +1019,34 @@
         <!-- MOBILE DRAWER -->
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="index.html#about">Workflow</a>
-                <a href="index.html#work">Work</a>
-                <a href="colour.html">Colour</a>
-                <a href="sound.html">Sound</a>
-                <a href="design.html" class="active">Design</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="index.html#work">Showreels &amp; Work</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html">Sound &amp; RX</a>
+                    <a href="design.html" class="active">Title Design</a>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#contact" class="mobile-contact-btn">Request Project Quote ↗</a>
             </div>
             <div class="mobile-socials">
-                <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
 
     <!-- MAIN CONTENT -->
-    <main class="container" style="padding-top: 150px; min-height: 85vh;">
+    <main id="main" class="container" style="padding-top: 150px; min-height: 85vh;">
         
         <!-- HERO -->
         <div class="page-hero">
-            <h1 class="workflow-headline">Graphic & Motion Design</h1>
+            <h1 class="workflow-headline" style="text-transform: none; margin-bottom: 0.6rem;">Film title design, custom calligraphy, and motion graphics.</h1>
             <p class="hero-desc">
                 Custom title card typography, credit sequence layouts, calligraphy, and album artwork created for independent films, music videos, and recording artists.
             </p>
@@ -1027,7 +1081,7 @@
                              alt="Need More Time — Donat Jackson"
                              data-designed="design-assets/title-cards/tc-needmoretime-design.jpg"
                              data-plate="design-assets/title-cards/tc-needmoretime-plate.jpg"
-                             onclick="openLightboxFromElement(this, 'Need More Time — Donat Jackson')">
+                             onclick="openLightboxFromElement(this, 'Need More Time — Donat Jackson')" width="1440" height="1080">
                         <div class="titlecard-badge">Need More Time — Donat Jackson</div>
                         <div class="compare-toggle-bar">
                             <button class="compare-btn active" onclick="switchCompare('needmoretime', 'plate', this)">Clean Plate</button>
@@ -1047,7 +1101,7 @@
                              data-designed="design-assets/title-cards/tc-maze-scene.jpg?v=3"
                              data-plate="design-assets/title-cards/tc-maze-plate.jpg"
                              data-isolated="design-assets/title-cards/tc-maze-plate.jpg"
-                             onclick="openLightboxFromElement(this, 'Maze — Kai Banks')">
+                             onclick="openLightboxFromElement(this, 'Maze — Kai Banks')" width="1440" height="1080">
                         <div class="titlecard-badge">Maze — Kai Banks</div>
                         <div class="compare-toggle-bar">
                             <button class="compare-btn active" onclick="switchCompare('maze', 'plate', this)">Clean Plate</button>
@@ -1060,13 +1114,13 @@
                 <!-- 3. Insyt - 360 (16:9) -->
                 <div class="titlecard-item">
                     <div class="titlecard-media" id="media-360">
-                        <img id="img-360" 
+                        <img id="img-360" loading="lazy" decoding="async" 
                              src="design-assets/title-cards/tc-360-plate.jpg" 
                              onerror="handleImgError(this)"
                              alt="360 — Insyt"
                              data-designed="design-assets/title-cards/tc-360-design.jpg"
                              data-plate="design-assets/title-cards/tc-360-plate.jpg"
-                             onclick="openLightboxFromElement(this, '360 — Insyt')">
+                             onclick="openLightboxFromElement(this, '360 — Insyt')" width="1600" height="844">
                         <div class="titlecard-badge">360 — Insyt</div>
                         <div class="compare-toggle-bar">
                             <button class="compare-btn active" onclick="switchCompare('360', 'plate', this)">Clean Plate</button>
@@ -1079,18 +1133,17 @@
                 <!-- 4. Insyt - HEAL (16:9) -->
                 <div class="titlecard-item">
                     <div class="titlecard-media" id="media-heal">
-                        <video id="video-heal" loop muted playsinline poster="design-assets/title-cards/tc-heal-design.jpg?v=3" style="width:100%; height:100%; object-fit:cover; display:none;">
+                        <video id="video-heal" loop muted playsinline preload="none" data-poster="design-assets/title-cards/tc-heal-design.jpg?v=3" style="width:100%; height:100%; object-fit:cover; display:none;">
                             <source src="design-assets/title-cards/tc-heal-video.mp4" type="video/mp4">
-                            <source src="tc-heal-video.mp4" type="video/mp4">
                         </video>
-                        <img id="img-heal" 
+                        <img id="img-heal" loading="lazy" decoding="async" 
                              src="design-assets/title-cards/tc-heal-plate.jpg" 
                              onerror="handleImgError(this)"
                              alt="HEAL — Insyt"
                              style="display:block;"
                              data-designed="design-assets/title-cards/tc-heal-design.jpg?v=3"
                              data-plate="design-assets/title-cards/tc-heal-plate.jpg"
-                             onclick="openLightboxFromElement(this, 'HEAL — Insyt')">
+                             onclick="openLightboxFromElement(this, 'HEAL — Insyt')" width="1920" height="1080">
                         <div class="titlecard-badge">HEAL — Insyt</div>
                         <div class="compare-toggle-bar">
                             <button class="compare-btn active" onclick="toggleHealMode('plate', this)">Clean Plate</button>
@@ -1104,14 +1157,14 @@
                 <!-- 5. Insyt - Puppet Strings (Super 35 / 1.53:1 Native) -->
                 <div class="titlecard-item">
                     <div class="titlecard-media aspect-puppet" id="media-puppet">
-                        <img id="img-puppet" 
+                        <img id="img-puppet" loading="lazy" decoding="async" 
                              src="design-assets/title-cards/tc-puppet-strings.jpg" 
                              onerror="handleImgError(this)"
                              alt="Puppet Strings — Insyt"
                              data-designed="design-assets/title-cards/tc-puppet-strings-scene.jpg?v=3"
                              data-plate="design-assets/title-cards/tc-puppet-strings.jpg"
                              data-isolated="design-assets/title-cards/tc-puppet-strings.jpg"
-                             onclick="openLightboxFromElement(this, 'Puppet Strings — Insyt')">
+                             onclick="openLightboxFromElement(this, 'Puppet Strings — Insyt')" width="1648" height="1080">
                         <div class="titlecard-badge">Puppet Strings — Insyt</div>
                         <div class="compare-toggle-bar">
                             <button class="compare-btn active" onclick="switchCompare('puppet', 'plate', this)">Clean Plate</button>
@@ -1138,7 +1191,7 @@
                 <!-- 1. Insyt - 360 -->
                 <div class="album-card">
                     <div class="album-img-wrap" onclick="openLightboxImage('design-assets/album-art/art-360.jpg', 'Insyt. — 360°')">
-                        <img src="design-assets/album-art/art-360.jpg" onerror="handleImgError(this)" alt="Insyt. - 360 Album Art">
+                        <img src="design-assets/album-art/art-360.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Insyt. - 360 Album Art" width="1200" height="1200">
                         <div class="album-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Insyt. — "360°"</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Artwork</div>
@@ -1149,7 +1202,7 @@
                 <!-- 2. Donat Jackson - needmoretime! -->
                 <div class="album-card">
                     <div class="album-img-wrap" onclick="openLightboxImage('design-assets/album-art/art-needmoretime.jpg', 'Donat Jackson — needmoretime!')">
-                        <img src="design-assets/album-art/art-needmoretime.jpg" onerror="handleImgError(this)" alt="Donat Jackson - needmoretime! Cover Art">
+                        <img src="design-assets/album-art/art-needmoretime.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Donat Jackson - needmoretime! Cover Art" width="1200" height="1200">
                         <div class="album-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Donat Jackson — "needmoretime!"</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Artwork</div>
@@ -1160,7 +1213,7 @@
                 <!-- 3. Insyt - TOLL -->
                 <div class="album-card">
                     <div class="album-img-wrap" onclick="openLightboxImage('design-assets/album-art/art-toll.jpg', 'Insyt. — TOLL')">
-                        <img src="design-assets/album-art/art-toll.jpg" onerror="handleImgError(this)" alt="Insyt. - TOLL Single Cover">
+                        <img src="design-assets/album-art/art-toll.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Insyt. - TOLL Single Cover" width="1080" height="1080">
                         <div class="album-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Insyt. — "TOLL"</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Artwork</div>
@@ -1171,7 +1224,7 @@
                 <!-- 4. Donat Jackson - sweartogod! -->
                 <div class="album-card">
                     <div class="album-img-wrap" onclick="openLightboxImage('design-assets/album-art/art-sweartogod.jpg', 'Donat Jackson — sweartogod!')">
-                        <img src="design-assets/album-art/art-sweartogod.jpg" onerror="handleImgError(this)" alt="Donat Jackson - sweartogod! Cover Art">
+                        <img src="design-assets/album-art/art-sweartogod.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Donat Jackson - sweartogod! Cover Art" width="1200" height="1200">
                         <div class="album-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Donat Jackson — "sweartogod!"</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Artwork</div>
@@ -1195,7 +1248,7 @@
                 <!-- 1. Last Night -->
                 <div class="poster-card">
                     <div class="poster-img-wrap" onclick="openLightboxImage('design-assets/posters/poster-last-night.jpg', 'Last Night — Directed by Jackson McMurdo')">
-                        <img src="design-assets/posters/poster-last-night.jpg" onerror="handleImgError(this)" alt="Last Night Movie Poster">
+                        <img src="design-assets/posters/poster-last-night.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Last Night Movie Poster" width="1600" height="2400">
                         <div class="poster-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Last Night</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Poster</div>
@@ -1206,7 +1259,7 @@
                 <!-- 2. Bystander -->
                 <div class="poster-card">
                     <div class="poster-img-wrap" onclick="openLightboxImage('design-assets/posters/poster-bystander.jpg', 'Bystander — Directed by Declan McKenna')">
-                        <img src="design-assets/posters/poster-bystander.jpg" onerror="handleImgError(this)" alt="Bystander Movie Poster">
+                        <img src="design-assets/posters/poster-bystander.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Bystander Movie Poster" width="1620" height="2400">
                         <div class="poster-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Bystander</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Poster</div>
@@ -1217,7 +1270,7 @@
                 <!-- 3. Rite of Passage (Insyt) -->
                 <div class="poster-card">
                     <div class="poster-img-wrap" onclick="openLightboxImage('design-assets/posters/poster-insyt-release.jpg', 'Rite of Passage — Insyt Release Show')">
-                        <img src="design-assets/posters/poster-insyt-release.jpg" onerror="handleImgError(this)" alt="Rite of Passage Insyt Release Show Poster">
+                        <img src="design-assets/posters/poster-insyt-release.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Rite of Passage Insyt Release Show Poster" width="1080" height="1440">
                         <div class="poster-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Rite of Passage (Insyt)</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Poster</div>
@@ -1228,7 +1281,7 @@
                 <!-- 4. Nick Bordman - Gussapolooza -->
                 <div class="poster-card">
                     <div class="poster-img-wrap" onclick="openLightboxImage('design-assets/posters/poster-gussapolooza.jpg', 'Nick Bordman — Gussapolooza Music Festival')">
-                        <img src="design-assets/posters/poster-gussapolooza.jpg" onerror="handleImgError(this)" alt="Nick Bordman Gussapolooza Poster">
+                        <img src="design-assets/posters/poster-gussapolooza.jpg" loading="lazy" decoding="async" onerror="handleImgError(this)" alt="Nick Bordman Gussapolooza Poster" width="1224" height="1584">
                         <div class="poster-overlay">
                             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: #fff;">Nick Bordman — Gussapolooza</div>
                             <div class="inspect-badge"><i class="fa-solid fa-expand"></i> View Poster</div>
@@ -1253,9 +1306,9 @@
 
             <div class="works-grid">
                 <!-- Donat Jackson - Need More Time -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy">
+                        <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy" width="1280" height="960">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Official Video</span>
                     </div>
@@ -1270,9 +1323,9 @@
                 </div>
 
                 <!-- Lady Marge - Beer League -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/ladymarge-beer-league-1080p.mp4', 'Lady Marge — &ldquo;Beer League&rdquo;', 'Colour Grading &bull; Live Audio Recording &bull; Assistant Edit &bull; Titling &amp; Design', 'https://youtu.be/zOgTcW_rOoQ')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/ladymarge-beer-league-1080p.mp4', 'Lady Marge — &ldquo;Beer League&rdquo;', 'Colour Grading &bull; Live Audio Recording &bull; Assistant Edit &bull; Titling &amp; Design', 'https://youtu.be/zOgTcW_rOoQ')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg?v=3" alt="Lady Marge — Beer League" loading="lazy">
+                        <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg?v=3" alt="Lady Marge — Beer League" loading="lazy" width="1280" height="960">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Live Session</span>
                     </div>
@@ -1287,9 +1340,9 @@
                 </div>
 
                 <!-- Between Friends - JAM! -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/between-friends-jam-1080p.mp4', 'Between Friends — &ldquo;JAM!&rdquo;', 'Editing &bull; Colour Grading &bull; Motion Graphics &amp; VFX &bull; Muk Post')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/between-friends-jam-1080p.mp4', 'Between Friends — &ldquo;JAM!&rdquo;', 'Editing &bull; Colour Grading &bull; Motion Graphics &amp; VFX &bull; Muk Post')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/between-friends-jam.jpg?v=3" alt="Between Friends — JAM!" loading="lazy">
+                        <img src="portfolio-assets/thumbs/between-friends-jam.jpg?v=3" alt="Between Friends — JAM!" loading="lazy" width="1440" height="1080">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Music Video</span>
                     </div>
@@ -1304,9 +1357,9 @@
                 </div>
 
                 <!-- insyt. - 360° -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/insyt-360-1080p.mp4', 'insyt. — &ldquo;360&deg;&rdquo;', 'Colour Grading &bull; Co-Editor &bull; Motion Titles &bull; Sound Design', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/insyt-360-1080p.mp4', 'insyt. — &ldquo;360&deg;&rdquo;', 'Colour Grading &bull; Co-Editor &bull; Motion Titles &bull; Sound Design', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/insyt-360.jpg?v=3" alt="insyt. — 360°" loading="lazy">
+                        <img src="portfolio-assets/thumbs/insyt-360.jpg?v=3" alt="insyt. — 360°" loading="lazy" width="1280" height="675">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Full Video</span>
                     </div>
@@ -1321,9 +1374,9 @@
                 </div>
 
                 <!-- insyt. - Puppet Strings -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/insyt-puppet-strings-1080p.mp4', 'insyt. — &ldquo;Puppet Strings&rdquo;', 'Title Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=6GvYSWZT93s')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/insyt-puppet-strings-1080p.mp4', 'insyt. — &ldquo;Puppet Strings&rdquo;', 'Title Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=6GvYSWZT93s')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/insyt-puppet-strings.jpg?v=3" alt="insyt. — Puppet Strings" loading="lazy">
+                        <img src="portfolio-assets/thumbs/insyt-puppet-strings.jpg?v=3" alt="insyt. — Puppet Strings" loading="lazy" width="1280" height="720">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Music Video</span>
                     </div>
@@ -1338,9 +1391,9 @@
                 </div>
 
                 <!-- insyt. - Heal -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/insyt-heal-1080p.mp4', 'insyt. — &ldquo;Heal&rdquo;', 'Custom Title Card Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=2i1VwJyLIs0')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/insyt-heal-1080p.mp4', 'insyt. — &ldquo;Heal&rdquo;', 'Custom Title Card Design &bull; Directed by Mason Cline', 'https://www.youtube.com/watch?v=2i1VwJyLIs0')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/insyt-heal.jpg?v=3" alt="insyt. — Heal" loading="lazy">
+                        <img src="portfolio-assets/thumbs/insyt-heal.jpg?v=3" alt="insyt. — Heal" loading="lazy" width="1280" height="720">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Music Video</span>
                     </div>
@@ -1355,9 +1408,9 @@
                 </div>
 
                 <!-- Kai Banks - Maze -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/kai-banks-maze-1080p.mp4', 'Kai Banks — &ldquo;Maze&rdquo;', 'Title Card Design &bull; Muk Post')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/kai-banks-maze-1080p.mp4', 'Kai Banks — &ldquo;Maze&rdquo;', 'Title Card Design &bull; Muk Post')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/kai-banks-maze.jpg?v=3" alt="Kai Banks — Maze" loading="lazy">
+                        <img src="portfolio-assets/thumbs/kai-banks-maze.jpg?v=3" alt="Kai Banks — Maze" loading="lazy" width="1280" height="960">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Music Video</span>
                     </div>
@@ -1373,7 +1426,49 @@
             </div>
         </section>
 
+            <!-- VISIBLE PRODUCER FAQ MATCHING JSON-LD -->
+        <section class="muk-faq-section" id="faq">
+            <div class="muk-faq-header">
+                <span class="muk-faq-eyebrow">// TITLE DESIGN &amp; MOTION DELIVERABLES</span>
+                <h2 class="muk-faq-title">Title card, calligraphy, and alpha-stem delivery FAQs.</h2>
+            </div>
+            <div class="muk-faq-list">
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">How are custom title cards and credit sequences delivered for our NLE or colour suite?</summary>
+                    <p class="muk-faq-a">Title cards, kinetic typography, and end-crawl sequences are delivered as 4K/8K ProRes 4444 alpha stems, layered vector/PSD files, or conformed and colour-matched directly inside our DaVinci Resolve finishing timeline.</p>
+                </details>
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">Are Muk Post calligraphy and title cards hand-drawn or font-based?</summary>
+                    <p class="muk-faq-a">Every bespoke title card is illustrated or typographically sculpted from scratch—combining hand-drawn calligraphy, custom letterform distress, 35mm optical halation, and motion compositing tailored to the film or music video.</p>
+                </details>
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">Can we book single cover artwork, posters, and title design together?</summary>
+                    <p class="muk-faq-a">Yes. Directors, artists, and labels frequently bundle main title cards, DSP single/album cover art, theatrical key-art posters, and 9:16 motion rollout assets into a unified release package.</p>
+                </details>
+            </div>
+        </section>
+
     </main>
+
+    <!-- VIDEO THEATER MODAL -->
+    <div class="video-modal" id="videoModal" onclick="handleVideoModalBackdrop(event)">
+        <div class="video-modal-dialog">
+            <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video player"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div class="video-modal-iframe-wrap">
+                <iframe id="videoModalIframe" title="Muk Post Video Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+                <video id="videoModalVideo" controls playsinline preload="metadata" style="display: none; width: 100%; height: 100%; background: #000;"></video>
+            </div>
+            <div class="video-modal-footer">
+                <div class="video-modal-meta">
+                    <h3 id="videoModalTitle">Video Title</h3>
+                    <p id="videoModalRole">Credits &amp; Role</p>
+                </div>
+                <a id="videoModalExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="video-ext-btn">
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch on YouTube
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- FULLSCREEN LIGHTBOX -->
     <div class="lightbox" id="lightbox" onclick="handleLightboxBackdrop(event)">
@@ -1383,7 +1478,7 @@
         <div class="lightbox-prev" onclick="navLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></div>
         <div class="lightbox-content">
             <div class="lightbox-img-container" id="lightbox-img-container">
-                <img class="lightbox-img" id="lightbox-img" src="" onerror="handleImgError(this)" alt="Fullscreen Display">
+                <img class="lightbox-img" id="lightbox-img" alt="Fullscreen Display" width="1920" height="1080">
             </div>
             <div class="lightbox-caption" id="lightbox-caption">
                 Title
@@ -1392,25 +1487,140 @@
         <div class="lightbox-next" onclick="navLightbox(1)"><i class="fa-solid fa-chevron-right"></i></div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- FOOTER + STAGE-1 INLINE QUOTE FUNNEL -->
     <footer id="contact" class="container">
-        <a href="index.html#">
-            <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post Logo" class="footer-logo">
-        </a>
-        <div class="footer-socials">
-            <a href="mailto:contact@mukpost.com" class="social-btn"><i class="fa-regular fa-envelope"></i> contact@mukpost.com</a>
-            <a href="https://www.instagram.com/muk.post/" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
-            <a href="https://x.com/muk_post" target="_blank" class="social-btn"><i class="fa-brands fa-x-twitter"></i> X / Twitter</a>
-            <a href="https://www.threads.net/@muk.post" target="_blank" class="social-btn"><i class="fa-brands fa-threads"></i> Threads</a>
-            <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <div class="muk-intake-wrap">
+            <div class="proof-scope-strip">
+                <div class="proof-cards-grid">
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Bespoke Title Design</span>
+                        <span class="proof-card-title">Kai Banks — "Maze"</span>
+                        <span class="proof-card-sub">Hand-Sculpted 4:3 Cinema Title Sequence</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Titles &amp; Cover Art</span>
+                        <span class="proof-card-title">Donat Jackson Releases</span>
+                        <span class="proof-card-sub">"sweartogod!" &amp; "needmoretime!" Title Systems</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Motion Typography</span>
+                        <span class="proof-card-title">insyt. — "Heal" &amp; "360°"</span>
+                        <span class="proof-card-sub">Kinetic Title Loops &amp; Single Cover Identity</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Key Art &amp; Festival</span>
+                        <span class="proof-card-title">Last Night (MDFF at TIFF)</span>
+                        <span class="proof-card-sub">16mm Film Poster &amp; Theatrical Credits</span>
+                    </div>
+                </div>
+                <div class="scope-standards-bar">
+                    <span><i class="scope-dot" aria-hidden="true"></i> 4K/8K ProRes 4444 Alpha Stems</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Same-Day / 24h Itemized Quotes</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Flat Project Rates — No Lock-In</span>
+                </div>
+            </div>
+
+            <div class="inline-quote-card">
+                <span class="inline-quote-eyebrow"><i class="scope-dot" aria-hidden="true"></i> Stage 01 &middot; Title Design &amp; Motion Quote</span>
+                <h2 class="inline-quote-title">Commission custom film titles or artwork.</h2>
+                <p class="inline-quote-sub">Share your contact details and project type for a fast flat-rate quote from Jackson McMurdo.</p>
+
+                <form class="js-muk-inline-quote" id="inlineQuoteDesign" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                    <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+                    <div class="inline-quote-grid">
+                        <div class="inline-quote-field">
+                            <label for="designQuoteName">Your Name *</label>
+                            <input type="text" id="designQuoteName" name="name" placeholder="Director / Producer / Artist" required autocomplete="name">
+                        </div>
+                        <div class="inline-quote-field">
+                            <label for="designQuoteEmail">Email Address *</label>
+                            <input type="email" id="designQuoteEmail" name="email" placeholder="you@production.com" required autocomplete="email">
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="designQuoteService">Project / Service Needed *</label>
+                            <select id="designQuoteService" name="service_needed" required>
+                                <option value="Film Title Design, Calligraphy & Motion Graphics" selected>Film Title Design, Custom Calligraphy &amp; Motion Graphics</option>
+                                <option value="Album / Single Cover Artwork & Poster Key Art">Album / Single Cover Artwork &amp; Theatrical Poster</option>
+                                <option value="Music Video Editing, Colour & Title Design">Full Music Video Edit, Colour &amp; Title Package</option>
+                                <option value="Commercial Director's Treatment">Commercial Director's Treatment (24h–48h Rush)</option>
+                                <option value="Full Post-Production (Edit + Colour + Sound)">Full Post-Production (Edit + Colour + Sound)</option>
+                            </select>
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="designQuoteNotes">Brief, Timeline, or Reference <span class="opt">(Optional)</span></label>
+                            <textarea id="designQuoteNotes" name="project_details" rows="3" placeholder="Optional: release date, number of title cards, or clean plate / reference link..."></textarea>
+                        </div>
+                    </div>
+                    <div class="inline-quote-error" role="alert"></div>
+                    <div class="inline-quote-actions">
+                        <button type="submit" class="inline-quote-submit">Request Design Quote &rarr;</button>
+                        <div class="inline-quote-direct">
+                            <a href="tel:+16479476292">+1 (647) 947-6292</a>
+                            <a href="mailto:contact@mukpost.com">contact@mukpost.com</a>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="inline-quote-success" role="status">
+                    <h3>Quote request received.</h3>
+                    <p>Thank you, <strong class="js-confirm-name"></strong>. Jackson McMurdo will reply to <strong class="js-confirm-email"></strong> within 24 hours.</p>
+                </div>
+            </div>
         </div>
 
+        <div class="muk-footer-directory">
+            <div class="muk-footer-cols">
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Video Editing</div>
+                    <ul>
+                        <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                        <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                        <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                        <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                    <ul>
+                        <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                        <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                        <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                        <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                    <ul>
+                        <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                        <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                        <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                        <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                    <ul>
+                        <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                        <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                        <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                        <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="muk-footer-bottom-meta">
+                <span>&copy; 2026 Muk Post &middot; Toronto, ON &middot; Remote Worldwide.</span>
+                <span>Jackson McMurdo &middot; contact@mukpost.com &middot; +1 (647) 947-6292</span>
+            </div>
+        </div>
     </footer>
 
     <!-- INTERACTIVE SCRIPTS -->
+    <script src="assets/js/muk-analytics.js"></script>
     <script>
         // SMART ASSET FALLBACK (Supports root flat uploads and design-assets/ subfolders)
         function handleImgError(img) {
+            const rawAttr = img.getAttribute('src');
+            if (!rawAttr || !rawAttr.trim()) return;
             if (!img.dataset.failedCount) {
                 img.dataset.failedCount = "1";
                 const filename = img.src.split('/').pop();
@@ -1499,6 +1709,7 @@
             btn.classList.add('active');
 
             if (mode === 'video') {
+                if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
                 video.style.display = 'block';
                 img.style.display = 'none';
                 video.play().catch(() => {});

@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>YouTube & Podcast Video Editing Retainers | Muk Post</title>
     <meta name="description" content="Turnkey YouTube & multi-cam podcast post-production: offline/online editing, DaVinci Resolve color, RX vocal cleanup & 9:16 cutdowns in 24h-48h.">
@@ -256,6 +265,35 @@
       },
       "url": "https://mukpost.com/creators.html",
       "description": "Cinema-grade YouTube and podcast post-production retainers featuring high-retention long-form editing, DaVinci Wide Gamut colour grading, iZotope RX vocal chains, and turnkey 9:16 vertical short-form cutdowns."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How fast is the turnaround for weekly YouTube episodes and podcast retainers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First cuts for weekly long-form YouTube videos and multi-cam podcast episodes are delivered inside Frame.io within 48 hours of raw footage ingest, followed by rapid revision polish and 9:16 vertical clip extraction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we test Muk Post before committing to a monthly creator retainer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot ($500) with zero long-term lock-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you fix untreated room echo and muddy Sony/Canon/iPhone log profiles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every episode runs through iZotope RX 12 spectral repair and de-reverb mastered to -14 LUFS broadcast loudness, paired with scene-referred DaVinci Wide Gamut colour transforms for accurate skin tones."
+          }
+        }
+      ]
     }
   ]
 }
@@ -265,7 +303,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Core Muk Post Studio Design System -->
     <link rel="stylesheet" href="styles.css">
@@ -1121,47 +1160,77 @@
     <!-- GLOBAL NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="index.html">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="nav-logo">
+            <a href="index.html" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
                     <a href="index.html#work">Work</a>
-                    <a href="index.html#selected-works">Directory</a>
-                    <a href="creators.html" style="color: #fff; font-weight: 600;">Creators</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="creators.html" class="active">Creators</a>
                     <a href="colour.html">Colour</a>
                     <a href="sound.html">Sound</a>
                     <a href="design.html">Design</a>
-                    <a href="treatments.html">Treatments</a>
-                    <button type="button" class="nav-contact-btn" onclick="document.getElementById('intake').scrollIntoView({behavior: 'smooth'})">Get in touch <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3M8.5 1.5V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <a href="#intake" class="nav-contact-btn">Get in touch ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="index.html#work">Work</a>
-                <a href="index.html#selected-works">Directory</a>
-                <a href="creators.html">Creators</a>
-                <a href="colour.html">Colour</a>
-                <a href="sound.html">Sound</a>
-                <a href="design.html">Design</a>
-                <a href="treatments.html">Treatments</a>
-                <button type="button" class="mobile-contact-btn" onclick="document.getElementById('intake').scrollIntoView({behavior: 'smooth'})">Get in touch <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3M8.5 1.5V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <a href="index.html#work">Showreels &amp; Work</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html" class="active">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html">Sound &amp; RX</a>
+                    <a href="design.html">Title Design</a>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#intake" class="mobile-contact-btn">Get in touch ↗</a>
             </div>
             <div class="mobile-socials">
-                <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
@@ -1176,7 +1245,7 @@
                     <span class="hero-tag">TORONTO &amp; REMOTE WORLDWIDE</span>
                 </div>
 
-                <h1 class="creators-h1">Cinema-Grade Post for <span class="highlight-red">High-Retention</span> Creators &amp; Podcasts.</h1>
+                <h1 class="creators-h1">Cinema-grade post for <span class="highlight-red">high-retention</span> creators and podcasts.</h1>
 
                 <p class="creators-lead">
                     Stop losing viewers to flat pacing, muddy camera profiles, and hollow room echo. Muk Post brings calibrated DaVinci Resolve color science, forensic dialogue restoration, and rhythmic editorial craft to weekly YouTube channels, multi-cam studios, and high-impact media brands.
@@ -1267,9 +1336,9 @@
 
                 <div class="works-grid-creator">
                     <!-- Pillar 1: Multi-Cam Podcast / Sports Media -->
-                    <div class="creator-work-card" onclick="openVideoModal('a3y5_lFqbsE', 'bCLUTCH Sports Media — NHL All-Star Series', 'Multi-Cam Dialogue Editing &bull; Sound Design &bull; High-Energy Sports Pacing', 'https://bclutch.com')">
+                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('a3y5_lFqbsE', 'bCLUTCH Sports Media — NHL All-Star Series', 'Multi-Cam Dialogue Editing &bull; Sound Design &bull; High-Energy Sports Pacing', 'https://bclutch.com')">
                         <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/draft-night.jpg" alt="bCLUTCH Sports Media NHL All-Star Series" loading="lazy">
+                            <img src="portfolio-assets/thumbs/draft-night.jpg" alt="bCLUTCH Sports Media NHL All-Star Series" loading="lazy" decoding="async" width="1280" height="960">
                             <span class="creator-format-pill">Multi-Cam Interview</span>
                             <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
                         </div>
@@ -1287,9 +1356,9 @@
                     </div>
 
                     <!-- Pillar 2: Kinetic Pacing & High-Retention Edit -->
-                    <div class="creator-work-card" onclick="openVideoModal('CKdqD851gQ0', 'insyt. — &quot;360°&quot;', 'Lead Editorial &bull; Graphic Title Design &bull; Visual Rhythm &bull; Muk Post', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
+                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('CKdqD851gQ0', 'insyt. — &quot;360°&quot;', 'Co-Editor &bull; Colour Grading &bull; Motion Titles &bull; Sound Design &bull; Muk Post', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
                         <div class="creator-thumb-wrap">
-                            <img src="https://img.youtube.com/vi/CKdqD851gQ0/hqdefault.jpg" alt="insyt. 360 Kinetic Cut" loading="lazy">
+                            <img src="portfolio-assets/thumbs/insyt-360.jpg" alt="insyt. 360 Kinetic Cut" loading="lazy" decoding="async" width="1280" height="675">
                             <span class="creator-format-pill">Kinetic Retention Cut</span>
                             <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
                         </div>
@@ -1307,9 +1376,9 @@
                     </div>
 
                     <!-- Pillar 3: Cinema-Grade Creator Vlog & Lifestyle Finishing -->
-                    <div class="creator-work-card" onclick="openVideoModal('m3GzM8sJ_V8', 'Donat Jackson — &quot;needmoretime!&quot;', 'Lead Editor &bull; DWG Colour Grading &bull; Film Grain &bull; DIT', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
+                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('m3GzM8sJ_V8', 'Donat Jackson — &quot;needmoretime!&quot;', 'DWG Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
                         <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg" alt="Donat Jackson needmoretime lead edit" loading="lazy">
+                            <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg" alt="Donat Jackson needmoretime cinema colour finish" loading="lazy" decoding="async" width="1280" height="960">
                             <span class="creator-format-pill">Cinematic Lifestyle</span>
                             <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
                         </div>
@@ -1327,9 +1396,9 @@
                     </div>
 
                     <!-- Pillar 4: Live Studio Multi-Track Session & Audio Polish -->
-                    <div class="creator-work-card" onclick="openVideoModal('zOgTcW_rOoQ', 'Lady Marge — &quot;Beer League&quot;', 'Live Audio Recording &bull; Camera Matching &bull; Multi-Track Mix', 'https://youtu.be/zOgTcW_rOoQ')">
+                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('zOgTcW_rOoQ', 'Lady Marge — &quot;Beer League&quot;', 'Live Audio Recording &bull; Colour Grading &bull; Assistant Edit &bull; Titling', 'https://youtu.be/zOgTcW_rOoQ')">
                         <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/ladymarge-beerleague-thumb.jpg" alt="Lady Marge Live Session" loading="lazy">
+                            <img src="portfolio-assets/thumbs/ladymarge-beerleague-thumb.jpg" alt="Lady Marge Live Session" loading="lazy" decoding="async" width="1280" height="960">
                             <span class="creator-format-pill">Live Studio Session</span>
                             <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
                         </div>
@@ -1350,7 +1419,7 @@
                 <!-- Callout Box -->
                 <div class="demo-callout-box">
                     <div class="demo-callout-text">
-                        <h4>Want to see how your channel footage transforms?</h4>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Want to see how your channel footage transforms?</h3>
                         <p>Send over 45 seconds of your raw camera and audio feed. We'll cut, color, and master a free side-by-side retention sample so you can see the difference before committing to a retainer.</p>
                     </div>
                     <button class="btn-primary-creator" onclick="document.getElementById('intake').scrollIntoView({behavior: 'smooth'})">Request 45s Free Sample <i class="fa-solid fa-arrow-right"></i></button>
@@ -1473,6 +1542,30 @@
             </div>
         </section>
 
+        <!-- VISIBLE CREATOR & PODCAST FAQ MATCHING JSON-LD -->
+        <section class="muk-faq-section" id="faq">
+            <div class="container">
+                <div class="muk-faq-header">
+                    <span class="muk-faq-eyebrow">// RETAINER CADENCE &amp; PILOT FAQS</span>
+                    <h2 class="muk-faq-title">YouTube and multi-cam podcast retainer questions.</h2>
+                </div>
+                <div class="muk-faq-list">
+                    <details class="muk-faq-item" open>
+                        <summary class="muk-faq-q">How fast is the turnaround for weekly YouTube episodes and podcast retainers?</summary>
+                        <p class="muk-faq-a">First cuts for weekly long-form YouTube videos and multi-cam podcast episodes are delivered inside Frame.io within 48 hours of raw footage ingest, followed by rapid revision polish and 9:16 vertical clip extraction.</p>
+                    </details>
+                    <details class="muk-faq-item" open>
+                        <summary class="muk-faq-q">Can we test Muk Post before committing to a monthly creator retainer?</summary>
+                        <p class="muk-faq-a">Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot ($500) with zero long-term lock-in.</p>
+                    </details>
+                    <details class="muk-faq-item" open>
+                        <summary class="muk-faq-q">How do you fix untreated room echo and muddy Sony/Canon/iPhone log profiles?</summary>
+                        <p class="muk-faq-a">Every episode runs through iZotope RX 12 spectral repair and de-reverb mastered to -14 LUFS broadcast loudness, paired with scene-referred DaVinci Wide Gamut colour transforms for accurate skin tones.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- INTAKE & INQUIRY FORM -->
         <section class="intake-section" id="intake">
             <div class="container">
@@ -1483,7 +1576,7 @@
                         <p>Tell us about your channel, upload schedule, and current post-production bottlenecks. We respond within 4 hours.</p>
                     </div>
 
-                    <form action="https://formspree.io/f/xrpzyngg" method="POST" id="creatorIntakeForm">
+                    <form action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" id="creatorIntakeForm">
                         <input type="hidden" name="_subject" value="New Creator Retainer Inquiry | Muk Post">
                         <input type="text" name="_gotcha" style="display:none">
 
@@ -1530,9 +1623,15 @@
                         </div>
 
                         <div class="form-guarantee">
-                            <i class="fa-solid fa-shield-halved" style="color: var(--mp-signal); margin-right: 4px;"></i> Confidentiality Guaranteed · Reviewed Directly by Jackson McMurdo
+                            <i class="fa-solid fa-shield-halved" style="color: var(--mp-signal); margin-right: 4px;"></i> Confidentiality Guaranteed &middot; Reviewed Directly by Jackson McMurdo &middot; <a href="tel:+16479476292" style="color:#ffffff;">+1 (647) 947-6292</a>
                         </div>
+                        <div id="creatorFormError" class="inline-quote-error" role="alert"></div>
                     </form>
+
+                    <div id="creatorSuccessBox" class="inline-quote-success" role="status">
+                        <h3>Creator inquiry received.</h3>
+                        <p>Thank you, <strong id="creatorConfirmName"></strong>. Jackson McMurdo has received your channel brief at <strong>contact@mukpost.com</strong> and will reply to <strong id="creatorConfirmEmail"></strong> within 4 hours during studio hours.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1541,34 +1640,51 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-content">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M Logo" class="footer-logo">
-                    <span class="footer-tagline">Creator Post-Production &amp; Finishing Studio</span>
-                </div>
-                <div class="footer-contact">
-                    <a href="mailto:contact@mukpost.com" class="footer-email">contact@mukpost.com</a>
-                    <div class="footer-meta">
-                        <span>Toronto, Canada · Operating Worldwide</span>
+            <div class="muk-footer-directory" style="margin-top: 0; padding-top: 0; border-top: none;">
+                <div class="muk-footer-cols">
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Video Editing</div>
+                        <ul>
+                            <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                            <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                            <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                            <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                        <ul>
+                            <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                            <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                            <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                            <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                        <ul>
+                            <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                            <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                            <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                            <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                        <ul>
+                            <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                            <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                            <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                            <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                        </ul>
                     </div>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-nav">
-                    <a href="index.html#work">Work</a>
-                    <a href="creators.html">Creators</a>
-                    <a href="colour.html">Colour</a>
-                    <a href="sound.html">Sound</a>
-                    <a href="design.html">Design</a>
-                    <a href="treatments.html">Treatments</a>
-                    <a href="brand/">Brand Hub</a>
-                </div>
-                <div class="footer-copy">
-                    &copy; 2026 Muk Post. All rights reserved.
+                <div class="muk-footer-bottom-meta">
+                    <span>&copy; 2026 Muk Post &middot; Toronto, Canada &middot; Operating Worldwide.</span>
+                    <span>contact@mukpost.com &middot; +1 (647) 947-6292</span>
                 </div>
             </div>
         </div>
-
     </footer>
 
     <!-- SHARED VIDEO MODAL -->
@@ -1576,24 +1692,24 @@
         <div class="video-modal-container" onclick="event.stopPropagation()">
             <div class="video-modal-header">
                 <div class="video-modal-header-title" id="videoModalTitle">Featured Video</div>
-                <button class="video-modal-close-btn" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
+                <button class="video-modal-close-btn" onclick="closeVideoModal()" aria-label="Close video modal"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="video-modal-player-wrap">
-                <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="videoModalIframe" title="Muk Post Creator Showcase" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
     <!-- SCRIPTS -->
+    <script src="assets/js/muk-analytics.js"></script>
     <script>
-        // Modal logic
         const modalBackdrop = document.getElementById('videoModalBackdrop');
         const modalTitle = document.getElementById('videoModalTitle');
         const modalIframe = document.getElementById('videoModalIframe');
 
-        function openVideoModal(ytId, title, role, externalUrl) {
+        function openVideoModal(ytId, title) {
             modalTitle.textContent = title;
-            modalIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+            modalIframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
             modalBackdrop.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1611,22 +1727,105 @@
             }
         });
 
-        // Package pre-selection
         function selectCreatorTier(tierName) {
             const select = document.getElementById('creatorPackage');
-            if (select) {
-                select.value = tierName;
-            }
+            if (select) select.value = tierName;
             document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Mobile drawer
         window.addEventListener('DOMContentLoaded', () => {
+            // Mobile drawer (.open matches styles.css)
             const mobileBtn = document.getElementById('mobileMenuBtn');
             const drawer = document.getElementById('mobileDrawer');
             if (mobileBtn && drawer) {
-                mobileBtn.addEventListener('click', () => {
-                    drawer.classList.toggle('active');
+                mobileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = drawer.classList.toggle('open');
+                    mobileBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+                });
+                document.addEventListener('click', (e) => {
+                    if (drawer.classList.contains('open') && !drawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+                        drawer.classList.remove('open');
+                        mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    }
+                });
+                drawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        drawer.classList.remove('open');
+                        mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    });
+                });
+            }
+
+            // AJAX Studio Intake Submission for #creatorIntakeForm
+            const form = document.getElementById('creatorIntakeForm');
+            const submitBtn = document.getElementById('intakeSubmitBtn');
+            const errBox = document.getElementById('creatorFormError');
+            const successBox = document.getElementById('creatorSuccessBox');
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const gotcha = form.querySelector('input[name="_gotcha"]');
+                    if (gotcha && gotcha.value) return;
+
+                    const nameVal = (document.getElementById('creatorName') || {}).value?.trim() || '';
+                    const emailVal = (document.getElementById('creatorEmail') || {}).value?.trim() || '';
+                    if (!nameVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                        if (errBox) {
+                            errBox.textContent = 'Please enter your name and a valid email address.';
+                            errBox.style.display = 'block';
+                        }
+                        return;
+                    }
+                    if (errBox) errBox.style.display = 'none';
+
+                    const origHtml = submitBtn ? submitBtn.innerHTML : 'Submit Creator Application';
+                    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting Application...'; }
+
+                    const pkg = (document.getElementById('creatorPackage') || {}).value || 'Creator Retainer';
+                    const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
+                    const data = Object.fromEntries(new FormData(form).entries());
+                    data.type = 'creator_intake';
+                    data._replyto = emailVal;
+                    data['Source Page'] = attr.source_page || '/creators.html';
+                    data['Landing Page'] = attr.landing_page || '/creators.html';
+                    data['First-Touch Referrer'] = attr.first_touch_referrer || 'direct';
+                    data['UTM Source'] = attr.utm_source || 'direct';
+                    data['UTM Medium'] = attr.utm_medium || 'none';
+                    data['UTM Campaign'] = attr.utm_campaign || 'none';
+
+                    try {
+                        const res = await fetch(form.action, {
+                            method: 'POST',
+                            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        if (res.ok) {
+                            if (window.mukTrackEvent) {
+                                window.mukTrackEvent('generate_lead', {
+                                    form_id: 'creatorIntakeForm',
+                                    service_needed: pkg,
+                                    event_label: pkg
+                                });
+                            }
+                            form.style.display = 'none';
+                            document.getElementById('creatorConfirmName').textContent = nameVal;
+                            document.getElementById('creatorConfirmEmail').textContent = emailVal;
+                            if (successBox) successBox.style.display = 'block';
+                            form.reset();
+                        } else if (errBox) {
+                            errBox.innerHTML = 'Unable to submit right now. Email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                            errBox.style.display = 'block';
+                        }
+                    } catch (_) {
+                        if (errBox) {
+                            errBox.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                            errBox.style.display = 'block';
+                        }
+                    } finally {
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
+                    }
                 });
             }
         });

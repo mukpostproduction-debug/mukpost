@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
+    </script>
+
     <title>Muk Post Brand System v1.0 | Logos, Type & Color Tokens</title>
     <meta name="description" content="Official Muk Post Brand System v1.0: downloadable logos, Bricolage Grotesque & JetBrains Mono typography, Indigo/Salmon color tokens & style rules.">
     <meta name="keywords" content="muk post brand system, muk post logo, muk post design system, muk post brand guidelines">
@@ -71,6 +90,7 @@
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "description": "Toronto-based remote and local post-production studio founded by Jackson McMurdo. Video editing, DaVinci Resolve Studio color grading, Avid Pro Tools 5.1/stereo sound design, iZotope RX dialogue cleanup, and DIT workflows for narrative films (CERBERUS, To Catch a Bear, SP!KE), music videos, and commercials (NHL Alumni Association, Griffin Poetry Prize).",
       "email": "contact@mukpost.com",
+      "telephone": "+1-647-947-6292",
       "founder": {
         "@type": "Person",
         "@id": "https://mukpost.com/#jackson-mcmurdo",
@@ -165,6 +185,7 @@
       "url": "https://mukpost.com/",
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "email": "contact@mukpost.com",
+      "telephone": "+1-647-947-6292",
       "worksFor": {
         "@id": "https://mukpost.com/#organization"
       },
@@ -225,6 +246,9 @@
   ]
 }
     </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens/muk-tokens.css">
 <link rel="stylesheet" href="hub.css">
 </head>
@@ -233,10 +257,11 @@
 <div class="progress" id="progress"></div>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="Muk Post brand system home">
-    <img src="assets/logos/muk-m_white.png" alt="Muk Post M">
+    <img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post M" width="540" height="546">
     <span class="mono">Brand System · v1.0</span>
   </a>
   <div class="right">
+    <a class="btn" href="../index.html">← Studio</a>
     <a class="btn" href="#checklist">Is it on brand?</a>
     <a class="btn primary" href="downloads/MukPost_BrandKit_v1.0.zip" download>Download kit ↓</a>
   </div>
@@ -254,7 +279,7 @@
   <div class="hero-l">
     <div>
       <span class="label salmon">Brand System · v1.0 · October 2026</span>
-      <h1>The Muk Post<br>brand <em>system.</em></h1>
+      <h1>The Muk Post <br>brand <em>system.</em></h1>
       <p class="lead">Professional grade integration of sight and sound. One page to find the right logo, the right colour and the right words, so nothing gets guessed.</p>
     </div>
     <div>
@@ -265,7 +290,7 @@
   <div class="hero-r">
     <span class="corner tl">M — Primary mark</span>
     <span class="corner tr">Toronto, Canada<br>43.6532° N, 79.3832° W</span>
-    <img class="bigM" src="assets/logos/muk-m_salmon.png" alt="Muk Post spray-textured M">
+    <img class="bigM" src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post spray-textured M" width="540" height="546">
     <span class="corner bl">Salmon on Indigo<br>5.6 : 1</span>
     <span class="corner br">Edit · Colour<br>Sound · Design</span>
   </div>
@@ -281,18 +306,18 @@
     </div>
 
     <div class="grid g3 fx">
-      <div class="card indigo"><span class="label plain">Mission</span><h4>Muk Post is a Toronto post house for music, film and brands.</h4><p>Picture and sound, finished by one team. Edit, colour, sound and design under one roof, delivered remotely.</p></div>
-      <div class="card"><span class="label">Tagline</span><h4 style="font-size:30px">Professional grade integration of sight and sound.</h4><p>Use whole. Don't shorten, reorder or paraphrase. Always ends with a full stop.</p></div>
-      <div class="card"><span class="label">Descriptor</span><h4 style="font-size:30px">Edit · Colour · Sound · Design.</h4><p>The four departments, in this order, separated by a middle dot. Use under the logo or as a footer line.</p></div>
+      <div class="card indigo"><span class="label plain">Mission</span><h3 class="card-h">Muk Post is a Toronto post house for music, film and brands.</h3><p>Picture and sound, finished by one team. Edit, colour, sound and design under one roof, delivered remotely.</p></div>
+      <div class="card"><span class="label">Tagline</span><h3 class="card-h" style="font-size:30px">Professional grade integration of sight and sound.</h3><p>Use whole. Don't shorten, reorder or paraphrase. Always ends with a full stop.</p></div>
+      <div class="card"><span class="label">Descriptor</span><h3 class="card-h" style="font-size:30px">Edit · Colour · Sound · Design.</h3><p>The four departments, in this order, separated by a middle dot. Use under the logo or as a footer line.</p></div>
     </div>
 
     <div class="sub fx">
       <span class="label">Who we make it for</span>
       <div class="aud">
-        <div class="card"><span class="label plain">01</span><div><h4>Musicians and labels</h4><p>Music videos, visualizers, singles. It has to look like a release, not a demo.</p></div></div>
-        <div class="card"><span class="label plain">02</span><div><h4>Independent filmmakers</h4><p>Shorts, features, docs. A finish that holds up on a festival screen.</p></div></div>
-        <div class="card"><span class="label plain">03</span><div><h4>Brands and agencies</h4><p>Campaigns and spots. Clean delivery to spec, on deadline.</p></div></div>
-        <div class="card"><span class="label plain">04</span><div><h4>Weddings and events</h4><p>Films people keep. It has to feel like the day.</p></div></div>
+        <div class="card"><span class="label plain">01</span><div><h3 class="card-h">Musicians and labels</h3><p>Music videos, visualizers, singles. It has to look like a release, not a demo.</p></div></div>
+        <div class="card"><span class="label plain">02</span><div><h3 class="card-h">Independent filmmakers</h3><p>Shorts, features, docs. A finish that holds up on a festival screen.</p></div></div>
+        <div class="card"><span class="label plain">03</span><div><h3 class="card-h">Brands and agencies</h3><p>Campaigns and spots. Clean delivery to spec, on deadline.</p></div></div>
+        <div class="card"><span class="label plain">04</span><div><h3 class="card-h">Weddings and events</h3><p>Films people keep. It has to feel like the day.</p></div></div>
       </div>
       <p class="body" style="margin-top:20px">Position: <b style="color:var(--mp-paper)">a full post house.</b> All four audiences see the same Muk Post. Same system, different work in the grid.</p>
     </div>
@@ -424,20 +449,20 @@ contact@mukpost.com</div>
     </div>
 
     <div class="logo-hero fx">
-      <div class="stage indigo" style="min-height:520px"><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon" style="height:62%;width:auto"><div class="cap"><span>Primary mark · M</span><span>Salmon on Indigo</span></div></div>
+      <div class="stage indigo" style="min-height:520px"><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" style="height:62%;width:auto" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Primary mark · M</span><span>Salmon on Indigo</span></div></div>
       <div class="grid" style="grid-template-rows:1fr 1fr">
-        <div class="stage ink"><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:56%"><div class="cap"><span>Secondary · Wordmark</span><span>Paper on Ink</span></div></div>
-        <div class="stage paper"><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:40%;height:auto;aspect-ratio:1/1;object-fit:cover"><div class="cap"><span>Social · The Tile</span><span>Salmon on Indigo</span></div></div>
+        <div class="stage ink"><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:56%" loading="lazy" decoding="async" width="870" height="280"><div class="cap"><span>Secondary · Wordmark</span><span>Paper on Ink</span></div></div>
+        <div class="stage paper"><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:40%;height:auto;aspect-ratio:1/1;object-fit:cover" loading="lazy" decoding="async" width="1024" height="1024"><div class="cap"><span>Social · The Tile</span><span>Salmon on Indigo</span></div></div>
       </div>
     </div>
 
     <div class="sub fx">
       <span class="label">When to use which</span>
       <div class="fam">
-        <div><div class="stage ink"><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="height:52%;width:auto"></div><div class="fam-note"><b>The M</b>Default hero. Avatars, end cards, favicons, watermarks, navigation marks.</div></div>
-        <div><div class="stage ink"><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:64%"></div><div class="fam-note"><b>The wordmark</b>Centred hero titles, credit lines, document covers. When the name needs to be read.</div></div>
-        <div><div class="stage ink"><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:100%;height:100%;object-fit:cover"></div><div class="fam-note"><b>The tile</b>Profile pictures and app icons. M sits at 56% of the tile, centred.</div></div>
-        <div><div class="stage ink" style="border:1px dashed var(--mp-g3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px"><span class="mono" style="color:var(--mp-salmon);margin-bottom:8px">NEVER TOGETHER</span><div style="display:flex;align-items:center;gap:12px;opacity:0.4"><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon" style="height:28px"><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="height:18px"></div></div><div class="fam-note"><b>The standalone rule</b>Never pair the M beside or above the wordmark. "M MUK" has two M's. Use one or the other.</div></div>
+        <div><div class="stage ink"><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="height:52%;width:auto" loading="lazy" decoding="async" width="540" height="546"></div><div class="fam-note"><b>The M</b>Default hero. Avatars, end cards, favicons, watermarks, navigation marks.</div></div>
+        <div><div class="stage ink"><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:64%" loading="lazy" decoding="async" width="870" height="280"></div><div class="fam-note"><b>The wordmark</b>Centred hero titles, credit lines, document covers. When the name needs to be read.</div></div>
+        <div><div class="stage ink"><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async" width="1024" height="1024"></div><div class="fam-note"><b>The tile</b>Profile pictures and app icons. M sits at 56% of the tile, centred.</div></div>
+        <div><div class="stage ink" style="border:1px dashed var(--mp-g3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px"><span class="mono" style="color:var(--mp-salmon);margin-bottom:8px">NEVER TOGETHER</span><div style="display:flex;align-items:center;gap:12px;opacity:0.4"><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" style="height:28px" loading="lazy" decoding="async" width="540" height="546"><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="height:18px" loading="lazy" decoding="async" width="870" height="280"></div></div><div class="fam-note"><b>The standalone rule</b>Never pair the M beside or above the wordmark. "M MUK" has two M's. Use one or the other.</div></div>
       </div>
     </div>
 
@@ -445,12 +470,12 @@ contact@mukpost.com</div>
       <span class="label">Approved colourways</span>
       <h3>Six combinations. Nothing else.</h3>
       <div class="cw">
-        <div class="stage ink"><span class="ok tag yes">Primary</span><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White"><div class="cap"><span>Paper on Ink</span><span>19.8 : 1</span></div></div>
-        <div class="stage ink"><span class="ok tag yes">Accent</span><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon"><div class="cap"><span>Salmon on Ink</span><span>10.3 : 1</span></div></div>
-        <div class="stage indigo"><span class="ok tag yes">Signature</span><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon"><div class="cap"><span>Salmon on Indigo</span><span>5.6 : 1</span></div></div>
-        <div class="stage indigo"><span class="ok tag yes">Reverse</span><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White"><div class="cap"><span>Paper on Indigo</span><span>10.8 : 1</span></div></div>
-        <div class="stage paper"><span class="ok tag yes">Documents</span><img src="assets/logos/muk-m_ink.png" alt="Muk Post Brand Asset — Muk M Ink"><div class="cap"><span>Ink on Paper</span><span>19.8 : 1</span></div></div>
-        <div class="stage salmon"><span class="ok tag yes">Poster</span><img src="assets/logos/muk-m_ink.png" alt="Muk Post Brand Asset — Muk M Ink"><div class="cap"><span>Ink on Salmon</span><span>10.3 : 1</span></div></div>
+        <div class="stage ink"><span class="ok tag yes">Primary</span><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Paper on Ink</span><span>19.8 : 1</span></div></div>
+        <div class="stage ink"><span class="ok tag yes">Accent</span><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Salmon on Ink</span><span>10.3 : 1</span></div></div>
+        <div class="stage indigo"><span class="ok tag yes">Signature</span><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Salmon on Indigo</span><span>5.6 : 1</span></div></div>
+        <div class="stage indigo"><span class="ok tag yes">Reverse</span><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Paper on Indigo</span><span>10.8 : 1</span></div></div>
+        <div class="stage paper"><span class="ok tag yes">Documents</span><img src="assets/previews/logos/muk-m_ink.webp" alt="Muk Post Brand Asset — Muk M Ink" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Ink on Paper</span><span>19.8 : 1</span></div></div>
+        <div class="stage salmon"><span class="ok tag yes">Poster</span><img src="assets/previews/logos/muk-m_ink.webp" alt="Muk Post Brand Asset — Muk M Ink" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Ink on Salmon</span><span>10.3 : 1</span></div></div>
       </div>
       <div class="callout" style="margin-top:24px"><div class="big">1.8:1</div><p><b style="color:var(--mp-paper)">Indigo logo on black fails.</b> Indigo is a surface, not a text colour. On a black layout the logo is paper or salmon. The indigo logo is only for paper and light backgrounds (10.8 : 1).</p></div>
     </div>
@@ -459,7 +484,7 @@ contact@mukpost.com</div>
       <span class="label">Clear space</span>
       <h3>Half an M, on every side.</h3>
       <div class="clear">
-        <div class="stage g1"><div class="clearbox"><i class="t">x</i><i class="b">x</i><i class="l">x</i><i class="r">x</i><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White"></div></div>
+        <div class="stage g1"><div class="clearbox"><i class="t">x</i><i class="b">x</i><i class="l">x</i><i class="r">x</i><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" loading="lazy" decoding="async" width="540" height="546"></div></div>
         <div class="grid" style="align-content:start">
           <div class="card"><span class="label plain">Rule</span><h4>x = ½ the height of the M.</h4><p>Keep that margin clear of text, edges, other logos and busy image detail on all four sides. The same rule applies to the wordmark (measure from the tallest letter).</p></div>
           <div class="card"><span class="label plain">Placement</span><p>Prefer corners with generous margins, or centred on a clean field. On photography, place over the darkest, calmest part of the frame.</p></div>
@@ -470,9 +495,9 @@ contact@mukpost.com</div>
     <div class="sub fx">
       <span class="label">Minimum size</span>
       <div class="minsz">
-        <div class="card"><h4>The M</h4><div class="row"><div><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="height:16px;width:auto"><small>16 px · 6 mm</small></div><div><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="height:32px;width:auto"><small>32 px</small></div><div><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="height:64px;width:auto"><small>64 px</small></div></div></div>
-        <div class="card"><h4>The wordmark</h4><div class="row"><div><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:48px"><small>48 px · 15 mm</small></div><div><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:96px"><small>96 px</small></div><div><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:160px"><small>160 px</small></div></div></div>
-        <div class="card"><h4>The tile</h4><div class="row"><div><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:24px"><small>24 px · 8 mm</small></div><div><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:48px"><small>48 px</small></div><div><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:80px"><small>80 px</small></div></div></div>
+        <div class="card"><h4>The M</h4><div class="row"><div><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="height:16px;width:auto" loading="lazy" decoding="async" width="540" height="546"><small>16 px · 6 mm</small></div><div><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="height:32px;width:auto" loading="lazy" decoding="async" width="540" height="546"><small>32 px</small></div><div><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="height:64px;width:auto" loading="lazy" decoding="async" width="540" height="546"><small>64 px</small></div></div></div>
+        <div class="card"><h4>The wordmark</h4><div class="row"><div><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:48px" loading="lazy" decoding="async" width="870" height="280"><small>48 px · 15 mm</small></div><div><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:96px" loading="lazy" decoding="async" width="870" height="280"><small>96 px</small></div><div><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="width:160px" loading="lazy" decoding="async" width="870" height="280"><small>160 px</small></div></div></div>
+        <div class="card"><h4>The tile</h4><div class="row"><div><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:24px" loading="lazy" decoding="async" width="1024" height="1024"><small>24 px · 8 mm</small></div><div><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:48px" loading="lazy" decoding="async" width="1024" height="1024"><small>48 px</small></div><div><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:80px" loading="lazy" decoding="async" width="1024" height="1024"><small>80 px</small></div></div></div>
       </div>
       <p class="note">Minimums are v1.0 defaults. The texture needs a few pixels to read, so below these sizes switch to the flat tile.</p>
     </div>
@@ -481,14 +506,14 @@ contact@mukpost.com</div>
       <span class="label">Misuse</span>
       <h3>Eight ways to break it.</h3>
       <div class="misuse">
-        <div><div class="stage ink"><span class="x">✕</span><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon" style="transform:scaleX(1.7)"></div><p class="t"><b>Don't stretch</b> or squash.</p></div>
-        <div><div class="stage ink"><span class="x">✕</span><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon" style="filter:hue-rotate(115deg) saturate(2.4)"></div><p class="t"><b>Don't recolour</b> outside the six colourways.</p></div>
-        <div><div class="stage paper"><span class="x">✕</span><img src="assets/logos/muk-m_ink.png" alt="Muk Post Brand Asset — Muk M Ink" style="filter:drop-shadow(8px 10px 6px rgba(0,0,0,.55))"></div><p class="t"><b>Don't add</b> shadows, glow, bevels or outlines.</p></div>
-        <div><div class="stage ink"><span class="x">✕</span><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="transform:rotate(-16deg)"></div><p class="t"><b>Don't rotate</b> or tilt.</p></div>
-        <div><div class="stage ink"><span class="x">✕</span><img src="assets/logos/muk-m_indigo.png" alt="Muk Post Brand Asset — Muk M Indigo"></div><p class="t"><b>Don't use indigo on black.</b> 1.8 : 1.</p></div>
-        <div><div class="stage ink" style="background:url('assets/stills/needmoretime-office.jpg') center/cover"><span class="x">✕</span><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White" style="height:60%"></div><p class="t"><b>Don't place</b> over busy imagery.</p></div>
+        <div><div class="stage ink"><span class="x">✕</span><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" style="transform:scaleX(1.7)" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't stretch</b> or squash.</p></div>
+        <div><div class="stage ink"><span class="x">✕</span><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" style="filter:hue-rotate(115deg) saturate(2.4)" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't recolour</b> outside the six colourways.</p></div>
+        <div><div class="stage paper"><span class="x">✕</span><img src="assets/previews/logos/muk-m_ink.webp" alt="Muk Post Brand Asset — Muk M Ink" style="filter:drop-shadow(8px 10px 6px rgba(0,0,0,.55))" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't add</b> shadows, glow, bevels or outlines.</p></div>
+        <div><div class="stage ink"><span class="x">✕</span><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="transform:rotate(-16deg)" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't rotate</b> or tilt.</p></div>
+        <div><div class="stage ink"><span class="x">✕</span><img src="assets/previews/logos/muk-m_indigo.webp" alt="Muk Post Brand Asset — Muk M Indigo" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't use indigo on black.</b> 1.8 : 1.</p></div>
+        <div><div class="stage ink" style="background:url('assets/previews/stills/needmoretime-office.webp') center/cover"><span class="x">✕</span><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" style="height:60%" loading="lazy" decoding="async" width="540" height="546"></div><p class="t"><b>Don't place</b> over busy imagery.</p></div>
         <div><div class="stage ink"><span class="x">✕</span><span style="font-family:var(--mp-font-display);font-weight:800;font-size:96px;color:var(--mp-salmon);line-height:1">M</span></div><p class="t"><b>Don't retype it.</b> Use the artwork, not a font.</p></div>
-        <div><div class="stage ink"><span class="x">✕</span><div style="display:flex;align-items:center;gap:12px"><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon" style="height:44px"><img src="assets/logos/muk-wordmark_white.png" alt="Muk Post Brand Asset — Muk Wordmark White" style="height:26px"></div></div><p class="t"><b>Don't pair M + MUK.</b> Never lock the M beside or above the wordmark — it creates an awkward double-M stutter ("M MUK").</p></div>
+        <div><div class="stage ink"><span class="x">✕</span><div style="display:flex;align-items:center;gap:12px"><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" style="height:44px" loading="lazy" decoding="async" width="540" height="546"><img src="assets/previews/logos/muk-wordmark_white.webp" alt="Muk Post Brand Asset — Muk Wordmark White" style="height:26px" loading="lazy" decoding="async" width="870" height="280"></div></div><p class="t"><b>Don't pair M + MUK.</b> Never lock the M beside or above the wordmark — it creates an awkward double-M stutter ("M MUK").</p></div>
       </div>
     </div>
   </div>
@@ -540,15 +565,15 @@ contact@mukpost.com</div>
 
     <div class="spec fx">
       <div class="card"><div class="aa" style="font-family:var(--mp-font-display);font-weight:800">Aa</div>
-        <div class="info"><span class="label">Display</span><h4>Bricolage Grotesque</h4><p>Headlines, titles, big numbers. Weights 600–800. Tight tracking −3% to −4.5%. Slightly quirky ink-traps echo the spray M.</p>
+        <div class="info"><span class="label">Display</span><h3 class="card-h">Bricolage Grotesque</h3><p>Headlines, titles, big numbers. Weights 600–800. Tight tracking −3% to −4.5%. Slightly quirky ink-traps echo the spray M.</p>
           <div class="glyphs" style="font-family:var(--mp-font-display);font-weight:700">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 .,:;!?&amp;@→</div>
           <div class="acts"><a class="btn sm" href="assets/fonts/Bricolage.ttf" download>Download TTF</a><a class="btn sm" target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Bricolage+Grotesque">Google Fonts ↗</a></div></div></div>
       <div class="card"><div class="aa" style="font-family:var(--mp-font-body);font-weight:500">Aa</div>
-        <div class="info"><span class="label">Body</span><h4>Inter</h4><p>Paragraphs, UI, forms, emails. Weights 400, 500, 600. 16 px minimum on screen, 1.55–1.6 line height.</p>
+        <div class="info"><span class="label">Body</span><h3 class="card-h">Inter</h3><p>Paragraphs, UI, forms, emails. Weights 400, 500, 600. 16 px minimum on screen, 1.55–1.6 line height.</p>
           <div class="glyphs" style="font-family:var(--mp-font-body)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 .,:;!?&amp;@→</div>
           <div class="acts"><a class="btn sm" href="assets/fonts/Inter.ttf" download>Download TTF</a><a class="btn sm" target="_blank" rel="noopener" href="https://fonts.google.com/specimen/Inter">Google Fonts ↗</a></div></div></div>
       <div class="card"><div class="aa" style="font-family:var(--mp-font-mono);font-weight:600">Aa</div>
-        <div class="info"><span class="label">Mono</span><h4>JetBrains Mono</h4><p>Labels, buttons, timecodes, specs. Always uppercase, +14–16% tracking, 10–12 px. Prefix section labels with “// ”.</p>
+        <div class="info"><span class="label">Mono</span><h3 class="card-h">JetBrains Mono</h3><p>Labels, buttons, timecodes, specs. Always uppercase, +14–16% tracking, 10–12 px. Prefix section labels with “// ”.</p>
           <div class="glyphs" style="font-family:var(--mp-font-mono);font-size:17px">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 01:00:00:00 → ↗ ↓</div>
           <div class="acts"><a class="btn sm" href="assets/fonts/JetBrainsMono.ttf" download>Download TTF</a><a class="btn sm" target="_blank" rel="noopener" href="https://fonts.google.com/specimen/JetBrains+Mono">Google Fonts ↗</a></div></div></div>
     </div>
@@ -590,22 +615,22 @@ contact@mukpost.com</div>
     </div>
 
     <div class="stills fx">
-      <figure class="w3 h2"><img src="assets/stills/sweartogod-a.jpg" alt="Still from sweartogod!"><figcaption>sweartogod!</figcaption></figure>
-      <figure class="w3"><img src="assets/stills/360-hawk.jpg" alt="Still from 360°"><figcaption>360°</figcaption></figure>
-      <figure><img src="assets/stills/toll-car.jpg" alt="Still from Toll"><figcaption>Toll</figcaption></figure>
-      <figure><img src="assets/stills/beerleague-elder.jpg" alt="Still from Beer League"><figcaption>Beer League</figcaption></figure>
-      <figure><img src="assets/stills/needmoretime-office.jpg" alt="Still from needmoretime!"><figcaption>needmoretime!</figcaption></figure>
-      <figure><img src="assets/stills/needmoretime-night.jpg" alt="Still from needmoretime!"><figcaption>needmoretime!</figcaption></figure>
-      <figure class="w2"><img src="assets/stills/beerleague-goalie.jpg" alt="Still from Beer League"><figcaption>Beer League</figcaption></figure>
-      <figure class="w2"><img src="assets/stills/360-portrait.jpg" alt="Still from 360°"><figcaption>360°</figcaption></figure>
-      <figure><img src="assets/stills/beerleague-keys.jpg" alt="Still from Beer League"><figcaption>Beer League</figcaption></figure>
+      <figure class="w3 h2"><img src="assets/previews/stills/sweartogod-a.webp" alt="Still from sweartogod!" loading="lazy" decoding="async" width="1280" height="960"><figcaption>sweartogod!</figcaption></figure>
+      <figure class="w3"><img src="assets/previews/stills/360-hawk.webp" alt="Still from 360°" loading="lazy" decoding="async" width="1280" height="675"><figcaption>360°</figcaption></figure>
+      <figure><img src="assets/previews/stills/toll-car.webp" alt="Still from Toll" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Toll</figcaption></figure>
+      <figure><img src="assets/previews/stills/beerleague-elder.webp" alt="Still from Beer League" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Beer League</figcaption></figure>
+      <figure><img src="assets/previews/stills/needmoretime-office.webp" alt="Still from needmoretime!" loading="lazy" decoding="async" width="1280" height="960"><figcaption>needmoretime!</figcaption></figure>
+      <figure><img src="assets/previews/stills/needmoretime-night.webp" alt="Still from needmoretime!" loading="lazy" decoding="async" width="1280" height="960"><figcaption>needmoretime!</figcaption></figure>
+      <figure class="w2"><img src="assets/previews/stills/beerleague-goalie.webp" alt="Still from Beer League" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Beer League</figcaption></figure>
+      <figure class="w2"><img src="assets/previews/stills/360-portrait.webp" alt="Still from 360°" loading="lazy" decoding="async" width="1280" height="675"><figcaption>360°</figcaption></figure>
+      <figure><img src="assets/previews/stills/beerleague-keys.webp" alt="Still from Beer League" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Beer League</figcaption></figure>
     </div>
 
     <div class="sub fx">
       <span class="label">The grade</span>
       <h3>Flat in. Graded out.</h3>
       <div class="grid" style="grid-template-columns:1.5fr 1fr">
-        <div class="cmp" id="cmp"><img src="assets/stills/360-hawk.jpg" alt="Graded"><img class="flat" src="assets/stills/360-hawk.jpg" alt="Flat"><span class="lab mono" style="left:14px;color:var(--mp-g6)">Flat</span><span class="lab mono" style="right:14px;color:var(--mp-salmon)">Graded</span><div class="bar" id="cmpBar"></div><input type="range" min="0" max="100" value="50" id="cmpIn" aria-label="Compare flat and graded"></div>
+        <div class="cmp" id="cmp"><img src="assets/previews/stills/360-hawk.webp" alt="Graded" loading="lazy" decoding="async" width="1280" height="675"><img class="flat" src="assets/previews/stills/360-hawk.webp" alt="Flat" loading="lazy" decoding="async" width="1280" height="675"><span class="lab mono" style="left:14px;color:var(--mp-g6)">Flat</span><span class="lab mono" style="right:14px;color:var(--mp-salmon)">Graded</span><div class="bar" id="cmpBar"></div><input type="range" min="0" max="100" value="50" id="cmpIn" aria-label="Compare flat and graded"></div>
         <div class="grid" style="align-content:start">
           <div class="card"><span class="label plain">Look</span><h4>Cinematic, not stylised.</h4><p>Natural skin, deep blacks, controlled highlights. One look per project, held across every frame.</p></div>
           <div class="card"><span class="label plain">Never</span><p>Preset filters, vignettes, light leaks, text on faces, or images we didn't make. Illustration above is a demonstration of flat vs graded, not a real before/after.</p></div>
@@ -616,7 +641,7 @@ contact@mukpost.com</div>
     <div class="sub fx">
       <span class="label">The stamped frame</span>
       <div class="grid" style="grid-template-columns:1fr 1.4fr;align-items:center">
-        <div class="stamp"><img src="assets/stills/toll-car.jpg" alt="Stamped frame example"><div class="lbl mono"><span>Toll</span><span>4 : 3</span></div></div>
+        <div class="stamp"><img src="assets/previews/stills/toll-car.webp" alt="Stamped frame example" loading="lazy" decoding="async" width="1280" height="960"><div class="lbl mono"><span>Toll</span><span>4 : 3</span></div></div>
         <div class="card"><span class="label plain">Treatment</span><h4>Black mat, hairline border, mono caption.</h4><p>The signature way to present a still on social and in the studio. 4:3 frame, 12 px black mat, 1 px #333 border, soft salmon glow (8% opacity), label in JetBrains Mono. Caption states the project, never a claim.</p></div>
       </div>
     </div>
@@ -625,10 +650,10 @@ contact@mukpost.com</div>
       <span class="label">Texture</span>
       <h3>Four grounds. One per layout.</h3>
       <div class="texs">
-        <div class="stage" style="background:url('assets/textures/texture_ink.jpg') center/cover"><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White"><div class="cap"><span>Ink</span><span>Default</span></div></div>
-        <div class="stage indigo"><img src="assets/logos/muk-m_salmon.png" alt="Muk Post Brand Asset — Muk M Salmon"><div class="cap"><span>Indigo</span><span>Signature</span></div></div>
-        <div class="stage salmon"><img src="assets/logos/muk-m_ink.png" alt="Muk Post Brand Asset — Muk M Ink"><div class="cap"><span>Salmon</span><span>Poster</span></div></div>
-        <div class="stage paper"><img src="assets/logos/muk-m_ink.png" alt="Muk Post Brand Asset — Muk M Ink"><div class="cap"><span>Paper</span><span>Documents</span></div></div>
+        <div class="stage" style="background:url('assets/previews/textures/texture_ink.webp') center/cover"><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Ink</span><span>Default</span></div></div>
+        <div class="stage indigo"><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post Brand Asset — Muk M Salmon" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Indigo</span><span>Signature</span></div></div>
+        <div class="stage salmon"><img src="assets/previews/logos/muk-m_ink.webp" alt="Muk Post Brand Asset — Muk M Ink" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Salmon</span><span>Poster</span></div></div>
+        <div class="stage paper"><img src="assets/previews/logos/muk-m_ink.webp" alt="Muk Post Brand Asset — Muk M Ink" loading="lazy" decoding="async" width="540" height="546"><div class="cap"><span>Paper</span><span>Documents</span></div></div>
       </div>
       <p class="note">Textures are the original spray-grain backgrounds. Use at full bleed, crop in close, scale the M large. Never tile, never combine two.</p>
     </div>
@@ -645,8 +670,8 @@ contact@mukpost.com</div>
     </div>
 
     <div class="grid g2 fx">
-      <div class="card"><span class="label">Grid</span><h4>12 columns, 24 px gutters, 48 px margins.</h4><p>Full-bleed on desktop. No narrow centred column. Content max-width 1680 px, then margins grow. 20 px margins on mobile, 4 columns.</p></div>
-      <div class="card"><span class="label">Rules</span><h4>Hairlines, not boxes.</h4><p>Separate with 1 px #1E1E1E lines. Cards are #111 with a 1 px border. Hover raises the border to #333. No shadows on ink.</p></div>
+      <div class="card"><span class="label">Grid</span><h3 class="card-h">12 columns, 24 px gutters, 48 px margins.</h3><p>Full-bleed on desktop. No narrow centred column. Content max-width 1680 px, then margins grow. 20 px margins on mobile, 4 columns.</p></div>
+      <div class="card"><span class="label">Rules</span><h3 class="card-h">Hairlines, not boxes.</h3><p>Separate with 1 px #1E1E1E lines. Cards are #111 with a 1 px border. Hover raises the border to #333. No shadows on ink.</p></div>
     </div>
 
     <div class="grid g2 sub fx">
@@ -674,11 +699,11 @@ contact@mukpost.com</div>
     </div>
 
     <div class="mo fx">
-      <div class="card"><div><span class="label">Web</span><h4>Rise and settle.</h4><p>12 px rise plus fade, 700 ms, expo-out. Hover 200 ms. One reveal per element, never repeated.</p></div>
+      <div class="card"><div><span class="label">Web</span><h3 class="card-h">Rise and settle.</h3><p>12 px rise plus fade, 700 ms, expo-out. Hover 200 ms. One reveal per element, never repeated.</p></div>
         <div class="demo-stage"><div class="rv" id="rv" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span class="label">// Colour stills</span><b style="font-family:var(--mp-font-display);font-size:40px;letter-spacing:-.04em;color:var(--mp-paper);line-height:1">Graded frame.</b><span class="btn sm primary">Get in touch ↗</span></div></div>
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:var(--mp-g5)">cubic-bezier(.16, 1, .3, 1)</span><button class="btn sm" data-replay="rv">Replay ↻</button></div></div>
-      <div class="card"><div><span class="label">Social</span><h4>Grade-in.</h4><p>The signature move: a still starts flat, a scan line sweeps down, and the grade lands. 0.9 s, stepped to 24 fps. Cuts land on the beat.</p></div>
-        <div class="demo-stage"><div class="gi go" id="gi"><img src="assets/stills/needmoretime-night.jpg" alt="Muk Post Brand Asset — Needmoretime Night"></div></div>
+      <div class="card"><div><span class="label">Social</span><h3 class="card-h">Grade-in.</h3><p>The signature move: a still starts flat, a scan line sweeps down, and the grade lands. 0.9 s, stepped to 24 fps. Cuts land on the beat.</p></div>
+        <div class="demo-stage"><div class="gi go" id="gi"><img src="assets/previews/stills/needmoretime-night.webp" alt="Muk Post Brand Asset — Needmoretime Night" loading="lazy" decoding="async" width="1280" height="960"></div></div>
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:var(--mp-g5)">flat → graded · 0.9 s</span><button class="btn sm" data-replay="gi">Replay ↻</button></div></div>
     </div>
 
@@ -715,14 +740,14 @@ contact@mukpost.com</div>
     </div>
 
     <div class="apps fx">
-      <div class="app s7"><div class="shot" style="background:#050505"><div class="mock-site"><div class="nv"><img src="assets/logos/muk-m_white.png" alt="Muk Post Brand Asset — Muk M White"><span>WORK · COLOUR · SOUND · DESIGN</span><span style="color:var(--mp-paper)">GET IN TOUCH ↗</span></div><div class="hh"><span class="label" style="font-size:8px">Colour stills</span><b>Graded frame<br>by frame.</b><span class="b">GET IN TOUCH ↗</span></div><div class="rw"><img src="assets/stills/sweartogod-a.jpg" alt="Muk Post Brand Asset — Sweartogod A"><img src="assets/stills/toll-car.jpg" alt="Muk Post Brand Asset — Toll Car"><img src="assets/stills/beerleague-elder.jpg" alt="Muk Post Brand Asset — Beerleague Elder"><img src="assets/stills/needmoretime-night.jpg" alt="Muk Post Brand Asset — Needmoretime Night"></div></div></div><div class="meta"><span class="label plain">Website</span><p>Ink canvas, full-width, mono nav, one white button.</p></div></div>
+      <div class="app s7"><div class="shot" style="background:#050505"><div class="mock-site"><div class="nv"><img src="assets/previews/logos/muk-m_white.webp" alt="Muk Post Brand Asset — Muk M White" loading="lazy" decoding="async" width="540" height="546"><span>WORK · COLOUR · SOUND · DESIGN</span><span style="color:var(--mp-paper)">GET IN TOUCH ↗</span></div><div class="hh"><span class="label" style="font-size:8px">Colour stills</span><b>Graded frame <br>by frame.</b><span class="b">GET IN TOUCH ↗</span></div><div class="rw"><img src="assets/previews/stills/sweartogod-a.webp" alt="Muk Post Brand Asset — Sweartogod A" loading="lazy" decoding="async" width="1280" height="960"><img src="assets/previews/stills/toll-car.webp" alt="Muk Post Brand Asset — Toll Car" loading="lazy" decoding="async" width="1280" height="960"><img src="assets/previews/stills/beerleague-elder.webp" alt="Muk Post Brand Asset — Beerleague Elder" loading="lazy" decoding="async" width="1280" height="960"><img src="assets/previews/stills/needmoretime-night.webp" alt="Muk Post Brand Asset — Needmoretime Night" loading="lazy" decoding="async" width="1280" height="960"></div></div></div><div class="meta"><span class="label plain">Website</span><p>Ink canvas, full-width, mono nav, one white button.</p></div></div>
 
-      <div class="app s5"><div class="shot" style="background:#050505"><div class="mock-story"><span class="pill" style="align-self:flex-start;height:20px;font-size:7px"><i class="live" style="width:5px;height:5px"></i>Out now</span><b>Title. Artist.</b><div class="stamp"><img src="assets/stills/sweartogod-a.jpg" alt="Muk Post Brand Asset — Sweartogod A"><div class="lbl mono"><span>Post by Muk Post</span><span>4:3</span></div></div><div class="chip">WATCH ON YOUTUBE ↓</div></div></div><div class="meta"><span class="label plain">Story · 9:16</span><p>Status pill, title, stamped frame, one CTA.</p></div></div>
+      <div class="app s5"><div class="shot" style="background:#050505"><div class="mock-story"><span class="pill" style="align-self:flex-start;height:20px;font-size:7px"><i class="live" style="width:5px;height:5px"></i>Out now</span><b>Title. Artist.</b><div class="stamp"><img src="assets/previews/stills/sweartogod-a.webp" alt="Muk Post Brand Asset — Sweartogod A" loading="lazy" decoding="async" width="1280" height="960"><div class="lbl mono"><span>Post by Muk Post</span><span>4:3</span></div></div><div class="chip">WATCH ON YOUTUBE ↓</div></div></div><div class="meta"><span class="label plain">Story · 9:16</span><p>Status pill, title, stamped frame, one CTA.</p></div></div>
 
       <div class="app s8"><div class="shot" style="background:#e9e9ee"><div class="mock-sig" id="sig">
         <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0A0A0A;font-size:13px;line-height:1.5">
           <tr>
-            <td style="padding-right:18px;border-right:2px solid #F8A695;vertical-align:top"><img src="assets/logos/muk-tile_indigo.png" data-abs="https://mukpost.com/brand/assets/logos/muk-tile_indigo.png" width="68" height="68" alt="Muk Post" style="display:block;border:0;width:68px;height:68px"></td>
+            <td style="padding-right:18px;border-right:2px solid #F8A695;vertical-align:top"><img src="assets/logos/muk-tile_indigo.png" data-abs="https://mukpost.com/brand/assets/logos/muk-tile_indigo.png" alt="Muk Post" style="display:block;border:0;width:68px;height:68px" loading="lazy" decoding="async" width="1024" height="1024"></td>
             <td style="padding-left:18px;vertical-align:top">
               <div style="font-weight:700;font-size:15px;color:#0A0A0A">Jackson McMurdo</div>
               <div style="color:#555555">Muk Post · Post-production, Toronto</div>
@@ -732,9 +757,9 @@ contact@mukpost.com</div>
           </tr>
         </table></div></div><div class="meta"><span class="label plain">Email signature · live</span><p style="flex:1">5 approved brand variants available in the email suite.</p><button class="btn sm accent" id="copySig">Copy flagship</button><a href="email/" class="btn sm" target="_blank" style="margin-left:8px">View all 5 variants ↗</a></div></div>
 
-      <div class="app s4"><div class="shot" style="background:#050505;padding:20px"><div class="mock-doc"><div class="hd"><img src="assets/logos/muk-wordmark_ink.png" alt="Muk Post Brand Asset — Muk Wordmark Ink" style="height:16px;width:auto"><span class="mono">Quote № 0000</span></div><h5>Colour, sound<br>and edit.</h5><div class="mono">Project · [Title] &nbsp; Client · [Name]</div><div><div class="ln"><span>Colour grade — [scope]</span><span>$ —</span></div><div class="ln"><span>Sound design and mix</span><span>$ —</span></div><div class="ln"><span>Edit and finishing</span><span>$ —</span></div></div><div class="mono" style="margin-top:auto">contact@mukpost.com · mukpost.com</div></div></div><div class="meta"><span class="label plain">Quote / invoice</span><p>Paper, ink wordmark, mono details.</p></div></div>
+      <div class="app s4"><div class="shot" style="background:#050505;padding:20px"><div class="mock-doc"><div class="hd"><img src="assets/previews/logos/muk-wordmark_ink.webp" alt="Muk Post Brand Asset — Muk Wordmark Ink" style="height:16px;width:auto" loading="lazy" decoding="async" width="870" height="280"><span class="mono">Quote № 0000</span></div><div style="font-family:var(--mp-font-display);font-weight:700;font-size:18px;line-height:1.15;margin:8px 0">Colour, sound <br>and edit.</div><div class="mono">Project · [Title] &nbsp; Client · [Name]</div><div><div class="ln"><span>Colour grade — [scope]</span><span>$ —</span></div><div class="ln"><span>Sound design and mix</span><span>$ —</span></div><div class="ln"><span>Edit and finishing</span><span>$ —</span></div></div><div class="mono" style="margin-top:auto">contact@mukpost.com · mukpost.com</div></div></div><div class="meta"><span class="label plain">Quote / invoice</span><p>Paper, ink wordmark, mono details.</p></div></div>
 
-      <div class="app s6"><div class="shot" style="background:#050505;gap:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center"><img src="assets/logos/muk-tile_indigo.png" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:150px;border-radius:50%"><img src="assets/logos/muk-tile_ink.png" alt="Muk Post Brand Asset — Muk Tile Ink" style="width:150px;border-radius:50%;border:1px solid var(--mp-g3)"><img src="assets/logos/muk-banner_black.png" alt="Muk Post Brand Asset — Muk Banner Black" style="width:100%;margin-top:10px"></div><div class="meta"><span class="label plain">Social avatar &amp; banner</span><p>Indigo tile is primary. Ink tile for dark UIs.</p></div></div>
+      <div class="app s6"><div class="shot" style="background:#050505;gap:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center"><img src="assets/previews/logos/muk-tile_indigo.webp" alt="Muk Post Brand Asset — Muk Tile Indigo" style="width:150px;border-radius:50%" loading="lazy" decoding="async" width="1024" height="1024"><img src="assets/previews/logos/muk-tile_ink.webp" alt="Muk Post Brand Asset — Muk Tile Ink" style="width:150px;border-radius:50%;border:1px solid var(--mp-g3)" loading="lazy" decoding="async" width="1024" height="1024"><img src="assets/previews/logos/muk-banner_black.webp" alt="Muk Post Brand Asset — Muk Banner Black" style="width:100%;margin-top:10px" loading="lazy" decoding="async" width="1280" height="213"></div><div class="meta"><span class="label plain">Social avatar &amp; banner</span><p>Indigo tile is primary. Ink tile for dark UIs.</p></div></div>
 
       <div class="app s6"><div class="shot" style="background:#050505"><div class="mock-card"><div class="mono"><span>Muk Post</span><span>Deck · 16:9</span></div><b>Professional grade integration of sight and sound.</b><div class="mono"><span>Edit · Colour · Sound · Design</span><span>mukpost.com</span></div></div></div><div class="meta"><span class="label plain">Deck title card</span><p>Indigo texture, salmon headline in Bricolage.</p></div></div>
     </div>
@@ -771,7 +796,7 @@ contact@mukpost.com</div>
 
     <div class="check fx">
       <ul class="cl" id="cl"></ul>
-      <div class="verdict" id="verdict"><span class="label plain">Score</span><div class="score"><span id="sc">0</span><small>/10</small></div><div class="meter"><i id="mt"></i></div><h4 id="vh">Nothing checked yet.</h4><p id="vp">Tick what's true. The unchecked items are what to fix.</p><button class="btn sm" id="reset" style="margin-top:22px">Reset</button></div>
+      <div class="verdict" id="verdict"><span class="label plain">Score</span><div class="score"><span id="sc">0</span><small>/10</small></div><div class="meter"><i id="mt"></i></div><h3 class="card-h" id="vh">Nothing checked yet.</h3><p id="vp">Tick what's true. The unchecked items are what to fix.</p><button class="btn sm" id="reset" style="margin-top:22px">Reset</button></div>
     </div>
   </div>
 </section>
@@ -795,14 +820,15 @@ contact@mukpost.com</div>
 <footer class="end">
   <div class="statement">Graded frame <em>by frame.</em></div>
   <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
-    <img src="assets/logos/muk-m_salmon.png" alt="Muk Post" style="height:64px;width:auto">
-    <span class="mono" style="color:var(--mp-g5)">Muk Post · Toronto · contact@mukpost.com · mukpost.com</span>
+    <a href="../index.html" aria-label="Muk Post Home"><img src="assets/previews/logos/muk-m_salmon.webp" alt="Muk Post" style="height:64px;width:auto" loading="lazy" decoding="async" width="540" height="546"></a>
+    <span class="mono" style="color:var(--mp-g5);text-align:right"><a href="../index.html">Home</a> · <a href="../video-editing-toronto.html">Editing</a> · <a href="../music-video-editing-toronto.html">Music Videos</a> · <a href="../colour.html">Colour</a> · <a href="../sound.html">Sound</a> · <a href="../design.html">Design</a> · <a href="../treatments.html">Treatments</a> · <a href="../creators.html">Creators</a> · <a href="../balance.html">Free Tools</a></span>
+    <span class="mono" style="color:var(--mp-g5)">Muk Post · Toronto · <a href="mailto:contact@mukpost.com">contact@mukpost.com</a> · <a href="tel:+16479476292">+1 (647) 947-6292</a></span>
   </div>
-
-    </footer>
+</footer>
 </main>
 
 <div class="toast" id="toast">Copied</div>
 <script src="hub.js"></script>
+  <script src="../assets/js/muk-analytics.js"></script>
 </body>
 </html>

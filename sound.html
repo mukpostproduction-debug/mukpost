@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Post Sound Design, Pro Tools Mixing & RX Cleanup | Muk Post</title>
     <meta name="description" content="5.1 & stereo Pro Tools audio mixing, iZotope RX dialogue cleanup, Foley & Zoom F6 workflows. Hear the live stem mixer from Best Picture winner CERBERUS.">
@@ -302,7 +311,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Core Muk Post Studio Design System -->
     <link rel="stylesheet" href="styles.css">
@@ -334,13 +344,19 @@
             box-shadow: var(--shadow-lg), var(--shadow-inner);
         }
 
-        /* VIDEO VIEWPORT */
-        .video-container {
+        /* VIDEO VIEWPORT (Reset global .video-container 100vw/100dvh to eliminate CLS) */
+        .mixer-rack .video-container {
             position: relative;
+            left: 0;
+            right: 0;
+            margin: 0;
             width: 100%;
+            height: auto;
             background: #000000;
             aspect-ratio: 16 / 9;
             max-height: 520px;
+            border: none;
+            box-shadow: none;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -350,6 +366,7 @@
         video#filmVideo {
             width: 100%;
             height: 100%;
+            aspect-ratio: 16 / 9;
             object-fit: contain;
             background: #000000;
             cursor: pointer;
@@ -958,57 +975,91 @@
 
     <nav>
         <div class="container">
-            <a href="index.html#">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="nav-logo">
+            <a href="index.html" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="index.html#about">Workflow</a>
                     <a href="index.html#work">Work</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="colour.html">Colour</a>
                     <a href="sound.html" class="active">Sound</a>
                     <a href="design.html">Design</a>
-                    <a href="index.html#contact">Contact</a>
+                    <a href="creators.html">Creators</a>
+                    <a href="#contact" class="nav-contact-btn">Request Quote ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="index.html#about">Workflow</a>
-                <a href="index.html#work">Work</a>
-                <a href="colour.html">Colour</a>
-                <a href="sound.html" class="active">Sound</a>
-                <a href="design.html">Design</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="index.html#work">Showreels &amp; Work</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html" class="active">Sound &amp; RX</a>
+                    <a href="design.html">Title Design</a>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#contact" class="mobile-contact-btn">Request Project Quote ↗</a>
             </div>
             <div class="mobile-socials">
-                <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
 
-    <main class="container" style="padding-top: 160px;">
+    <main id="main" class="container" style="padding-top: 160px;">
 
         <!-- HERO HEADER WITH DIRECTOR CREDIT -->
         <div style="text-align: center; margin-bottom: 3.5rem;">
             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.35em; color: var(--text-dim); margin-bottom: 0.8rem; font-weight: 700;">
-                Post-Production Sound & Re-Recording Mixing
+                Avid Pro Tools &amp; Fairlight Audio Post-Production
             </div>
-            <h1 class="workflow-headline" style="margin-bottom: 0.8rem;">Stem Breakdown Mixer</h1>
+            <h1 class="workflow-headline" style="text-transform: none; margin: 0 auto 0.8rem;">Post sound design, 5.1 mixing, and RX dialogue cleanup.</h1>
             <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #fff; margin-bottom: 1.2rem;">
-                Cerberus · Directed by Johnny Tsatsos
+                Interactive Stem Mixer &middot; Cerberus (Dir. Johnny Tsatsos &middot; Best Picture, Toronto Reeljects)
             </div>
             <p style="color: var(--text-dim); max-width: 720px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;">
                 Click anywhere along the multi-track waveforms to scrub from timecode <b>06:03:12</b> to <b>10:33:09</b>. Solo <b>[S]</b> or mute <b>[M]</b> Voice, Music, and Effects to isolate the post-production layers.
@@ -1020,13 +1071,8 @@
             
             <!-- VIDEO VIEWPORT -->
             <div class="video-container">
-                <video id="filmVideo" playsinline preload="metadata">
+                <video id="filmVideo" playsinline preload="none" poster="portfolio-assets/thumbs/cerberus.jpg" width="1920" height="720">
                     <source src="cerberus-web2.mp4" type="video/mp4">
-                    <source src="stem-mixer/cerberus-web2.mp4" type="video/mp4">
-                    <source src="cerberus_web_under25mb.mp4" type="video/mp4">
-                    <source src="stem-mixer/cerberus_web_under25mb.mp4" type="video/mp4">
-                    <source src="cerberus_1080p.mp4" type="video/mp4">
-                    <source src="stem-mixer/cerberus_1080p.mp4" type="video/mp4">
                 </video>
                 <div class="video-overlay-badge" id="videoTcBadge">TC 06:03:12</div>
                 <div class="mix-state-tag" id="mixStateTag">FULL STEREO MIX</div>
@@ -1202,9 +1248,9 @@
 
             <div class="works-grid">
                 <!-- Johnny Tsatsos - Cerberus -->
-                <div class="work-video-card" onclick="document.querySelector('.mixer-rack').scrollIntoView({behavior: 'smooth'})">
+                <div class="work-video-card" role="button" tabindex="0" onclick="document.querySelector('.mixer-rack').scrollIntoView({behavior: 'smooth'})">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/cerberus.jpg?v=4" alt="Cerberus — Narrative Short Film" loading="lazy">
+                        <img src="portfolio-assets/thumbs/cerberus.jpg?v=4" alt="Cerberus — Narrative Short Film" loading="lazy" width="1280" height="480">
                         <div class="work-play-btn"><i class="fa-solid fa-sliders"></i></div>
                         <span class="work-duration">Interactive Stem Mixer</span>
                     </div>
@@ -1219,9 +1265,9 @@
                 </div>
 
                 <!-- Holy Vexation (Full 3-Act Short Film) -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/holy-vexation-1080p.mp4', 'Holy Vexation', 'Sound Editor &bull; Directed by Declan McKenna &bull; DP Dario Butera &bull; Shot on 16mm Kodak', '', 'https://www.instagram.com/p/DRK4xGxEhjg/')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/holy-vexation-1080p.mp4', 'Holy Vexation', 'Sound Editor &bull; Directed by Declan McKenna &bull; DP Dario Butera &bull; Shot on 16mm Kodak', '', 'https://www.instagram.com/p/DRK4xGxEhjg/')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/holy-vexation.jpg?v=3" alt="Holy Vexation — 16mm Short Film" loading="lazy">
+                        <img src="portfolio-assets/thumbs/holy-vexation.jpg?v=3" alt="Holy Vexation — 16mm Short Film" loading="lazy" width="1620" height="1080">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">16mm Film</span>
                     </div>
@@ -1236,9 +1282,9 @@
                 </div>
 
                 <!-- Côté Ibis - Draft Night -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/draft-night.mp4', 'C&ocirc;t&eacute; Ibis — &ldquo;Draft Night&rdquo;', 'Sound Design, Mix &amp; ADR &bull; Directed by Mason Cline &bull; Prod. Pylon Collective', '', 'https://www.instagram.com/p/DQw_MU9kczC/')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/draft-night.mp4', 'C&ocirc;t&eacute; Ibis — &ldquo;Draft Night&rdquo;', 'Sound Design, Mix &amp; ADR &bull; Directed by Mason Cline &bull; Prod. Pylon Collective', '', 'https://www.instagram.com/p/DQw_MU9kczC/')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/draft-night.jpg?v=3" alt="Côté Ibis — Draft Night" loading="lazy">
+                        <img src="portfolio-assets/thumbs/draft-night.jpg?v=3" alt="Côté Ibis — Draft Night" loading="lazy" width="1280" height="960">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Campaign</span>
                     </div>
@@ -1253,9 +1299,9 @@
                 </div>
 
                 <!-- Donat Jackson - Need More Time -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/donatjackson-needmoretime-1080p.mp4', 'Donat Jackson — &ldquo;needmoretime!&rdquo;', 'Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy">
+                        <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg?v=3" alt="Donat Jackson — needmoretime!" loading="lazy" width="1280" height="960">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Official Video</span>
                     </div>
@@ -1270,9 +1316,9 @@
                 </div>
 
                 <!-- Maya Chariandy - SP!KE -->
-                <div class="work-video-card" onclick="openVideoModal('portfolio-assets/videos/spike-1080p.mp4', 'SP!KE', 'Director of Photography &bull; Editing &bull; Sound Design, Foley &amp; Mix &bull; DIT &amp; Festival Deliverables &bull; Directed by Maya Chariandy')">
+                <div class="work-video-card" role="button" tabindex="0" onclick="openVideoModal('portfolio-assets/videos/spike-1080p.mp4', 'SP!KE', 'Director of Photography &bull; Editing &bull; Sound Design, Foley &amp; Mix &bull; DIT &amp; Festival Deliverables &bull; Directed by Maya Chariandy')">
                     <div class="work-thumb-wrap">
-                        <img src="portfolio-assets/thumbs/spike.jpg?v=3" alt="SP!KE — Narrative Short Film" loading="lazy">
+                        <img src="portfolio-assets/thumbs/spike.jpg?v=3" alt="SP!KE — Narrative Short Film" loading="lazy" width="1280" height="720">
                         <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
                         <span class="work-duration">Short Film</span>
                     </div>
@@ -1288,93 +1334,190 @@
             </div>
         </section>
 
+        <!-- VISIBLE PRODUCER FAQ MATCHING JSON-LD -->
+        <section class="muk-faq-section" id="faq">
+            <div class="muk-faq-header">
+                <span class="muk-faq-eyebrow">// AUDIO TURNOVER &amp; STEM DELIVERABLES</span>
+                <h2 class="muk-faq-title">Sound mixing, RX dialogue cleanup, and stem delivery FAQs.</h2>
+            </div>
+            <div class="muk-faq-list">
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">What deliverables are included in a Muk Post sound mix?</summary>
+                    <p class="muk-faq-a">Every full audio finish includes a calibrated master mix (-14 LUFS for web/streaming or -24 LKFS EBU R128 / ATSC A/85 for broadcast/festival) plus separated Dialogue (DX), Music (MX), Sound Effects (FX), and M&amp;E stems.</p>
+                </details>
+                <details class="muk-faq-item" open>
+                    <summary class="muk-faq-q">Can Muk Post salvage noisy location audio?</summary>
+                    <p class="muk-faq-a">Yes. We use iZotope RX spectral repair, phase alignment, and dialogue isolation to clean production dialogue before building environments, Foley, and dynamic mix automation.</p>
+                </details>
+            </div>
+        </section>
+
     </main>
 
     <!-- VIDEO THEATER MODAL -->
     <div class="video-modal" id="videoModal" onclick="handleVideoModalBackdrop(event)">
         <div class="video-modal-dialog">
-            <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video player"><i class="fa-solid fa-xmark"></i></button>
+            <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video player"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="video-modal-iframe-wrap">
-                <iframe id="videoModalIframe" src="" title="Muk Post Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="videoModalIframe" title="Muk Post Video Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
                 <video id="videoModalVideo" controls playsinline preload="metadata" style="display: none;"></video>
             </div>
             <div class="video-modal-footer">
                 <div class="video-modal-meta">
                     <h3 id="videoModalTitle">Video Title</h3>
-                    <p id="videoModalRole">Credits & Role</p>
+                    <p id="videoModalRole">Credits &amp; Role</p>
                 </div>
                 <div class="video-modal-actions">
-                    <a id="videoModalExternalBtn" href="#" target="_blank" class="video-ext-btn" style="display: none;">
-                        <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                    <a id="videoModalExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="video-ext-btn" style="display: none;">
+                        <i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch on YouTube
                     </a>
-                    <a id="videoModalIgBtn" href="#" target="_blank" class="video-ext-btn ig-btn" style="display: none;">
-                        <i class="fa-brands fa-instagram" style="color: #E1306C;"></i> View on Instagram
+                    <a id="videoModalIgBtn" href="#" target="_blank" rel="noopener noreferrer" class="video-ext-btn ig-btn" style="display: none;">
+                        <i class="fa-brands fa-instagram" style="color: #E1306C;" aria-hidden="true"></i> View on Instagram
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- FOOTER + STAGE-1 INLINE QUOTE FUNNEL -->
     <footer id="contact" class="container">
-        <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="footer-logo">
-        
-        <div>
-            <h2 class="workflow-headline" style="margin: 0 auto 0.5rem; text-align: center;">Request a Project Quote</h2>
-            <p style="color: var(--text-dim); max-width: 580px; margin: 0 auto 2.5rem; font-size: 0.9rem; text-align: center;">Fill out the details below to receive a fast, tailored quote directly to your inbox.</p>
+        <div class="muk-intake-wrap">
+            <div class="proof-scope-strip">
+                <div class="proof-cards-grid">
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Best Picture Winner</span>
+                        <span class="proof-card-title">CERBERUS</span>
+                        <span class="proof-card-sub">Toronto Reeljects &middot; 5.1 &amp; Stereo Sound Design &amp; Mix</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">16mm Film Sound</span>
+                        <span class="proof-card-title">Holy Vexation (Pts 1–3)</span>
+                        <span class="proof-card-sub">Dir. Declan McKenna &middot; Sound Editor</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Commercial Mix &amp; ADR</span>
+                        <span class="proof-card-title">Côté Ibis — "Draft Night"</span>
+                        <span class="proof-card-sub">Sound Design, ADR &amp; Broadcast Mix</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-card-tag">Foley &amp; Festival Stems</span>
+                        <span class="proof-card-title">SP!KE &amp; Last Night</span>
+                        <span class="proof-card-sub">Custom Foley, RX Cleanup &amp; DX/MX/FX Stems</span>
+                    </div>
+                </div>
+                <div class="scope-standards-bar">
+                    <span><i class="scope-dot" aria-hidden="true"></i> -24 LKFS Broadcast &amp; -14 LUFS Web Masters</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Separated DX / MX / FX / M&amp;E Stems</span>
+                    <span><i class="scope-dot" aria-hidden="true"></i> Same-Day / 24h Itemized Quotes</span>
+                </div>
+            </div>
+
+            <div class="inline-quote-card">
+                <span class="inline-quote-eyebrow"><i class="scope-dot" aria-hidden="true"></i> Stage 01 &middot; Audio Post &amp; RX Quote</span>
+                <h2 class="inline-quote-title">Book sound design, 5.1 mixing, or dialogue rescue.</h2>
+                <p class="inline-quote-sub">Share your contact details and project type for a fast flat-rate quote from Jackson McMurdo. AAF/OMF turnovers and rough cuts can be shared later.</p>
+
+                <form class="js-muk-inline-quote" id="inlineQuoteSound" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                    <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+                    <div class="inline-quote-grid">
+                        <div class="inline-quote-field">
+                            <label for="soundQuoteName">Your Name *</label>
+                            <input type="text" id="soundQuoteName" name="name" placeholder="Producer / Director / Editor" required autocomplete="name">
+                        </div>
+                        <div class="inline-quote-field">
+                            <label for="soundQuoteEmail">Email Address *</label>
+                            <input type="email" id="soundQuoteEmail" name="email" placeholder="you@production.com" required autocomplete="email">
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="soundQuoteService">Project / Service Needed *</label>
+                            <select id="soundQuoteService" name="service_needed" required>
+                                <option value="Sound Design, 5.1/Stereo Mix & RX Cleanup" selected>Sound Design, Pro Tools 5.1/Stereo Mix &amp; RX Cleanup</option>
+                                <option value="iZotope RX Forensic Dialogue Restoration">iZotope RX Forensic Dialogue Cleanup Only</option>
+                                <option value="Full Post-Production (Edit + Colour + Sound)">Full Post-Production (Edit + Colour + Sound)</option>
+                                <option value="Podcast / Creator Multi-Track Audio Mix">Podcast / Creator Multi-Track Audio Mastering</option>
+                            </select>
+                        </div>
+                        <div class="inline-quote-field full">
+                            <label for="soundQuoteNotes">Runtime, Timeline, or Reference Link <span class="opt">(Optional)</span></label>
+                            <textarea id="soundQuoteNotes" name="project_details" rows="3" placeholder="Optional: estimated runtime, festival/broadcast spec, or rough cut link..."></textarea>
+                        </div>
+                    </div>
+                    <div class="inline-quote-error" role="alert"></div>
+                    <div class="inline-quote-actions">
+                        <button type="submit" class="inline-quote-submit">Request Sound Quote &rarr;</button>
+                        <div class="inline-quote-direct">
+                            <a href="tel:+16479476292">+1 (647) 947-6292</a>
+                            <a href="mailto:contact@mukpost.com">contact@mukpost.com</a>
+                            <a href="sound-design-toronto.html">Toronto 5.1 &amp; RX Specs ↗</a>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="inline-quote-success" role="status">
+                    <h3>Quote request received.</h3>
+                    <p>Thank you, <strong class="js-confirm-name"></strong>. Jackson McMurdo will reply to <strong class="js-confirm-email"></strong> within 24 hours.</p>
+                </div>
+            </div>
         </div>
 
-        <div style="text-align: center; margin-bottom: 2rem;">
-            <a href="index.html#contact" class="submit-btn">Open Main Quote Intake Form</a>
+        <div class="muk-footer-directory">
+            <div class="muk-footer-cols">
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Video Editing</div>
+                    <ul>
+                        <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                        <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                        <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                        <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                    <ul>
+                        <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                        <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                        <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                        <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                    <ul>
+                        <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                        <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                        <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                        <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                    <ul>
+                        <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                        <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                        <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                        <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="muk-footer-bottom-meta">
+                <span>&copy; 2026 Muk Post &middot; Toronto, ON &middot; Remote Worldwide.</span>
+                <span>Jackson McMurdo &middot; contact@mukpost.com &middot; +1 (647) 947-6292</span>
+            </div>
         </div>
-
-        <div class="footer-socials">
-            <a href="mailto:contact@mukpost.com" class="social-btn">
-                <i class="fa-regular fa-envelope"></i> contact@mukpost.com
-            </a>
-            <a href="https://www.instagram.com/muk.post/" target="_blank" class="social-btn">
-                <i class="fa-brands fa-instagram"></i> Instagram
-            </a>
-            <a href="https://x.com/muk_post" target="_blank" class="social-btn">
-                <i class="fa-brands fa-x-twitter"></i> X / Twitter
-            </a>
-            <a href="https://www.threads.net/@muk.post" target="_blank" class="social-btn">
-                <i class="fa-brands fa-threads"></i> Threads
-            </a>
-            <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" class="social-btn">
-                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
-            </a>
-        </div>
-
     </footer>
 
-    <!-- HIDDEN AUDIO ELEMENTS -->
-    <audio id="audioDx" preload="auto">
+    <!-- HIDDEN AUDIO ELEMENTS (Lazy-loaded on first mixer interaction) -->
+    <audio id="audioDx" preload="none">
         <source src="cerberus-dx2.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-dx2.m4a" type="audio/mp4">
-        <source src="cerberus-dx2.wav" type="audio/wav">
-        <source src="stem-mixer/cerberus-dx2.wav" type="audio/wav">
-        <source src="cerberus-dx.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-dx.m4a" type="audio/mp4">
     </audio>
-    <audio id="audioMx" preload="auto">
+    <audio id="audioMx" preload="none">
         <source src="cerberus-mx2.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-mx2.m4a" type="audio/mp4">
-        <source src="cerberus-mx2.wav" type="audio/wav">
-        <source src="stem-mixer/cerberus-mx2.wav" type="audio/wav">
-        <source src="cerberus-mx.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-mx.m4a" type="audio/mp4">
     </audio>
-    <audio id="audioSfx" preload="auto">
+    <audio id="audioSfx" preload="none">
         <source src="cerberus-fx2.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-fx2.m4a" type="audio/mp4">
-        <source src="cerberus-sfx2.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-sfx2.m4a" type="audio/mp4">
-        <source src="cerberus-fx2.wav" type="audio/wav">
-        <source src="stem-mixer/cerberus-fx2.wav" type="audio/wav">
-        <source src="cerberus-sfx.m4a" type="audio/mp4">
-        <source src="stem-mixer/cerberus-sfx.m4a" type="audio/mp4">
     </audio>
+
+    <script src="assets/js/muk-analytics.js"></script>
 
     <!-- MOBILE NAV DRAWER SCRIPT -->
     <script>
@@ -1451,9 +1594,15 @@
         function initWebAudio() {
             if (audioCtx) return;
             audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (video && video.readyState === 0) {
+                try { video.load(); } catch (e) {}
+            }
 
             for (const key in audios) {
                 const el = audios[key];
+                if (el && el.readyState === 0) {
+                    try { el.load(); } catch (e) {}
+                }
                 try {
                     const src = audioCtx.createMediaElementSource(el);
                     const gainNode = audioCtx.createGain();
@@ -1596,30 +1745,102 @@
             syncAcoustics();
         });
 
-        // Transport: Master Play / Pause
+        // Transport: Master Play / Pause (Coordinated multi-stem buffer lockstep)
         const playBtn = document.getElementById("playBtn");
+        let isBuffering = false;
+        let bufferToken = 0;
+        let lastSyncCheck = 0;
+        let savedMixTag = "FULL STEREO MIX";
+
+        function waitMediaReady(el, timeoutMs) {
+            return new Promise((resolve) => {
+                if (!el || el.readyState >= 3) {
+                    resolve();
+                    return;
+                }
+                let done = false;
+                const finish = () => {
+                    if (done) return;
+                    done = true;
+                    el.removeEventListener('canplay', finish);
+                    el.removeEventListener('canplaythrough', finish);
+                    el.removeEventListener('error', finish);
+                    clearTimeout(timer);
+                    resolve();
+                };
+                const timer = setTimeout(finish, timeoutMs || 4500);
+                el.addEventListener('canplay', finish, { once: true });
+                el.addEventListener('canplaythrough', finish, { once: true });
+                el.addEventListener('error', finish, { once: true });
+            });
+        }
+
         function togglePlay() {
             initWebAudio();
             if (audioCtx && audioCtx.state === 'suspended') {
                 audioCtx.resume();
             }
 
-            if (video.paused) {
-                video.muted = true;
-                video.play().catch(e => console.log(e));
-                
-                for (const k in audios) {
-                    audios[k].currentTime = video.currentTime;
-                    audios[k].play().catch(e => console.log(e));
-                }
+            if (!isPlaying) {
                 isPlaying = true;
+                video.muted = true;
                 playBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 2.5H6.5V13.5H3.5V2.5ZM9.5 2.5H12.5V13.5H9.5V2.5Z"/></svg>';
+
+                const allReady = video.readyState >= 3 && Object.values(audios).every(a => a.readyState >= 3);
+
+                // Unlock media gesture privilege on iOS Safari / WebKit synchronously inside click handler
+                video.play().catch(() => {});
+                for (const k in audios) {
+                    if (allReady) {
+                        try { audios[k].currentTime = video.currentTime; } catch (_) {}
+                    }
+                    audios[k].play().catch(() => {});
+                }
+
+                if (!allReady) {
+                    // Hold transport until video + all 3 stems buffer initial Range chunks so no stem runs ahead
+                    video.pause();
+                    for (const k in audios) audios[k].pause();
+                    isBuffering = true;
+                    const myToken = ++bufferToken;
+                    if (mixStateTag && mixStateTag.textContent !== 'BUFFERING STEMS...') {
+                        savedMixTag = mixStateTag.textContent;
+                        mixStateTag.textContent = 'BUFFERING STEMS...';
+                    }
+                    Promise.all([
+                        waitMediaReady(video, 4500),
+                        waitMediaReady(audios.dx, 4500),
+                        waitMediaReady(audios.mx, 4500),
+                        waitMediaReady(audios.sfx, 4500)
+                    ]).then(() => {
+                        if (!isPlaying || myToken !== bufferToken) return;
+                        isBuffering = false;
+                        if (mixStateTag && mixStateTag.textContent === 'BUFFERING STEMS...') {
+                            mixStateTag.textContent = savedMixTag;
+                        }
+                        const t = video.currentTime || 0;
+                        for (const k in audios) {
+                            if (Math.abs((audios[k].currentTime || 0) - t) > 0.05) {
+                                try { audios[k].currentTime = t; } catch (_) {}
+                            }
+                        }
+                        video.play().catch(() => {});
+                        for (const k in audios) {
+                            audios[k].play().catch(() => {});
+                        }
+                    });
+                }
             } else {
+                ++bufferToken;
+                isBuffering = false;
+                isPlaying = false;
                 video.pause();
                 for (const k in audios) {
                     audios[k].pause();
                 }
-                isPlaying = false;
+                if (mixStateTag && mixStateTag.textContent === 'BUFFERING STEMS...') {
+                    mixStateTag.textContent = savedMixTag;
+                }
                 playBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5L13.5 8L4 13.5V2.5Z"/></svg>';
             }
         }
@@ -1628,31 +1849,40 @@
         video.addEventListener("click", togglePlay);
 
         video.addEventListener("seeked", () => {
+            if (isBuffering) return;
             for (const k in audios) {
-                audios[k].currentTime = video.currentTime;
+                if (audios[k].readyState >= 1) {
+                    try { audios[k].currentTime = video.currentTime; } catch (_) {}
+                }
             }
         });
 
         function seekFromEvent(e) {
+            initWebAudio();
             const rect = e.currentTarget.getBoundingClientRect();
             const clickX = e.clientX - rect.left;
             const pct = Math.max(0, Math.min(1, clickX / rect.width));
             const targetTime = pct * (video.duration || TOTAL_DURATION);
 
-            video.currentTime = targetTime;
+            try { video.currentTime = targetTime; } catch (_) {}
             for (const k in audios) {
-                audios[k].currentTime = targetTime;
+                if (audios[k].readyState >= 1) {
+                    try { audios[k].currentTime = targetTime; } catch (_) {}
+                }
             }
         }
 
         document.getElementById("overviewScrubber").addEventListener("click", (e) => {
+            initWebAudio();
             const rect = e.currentTarget.getBoundingClientRect();
             const clickX = e.clientX - rect.left;
             const pct = Math.max(0, Math.min(1, clickX / rect.width));
             const targetTime = pct * (video.duration || TOTAL_DURATION);
-            video.currentTime = targetTime;
+            try { video.currentTime = targetTime; } catch (_) {}
             for (const k in audios) {
-                audios[k].currentTime = targetTime;
+                if (audios[k].readyState >= 1) {
+                    try { audios[k].currentTime = targetTime; } catch (_) {}
+                }
             }
         });
 
@@ -1770,11 +2000,14 @@
             const dur = video.duration || TOTAL_DURATION;
             const pct = Math.max(0, Math.min(1, curTime / dur));
 
-            // Periodic sub-frame drift check to keep all stems tightly in sync with video
-            if (isPlaying && !video.paused) {
+            // Throttled drift check (max 2 Hz, only when both video and stem are buffered & non-seeking)
+            const nowMs = performance.now();
+            if (isPlaying && !isBuffering && !video.paused && !video.seeking && video.readyState >= 3 && (nowMs - lastSyncCheck > 500)) {
+                lastSyncCheck = nowMs;
                 for (const k in audios) {
-                    if (!audios[k].paused && Math.abs(audios[k].currentTime - curTime) > 0.08) {
-                        audios[k].currentTime = curTime;
+                    const a = audios[k];
+                    if (!a.paused && !a.seeking && a.readyState >= 3 && Math.abs(a.currentTime - curTime) > 0.12) {
+                        try { a.currentTime = curTime; } catch (_) {}
                     }
                 }
             }

@@ -32,6 +32,10 @@ Disallow: /emilia-and-john/
 Disallow: /emlia-and-john/
 Disallow: /balence/
 Disallow: /balence.html
+Disallow: /balance/
+Disallow: /sdpn/
+Disallow: /hockeypsychology/
+Disallow: /brand/email/
 Disallow: /youtube.html
 Disallow: /sdPn.html
 Disallow: /portfolio-curator.html

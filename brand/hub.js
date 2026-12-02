@@ -45,16 +45,16 @@
     ['Restraint test', 'Remove half the elements. Does it still work? Then remove them.']
   ];
   var DL = [
-    { g: 'Logo · The M', items: ['m_white', 'm_ink', 'm_salmon', 'm_indigo'].map(function (k) { return { p: 'logos/muk-' + k.replace('_', '_') + '.png', n: 'M · ' + cap(k.split('_')[1]), s: 'PNG · transparent', lt: k.indexOf('ink') > -1 || k.indexOf('indigo') > -1 }; }) },
-    { g: 'Logo · Wordmark', items: ['white', 'ink', 'salmon', 'indigo'].map(function (c) { return { p: 'logos/muk-wordmark_' + c + '.png', n: 'Wordmark · ' + cap(c), s: 'PNG · transparent', lt: c === 'ink' || c === 'indigo' }; }) },
+    { g: 'Logo · The M', items: ['m_white', 'm_ink', 'm_salmon', 'm_indigo'].map(function (k) { return { p: 'logos/muk-' + k.replace('_', '_') + '.png', n: 'M · ' + cap(k.split('_')[1]), s: 'PNG · transparent', lt: k.indexOf('ink') > -1 || k.indexOf('indigo') > -1, w: 679, h: 686 }; }) },
+    { g: 'Logo · Wordmark', items: ['white', 'ink', 'salmon', 'indigo'].map(function (c) { return { p: 'logos/muk-wordmark_' + c + '.png', n: 'Wordmark · ' + cap(c), s: 'PNG · transparent', lt: c === 'ink' || c === 'indigo', w: 870, h: 280 }; }) },
     { g: 'Tiles, avatars and banners', items: [
-      { p: 'logos/muk-tile_indigo.png', n: 'Tile · Indigo', s: 'PNG · 1024²', full: 1 }, { p: 'logos/muk-tile_salmon.png', n: 'Tile · Salmon', s: 'PNG · 1024²', full: 1 },
-      { p: 'logos/muk-tile_ink.png', n: 'Tile · Ink', s: 'PNG · 1024²', full: 1 }, { p: 'logos/muk-pfp_textured.jpg', n: 'Avatar · Textured', s: 'JPG · 1024²', full: 1 },
-      { p: 'logos/muk-banner_black.png', n: 'Banner · Black', s: 'PNG · 2100×350', full: 0 }, { p: 'logos/muk-banner_white.png', n: 'Banner · White', s: 'PNG · 2100×350', full: 0, lt: 1 }] },
+      { p: 'logos/muk-tile_indigo.png', n: 'Tile · Indigo', s: 'PNG · 1024²', full: 1, w: 1024, h: 1024 }, { p: 'logos/muk-tile_salmon.png', n: 'Tile · Salmon', s: 'PNG · 1024²', full: 1, w: 1024, h: 1024 },
+      { p: 'logos/muk-tile_ink.png', n: 'Tile · Ink', s: 'PNG · 1024²', full: 1, w: 1024, h: 1024 }, { p: 'logos/muk-pfp_textured.jpg', n: 'Avatar · Textured', s: 'JPG · 1024²', full: 1, w: 1024, h: 1024 },
+      { p: 'logos/muk-banner_black.png', n: 'Banner · Black', s: 'PNG · 2100×350', full: 0, w: 2100, h: 350 }, { p: 'logos/muk-banner_white.png', n: 'Banner · White', s: 'PNG · 2100×350', full: 0, lt: 1, w: 2100, h: 350 }] },
     { g: 'Textures', items: [
-      { p: 'textures/texture_ink.jpg', n: 'Texture · Ink', s: 'JPG · 2200 w', full: 1 }, { p: 'textures/texture_indigo.jpg', n: 'Texture · Indigo', s: 'JPG · 2200 w', full: 1 },
-      { p: 'textures/texture_salmon.jpg', n: 'Texture · Salmon', s: 'JPG · 2200 w', full: 1 }, { p: 'textures/texture_paper.jpg', n: 'Texture · Paper', s: 'JPG · 2200 w', full: 1 },
-      { p: 'textures/linebreak_white.png', n: 'Line break · White', s: 'PNG', full: 0 }, { p: 'textures/linebreak_ink.png', n: 'Line break · Ink', s: 'PNG', full: 0, lt: 1 }] },
+      { p: 'textures/texture_ink.jpg', n: 'Texture · Ink', s: 'JPG · 2200 w', full: 1, w: 2200, h: 1700 }, { p: 'textures/texture_indigo.jpg', n: 'Texture · Indigo', s: 'JPG · 2200 w', full: 1, w: 2200, h: 1700 },
+      { p: 'textures/texture_salmon.jpg', n: 'Texture · Salmon', s: 'JPG · 2200 w', full: 1, w: 2200, h: 1700 }, { p: 'textures/texture_paper.jpg', n: 'Texture · Paper', s: 'JPG · 2200 w', full: 1, w: 2200, h: 1700 },
+      { p: 'textures/linebreak_white.png', n: 'Line break · White', s: 'PNG', full: 0, w: 1628, h: 16 }, { p: 'textures/linebreak_ink.png', n: 'Line break · Ink', s: 'PNG', full: 0, lt: 1, w: 2930, h: 28 }] },
     { g: 'Fonts, tokens and templates', items: [
       { p: 'fonts/Bricolage.ttf', n: 'Bricolage Grotesque', s: 'TTF · variable', txt: 'Aa', ff: 'var(--mp-font-display)' },
       { p: 'fonts/Inter.ttf', n: 'Inter', s: 'TTF · variable', txt: 'Aa', ff: 'var(--mp-font-body)' },
@@ -164,7 +164,7 @@
     var box = el('<div class="dl-group"><span class="label">' + grp.g + '</span><div class="dls' + (grp.g.indexOf('Logo') === 0 ? ' n4' : '') + '"></div></div>');
     grp.items.forEach(function (it) {
       var path = it.p.indexOf('../') === 0 ? it.p.slice(3) : 'assets/' + it.p;
-      var pv = it.txt ? '<div class="pv txt" style="' + (it.ff ? 'font-family:' + it.ff : 'font-family:var(--mp-font-mono);font-size:34px') + '">' + it.txt + '</div>' : '<div class="pv ' + (it.full ? 'full' : '') + ' ' + (it.lt ? 'lt' : '') + '"><img src="assets/' + it.p + '" alt=""></div>';
+      var pv = it.txt ? '<div class="pv txt" style="' + (it.ff ? 'font-family:' + it.ff : 'font-family:var(--mp-font-mono);font-size:34px') + '">' + it.txt + '</div>' : '<div class="pv ' + (it.full ? 'full' : '') + ' ' + (it.lt ? 'lt' : '') + '"><img src="assets/previews/' + it.p.replace(/\.(png|jpe?g)$/i, '.webp') + '" alt="' + it.n + '" width="' + (it.w || 600) + '" height="' + (it.h || 600) + '" loading="lazy" decoding="async"></div>';
       box.querySelector('.dls').appendChild(el('<a class="dl" href="' + path + '" download>' + pv + '<div class="in"><b>' + it.n + '</b><small>' + it.s + '</small></div></a>'));
     });
     dl.appendChild(box);

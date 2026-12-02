@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Toronto DaVinci Resolve Colourist &amp; DI Suite | Muk Post</title>
     <meta name="description" content="Toronto DaVinci Resolve Studio colourist Jackson McMurdo. ARRI Alexa, RED 8K &amp; 35mm Kodak 2383 film emulation for commercials, music videos &amp; films.">
@@ -33,10 +43,10 @@
     <link rel="manifest" href="https://mukpost.com/site.webmanifest">
     <link rel="canonical" href="https://mukpost.com/colourist-toronto.html">
     <link rel="alternate" hreflang="en-ca" href="https://mukpost.com/colourist-toronto.html">
-    <link rel="alternate" hreflang="en-gb" href="https://mukpost.com/colourist-london.html">
     <link rel="alternate" hreflang="en-us" href="https://mukpost.com/colourist-toronto.html">
     <link rel="alternate" hreflang="en" href="https://mukpost.com/colourist-toronto.html">
     <link rel="alternate" hreflang="x-default" href="https://mukpost.com/colourist-toronto.html">
+    <link rel="alternate" hreflang="en-gb" href="https://mukpost.com/colourist-london.html">
     <link rel="alternate" type="text/markdown" href="https://mukpost.com/llms.txt" title="Muk Post AI &amp; LLM Studio Dossier">
     <link rel="alternate" type="text/markdown" href="https://mukpost.com/llms-full.txt" title="Muk Post Full AI Studio Specification">
 
@@ -284,7 +294,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <link rel="stylesheet" href="styles.css">
 
     <style>
@@ -716,41 +727,79 @@
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- NAVIGATION BAR -->
-    <nav>
+        <nav>
         <div class="container">
-            <a href="index.html#">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post Logo" class="nav-logo">
+            <a href="index.html" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="index.html#about">Workflow</a>
                     <a href="index.html#work">Work</a>
-                    <a href="colour.html" class="active">Colour</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="colour.html">Colour</a>
                     <a href="sound.html">Sound</a>
                     <a href="design.html">Design</a>
-                    <a href="links.html">Links</a>
-                    <a href="#contact" onclick="openInquiryModal()" data-inquiry>Get In Touch</a>
+                    <a href="creators.html">Creators</a>
+                    <a href="#contact" class="nav-contact-btn">Request Quote ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="index.html#about">Workflow</a>
-                <a href="index.html#work">Work</a>
-                <a href="colour.html" class="active">Colour</a>
-                <a href="sound.html">Sound</a>
-                <a href="design.html">Design</a>
-                <a href="links.html">Links</a>
-                <a href="#contact" onclick="openInquiryModal(); closeMobileDrawer();" data-inquiry>Get In Touch</a>
+                <a href="index.html#work">Showreels &amp; Work</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html">Sound &amp; RX</a>
+                    <a href="design.html">Title Design</a>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#contact" class="mobile-contact-btn">Request Project Quote ↗</a>
+            </div>
+            <div class="mobile-socials">
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
@@ -764,9 +813,7 @@
                     <span>Toronto &amp; GTA Colour Suite &bull; Local Drive Handoff &amp; Remote Frame.io 4K</span>
                 </div>
 
-                <h1 class="to-title">
-                    Toronto DaVinci Resolve <span>Colourist &amp; DI Suite</span>.
-                </h1>
+                <h1 class="to-title">Toronto DaVinci Resolve <span>colourist and DI suite</span>.</h1>
 
                 <p class="to-lead">
                     Scene-referred DaVinci Wide Gamut colour grading, custom 35mm Kodak 2383 film print emulation, and Calman-calibrated Rec.709 / DCI-P3 mastering by senior colourist Jackson McMurdo. Built for Toronto commercial agencies, music video directors, and narrative DPs shooting ARRI, RED, Sony, and 16mm/35mm film.
@@ -819,9 +866,9 @@
                 <div class="compare-grid">
                     <div class="compare-card">
                         <div class="ba-slider" data-slider>
-                            <img src="portfolio-assets/site-media/grade-compare-1-after.jpg" alt="ARRI LogC3 to 35mm Kodak 2383 Final Colour Grade — Donat Jackson sweartogod! | Muk Post Toronto">
+                            <img src="portfolio-assets/site-media/grade-compare-1-after.jpg" alt="ARRI LogC3 to 35mm Kodak 2383 Final Colour Grade — Donat Jackson sweartogod! | Muk Post Toronto" width="1280" height="960">
                             <div class="ba-before-wrap">
-                                <img src="portfolio-assets/site-media/grade-compare-1-before.jpg" alt="ARRI LogC3 Uncorrected Camera Plate — Donat Jackson sweartogod!">
+                                <img src="portfolio-assets/site-media/grade-compare-1-before.jpg" alt="ARRI LogC3 Uncorrected Camera Plate — Donat Jackson sweartogod!" width="1280" height="960">
                             </div>
                             <div class="ba-divider"></div>
                             <div class="ba-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
@@ -837,9 +884,9 @@
 
                     <div class="compare-card">
                         <div class="ba-slider" data-slider>
-                            <img src="portfolio-assets/site-media/grade-compare-3-after.jpg" alt="Silhouette Golden Hour Colour Grade — Muk Post DaVinci Resolve Studio Toronto">
+                            <img src="portfolio-assets/site-media/grade-compare-3-after.jpg" alt="Silhouette Golden Hour Colour Grade — Muk Post DaVinci Resolve Studio Toronto" width="1280" height="960">
                             <div class="ba-before-wrap">
-                                <img src="portfolio-assets/site-media/grade-compare-3-before.jpg" alt="Uncorrected Log Silhouette Camera Plate">
+                                <img src="portfolio-assets/site-media/grade-compare-3-before.jpg" alt="Uncorrected Log Silhouette Camera Plate" width="1280" height="960">
                             </div>
                             <div class="ba-divider"></div>
                             <div class="ba-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
@@ -920,7 +967,7 @@
 
                 <div class="cases-grid">
                     <article class="case-card">
-                        <img src="stills-sweartogod/Still_2026-10-08_154848_1.1.1.jpg" alt="ARRI LogC3 Colour Grade — Donat Jackson sweartogod! | Muk Post Toronto" class="case-thumb" loading="lazy">
+                        <img src="stills-sweartogod/Still_2026-10-08_154848_1.1.1.jpg" alt="ARRI LogC3 Colour Grade — Donat Jackson sweartogod! | Muk Post Toronto" class="case-thumb" loading="lazy" width="1280" height="960">
                         <div class="case-body">
                             <div class="case-meta">
                                 <span style="color: var(--accent-emerald); font-weight: 700;">ARRI LOGC3 &rarr; DWG &rarr; KODAK 2383</span>
@@ -934,7 +981,7 @@
                     </article>
 
                     <article class="case-card">
-                        <img src="brand/assets/stills/needmoretime-office.jpg" alt="ARRI Alexa Film Print Emulation — Donat Jackson needmoretime! | Muk Post" class="case-thumb" loading="lazy">
+                        <img src="brand/assets/stills/needmoretime-office.jpg" alt="ARRI Alexa Film Print Emulation — Donat Jackson needmoretime! | Muk Post" class="case-thumb" loading="lazy" width="1280" height="960">
                         <div class="case-body">
                             <div class="case-meta">
                                 <span style="color: var(--accent-emerald); font-weight: 700;">ARRI ALEXA &bull; COLOUR &bull; DIT &bull; VFX</span>
@@ -948,7 +995,7 @@
                     </article>
 
                     <article class="case-card">
-                        <img src="portfolio-assets/thumbs/insyt-360.jpg" alt="RED EPIC-W 8K Log3G10 Colour Grade — insyt. 360° DP Dario Butera | Muk Post" class="case-thumb" loading="lazy">
+                        <img src="portfolio-assets/thumbs/insyt-360.jpg" alt="RED EPIC-W 8K Log3G10 Colour Grade — insyt. 360° DP Dario Butera | Muk Post" class="case-thumb" loading="lazy" width="1280" height="675">
                         <div class="case-body">
                             <div class="case-meta">
                                 <span style="color: var(--accent-emerald); font-weight: 700;">RED EPIC-W 8K &bull; R3D LOG3G10</span>
@@ -962,7 +1009,7 @@
                     </article>
 
                     <article class="case-card">
-                        <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg" alt="Lady Marge Beer League Narrative Colour Grade | Muk Post Toronto" class="case-thumb" loading="lazy">
+                        <img src="portfolio-assets/thumbs/ladymarge-beer-league.jpg" alt="Lady Marge Beer League Narrative Colour Grade | Muk Post Toronto" class="case-thumb" loading="lazy" width="1280" height="960">
                         <div class="case-body">
                             <div class="case-meta">
                                 <span style="color: var(--accent-emerald); font-weight: 700;">NARRATIVE &amp; LIVE PERFORMANCE DI</span>
@@ -1027,34 +1074,139 @@
         </section>
 
         <!-- 6. BOTTOM CTA -->
-        <section class="bottom-banner" id="contact">
+                <section id="contact" style="padding: 5.5rem 0;">
             <div class="container">
-                <div class="banner-inner">
-                    <span class="to-pill-tag"><span class="pulse-dot dot-emerald"></span> Same-Day Toronto &amp; Remote Colour Estimates</span>
-                    <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">Ready to lock your grade?</h2>
-                    <p style="color: var(--text-dim); line-height: 1.65; font-size: 1rem;">
-                        Send your runtime, camera package, and rough cut or look references. Jackson replies directly within 24 hours with a flat project rate or day-rate hold.
-                    </p>
-                    <button type="button" class="to-btn-primary" onclick="openInquiryModal()" data-inquiry style="padding: 1.1rem 2.2rem; font-size: 0.92rem;">
-                        <span>Request Colour Quote</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+                <div class="muk-intake-wrap">
+                    <div class="proof-scope-strip">
+                        <div class="proof-cards-grid">
+                            <div class="proof-card">
+                                <span class="proof-card-tag">Best Picture Winner</span>
+                                <span class="proof-card-title">CERBERUS</span>
+                                <span class="proof-card-sub">Toronto Reeljects Film Festival &middot; 5.1 &amp; Stereo Sound Post</span>
+                            </div>
+                            <div class="proof-card">
+                                <span class="proof-card-tag">Theatrical Screening</span>
+                                <span class="proof-card-title">To Catch a Bear</span>
+                                <span class="proof-card-sub">Winter Garden Theatre, Toronto &middot; Post Finishing</span>
+                            </div>
+                            <div class="proof-card">
+                                <span class="proof-card-tag">Commercial &amp; Broadcast</span>
+                                <span class="proof-card-title">NHL Alumni &amp; Griffin Prize</span>
+                                <span class="proof-card-sub">Editorial, Colour &amp; Broadcast Mix Deliverables</span>
+                            </div>
+                            <div class="proof-card">
+                                <span class="proof-card-tag">16mm Festival Finish</span>
+                                <span class="proof-card-title">Last Night (MDFF at TIFF)</span>
+                                <span class="proof-card-sub">Offline Edit, 16mm Kodak Grade &amp; Sound Mix</span>
+                            </div>
+                        </div>
+                        <div class="scope-standards-bar">
+                            <span><i class="scope-dot" aria-hidden="true"></i> Same-Day / 24h Itemized Quotes</span>
+                            <span><i class="scope-dot" aria-hidden="true"></i> Local Toronto NVMe Handoff or Frame.io 4K</span>
+                            <span><i class="scope-dot" aria-hidden="true"></i> Flat Project or Day Rates — No Lock-In</span>
+                        </div>
+                    </div>
+
+                    <div class="inline-quote-card">
+                        <span class="inline-quote-eyebrow"><i class="scope-dot" aria-hidden="true"></i> Stage 01 &middot; Fast Producer Quote</span>
+                        <h2 class="inline-quote-title">Ready to lock your DaVinci Resolve grade?</h2>
+                        <p class="inline-quote-sub">Send your name and email for a same-day colour estimate from Jackson McMurdo. XML conforms and look references are optional right now.</p>
+
+                        <form class="js-muk-inline-quote" id="inlineQuoteTorontoColour" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                            <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+                            <div class="inline-quote-grid">
+                                <div class="inline-quote-field">
+                                    <label for="inlineQuoteTorontoColour_name">Your Name *</label>
+                                    <input type="text" id="inlineQuoteTorontoColour_name" name="name" placeholder="First &amp; Last Name" required autocomplete="name">
+                                </div>
+                                <div class="inline-quote-field">
+                                    <label for="inlineQuoteTorontoColour_email">Email Address *</label>
+                                    <input type="email" id="inlineQuoteTorontoColour_email" name="email" placeholder="you@production.com" required autocomplete="email">
+                                </div>
+                                <div class="inline-quote-field full">
+                                    <label for="inlineQuoteTorontoColour_service">Project / Service Needed *</label>
+                                    <select id="inlineQuoteTorontoColour_service" name="service_needed" required>
+                                    <option value="Full Post-Production (Edit + Colour + Sound)">Full Post-Production (Edit + Colour + Sound)</option>
+                                    <option value="Commercial, Brand, or Narrative Video Editing">Commercial, Brand, or Narrative Video Editing</option>
+                                    <option value="Music Video Editing, Colour & Title Design">Music Video Editing, Colour &amp; Title Design</option>
+                                    <option value="DaVinci Resolve Colour Grading & 2383 Film Emulation" selected>DaVinci Resolve Colour Grading &amp; 2383 Film Emulation</option>
+                                    <option value="Sound Design, Pro Tools 5.1 Mix & RX Dialogue Cleanup">Sound Design, Pro Tools 5.1 Mix &amp; RX Dialogue Cleanup</option>
+                                    <option value="Film Title Design, Calligraphy & Motion Graphics">Film Title Design, Calligraphy &amp; Motion Graphics</option>
+                                    <option value="YouTube Channel or Multi-Cam Podcast Retainer">YouTube Channel or Multi-Cam Podcast Retainer</option>
+                                    <option value="Commercial Director's Treatment (24h–48h Rush)">Commercial Director's Treatment (24h–48h Rush)</option>
+                                    </select>
+                                </div>
+                                <div class="inline-quote-field full">
+                                    <label for="inlineQuoteTorontoColour_notes">Brief, Timeline, or Link <span class="opt">(Optional)</span></label>
+                                    <textarea id="inlineQuoteTorontoColour_notes" name="project_details" rows="3" placeholder="Optional: runtime, camera package, target dates, or Frame.io / Drive link..."></textarea>
+                                </div>
+                            </div>
+                            <div class="inline-quote-error" role="alert"></div>
+                            <div class="inline-quote-actions">
+                                <button type="submit" class="inline-quote-submit">Request Project Quote &rarr;</button>
+                                <div class="inline-quote-direct">
+                                    <a href="tel:+16479476292">+1 (647) 947-6292</a>
+                                    <a href="mailto:contact@mukpost.com">contact@mukpost.com</a>
+                                    <button type="button" class="inline-quote-modal-link" onclick="openInquiryModal()" data-inquiry>Open 3-step spec estimator ↗</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="inline-quote-success" role="status">
+                            <h3>Quote request received.</h3>
+                            <p>Thank you, <strong class="js-confirm-name"></strong>. Jackson McMurdo has received your inquiry at <strong>contact@mukpost.com</strong> and will reply to <strong class="js-confirm-email"></strong> within 24 hours.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="container" style="padding: 3rem 0; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1.5rem;">
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M Logo" style="width: 32px; height: auto;">
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);">&copy; 2026 Muk Post &bull; Toronto, ON &bull; Remote Worldwide.</span>
-        </div>
-        <div class="footer-socials">
-            <a href="mailto:contact@mukpost.com" class="social-btn"><i class="fa-regular fa-envelope"></i> contact@mukpost.com</a>
-            <a href="tel:+16479476292" class="social-btn"><i class="fa-solid fa-phone"></i> +1 (647) 947-6292</a>
-            <a href="colourist-london.html" class="social-btn">UK Suite</a>
-            <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <footer class="container" style="padding: 1rem 0 4rem;">
+        <div class="muk-footer-directory">
+            <div class="muk-footer-cols">
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Video Editing</div>
+                    <ul>
+                        <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                        <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                        <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                        <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                    <ul>
+                        <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                        <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                        <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                        <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                    <ul>
+                        <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                        <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                        <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                        <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                    </ul>
+                </div>
+                <div class="muk-footer-col">
+                    <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                    <ul>
+                        <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                        <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                        <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                        <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="muk-footer-bottom-meta">
+                <span>&copy; 2026 Muk Post &middot; Toronto, ON &middot; Remote Finishing Worldwide.</span>
+                <span>Jackson McMurdo &middot; <a href="mailto:contact@mukpost.com" style="color:#cccccc;text-decoration:none;">contact@mukpost.com</a> &middot; <a href="tel:+16479476292" style="color:#cccccc;text-decoration:none;">+1 (647) 947-6292</a></span>
+            </div>
         </div>
     </footer>
 
@@ -1114,10 +1266,10 @@
                     <label class="inquiry-label">Services Required</label>
                     <div class="services-pills-wrap">
                         <label class="service-pill"><input type="checkbox" name="services" value="Colour Grading" checked><span>Colour Grading</span></label>
+                        <label class="service-pill"><input type="checkbox" name="services" value="Full Post / Video Editing"><span>Full Post / Video Editing</span></label>
                         <label class="service-pill"><input type="checkbox" name="services" value="Offline Editing"><span>Offline Editing</span></label>
                         <label class="service-pill"><input type="checkbox" name="services" value="Sound Design & Mix"><span>Sound Design &amp; Mix</span></label>
                         <label class="service-pill"><input type="checkbox" name="services" value="Motion & Titling"><span>Motion &amp; Titling</span></label>
-                        <label class="service-pill"><input type="checkbox" name="services" value="Full Post Package"><span>Full Post Package</span></label>
                     </div>
                 </div>
 
@@ -1135,7 +1287,8 @@
                     <div class="inquiry-field-group">
                         <label class="inquiry-label" for="inquiryCamera">Camera / Footage Spec</label>
                         <select id="inquiryCamera" name="camera_format" class="inquiry-select">
-                            <option value="Arri Alexa 35 / Mini LF (ARRIRAW / ProRes)" selected>ARRI Alexa 35 / Mini LF</option>
+                            <option value="Not sure yet / Pre-production" selected>Not sure yet / Pre-production</option>
+                            <option value="Arri Alexa 35 / Mini LF (ARRIRAW / ProRes)">ARRI Alexa 35 / Mini LF</option>
                             <option value="RED Cinema (REDCODE RAW / R3D)">RED Cinema (REDCODE RAW / R3D)</option>
                             <option value="Sony Cinema (Venice / FX6 / FX3 S-Log3)">Sony Cinema (Venice / FX6 / FX3)</option>
                             <option value="16mm / 35mm Film Scan">16mm / 35mm Film Scan</option>
@@ -1173,8 +1326,8 @@
                 </div>
 
                 <div class="inquiry-field-group">
-                    <label class="inquiry-label" for="inquiryDetails">Rough Cut / Reference Links &amp; Brief <span class="required">*</span></label>
-                    <textarea id="inquiryDetails" name="project_details" class="inquiry-textarea" rows="4" placeholder="Share rough cut links (Frame.io, Vimeo, Drive), shoot dates, and desired colour references..." required></textarea>
+                    <label class="inquiry-label" for="inquiryDetails">Rough Cut / Reference Links &amp; Brief <small>(Optional)</small></label>
+                    <textarea id="inquiryDetails" name="project_details" class="inquiry-textarea" rows="4" placeholder="Share rough cut links (Frame.io, Vimeo, Drive), shoot dates, and desired colour references..."></textarea>
                 </div>
 
                 <div class="inquiry-error-msg" id="step2Error" style="display: none;"></div>
@@ -1335,24 +1488,18 @@
                 document.getElementById('step1NextBtn').addEventListener('click', () => goToStep(2));
                 document.getElementById('step2BackBtn').addEventListener('click', () => goToStep(1));
                 document.getElementById('step3BackBtn').addEventListener('click', () => goToStep(2));
-                document.getElementById('step2NextBtn').addEventListener('click', () => {
-                    const detailsInput = document.getElementById('inquiryDetails');
-                    if (!detailsInput.value.trim()) {
-                        step2Error.textContent = 'Please share a brief note, rough cut link, or colour reference so we can quote accurately.';
-                        step2Error.style.display = 'block';
-                        detailsInput.focus();
-                        return;
-                    }
-                    goToStep(3);
-                });
+                document.getElementById('step2NextBtn').addEventListener('click', () => goToStep(3));
 
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
+                    const gotcha = form.querySelector('input[name="_gotcha"]');
+                    if (gotcha && gotcha.value) return;
                     const nameVal = document.getElementById('inquiryName').value.trim();
                     const emailVal = document.getElementById('inquiryEmail').value.trim();
                     if (!nameVal) { step3Error.textContent = 'Please enter your name.'; step3Error.style.display = 'block'; return; }
                     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { step3Error.textContent = 'Please enter a valid email address.'; step3Error.style.display = 'block'; return; }
 
+                    const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
                     const projectType = (form.querySelector('input[name="project_type"]:checked') || {}).value || 'Colour Grading';
                     const services = Array.from(form.querySelectorAll('input[name="services"]:checked')).map(cb => cb.value).join(', ') || 'Colour Grading';
                     const payload = {
@@ -1360,7 +1507,12 @@
                         "_subject": `[Muk Post Toronto Colour Quote] ${projectType} — ${nameVal} (${services})`,
                         "Client Name": nameVal,
                         "Contact Email": emailVal,
-                        "Source Route": "colourist-toronto.html",
+                        "Source Page": attr.source_page || '/colourist-toronto.html',
+                        "Landing Page": attr.landing_page || '/colourist-toronto.html',
+                        "First-Touch Referrer": attr.first_touch_referrer || 'direct',
+                        "UTM Source": attr.utm_source || 'direct',
+                        "UTM Medium": attr.utm_medium || 'none',
+                        "UTM Campaign": attr.utm_campaign || 'none',
                         "Role or Company": document.getElementById('inquiryRole').value.trim() || 'Not specified',
                         "Instagram or Website": document.getElementById('inquiryInstagram').value.trim() || 'Not specified',
                         "Project Format": projectType,
@@ -1369,19 +1521,26 @@
                         "Estimated Runtime & Deliverables": document.getElementById('inquiryRuntime').value.trim() || 'Not specified',
                         "Delivery Timeline": document.getElementById('inquiryTimeline').value,
                         "Target Budget": document.getElementById('inquiryBudget').value,
-                        "Rough Cut / Reference Links & Brief": document.getElementById('inquiryDetails').value.trim()
+                        "Rough Cut / Reference Links & Brief": document.getElementById('inquiryDetails').value.trim() || 'Optional / Pre-production'
                     };
 
                     step3Submit.disabled = true;
                     step3Submit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Dispatching...';
                     step3Error.style.display = 'none';
                     try {
-                        const res = await fetch('https://formspree.io/f/xrpzyngg', {
+                        const res = await fetch('https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry', {
                             method: 'POST',
                             headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
                             body: JSON.stringify(payload)
                         });
                         if (res.ok) {
+                            if (window.mukTrackEvent) {
+                                window.mukTrackEvent('generate_lead', {
+                                    form_id: 'inquiry_modal_toronto_colour',
+                                    service_needed: services,
+                                    event_label: projectType
+                                });
+                            }
                             form.style.display = 'none';
                             confirmEmail.textContent = emailVal;
                             confirmName.textContent = nameVal;
@@ -1389,11 +1548,11 @@
                             successView.style.display = 'block';
                             form.reset();
                         } else {
-                            step3Error.innerHTML = 'Unable to dispatch. Email <a href="mailto:contact@mukpost.com" style="color:#fff;text-decoration:underline;">contact@mukpost.com</a> directly.';
+                            step3Error.innerHTML = 'Unable to dispatch. Email <a href="mailto:contact@mukpost.com" style="color:#fff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#fff;text-decoration:underline;">+1 (647) 947-6292</a>.';
                             step3Error.style.display = 'block';
                         }
                     } catch (_) {
-                        step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com" style="color:#fff;text-decoration:underline;">contact@mukpost.com</a> directly.';
+                        step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com" style="color:#fff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#fff;text-decoration:underline;">+1 (647) 947-6292</a>.';
                         step3Error.style.display = 'block';
                     } finally {
                         step3Submit.disabled = false;
@@ -1405,5 +1564,6 @@
             else setupController();
         })();
     </script>
+    <script src="assets/js/muk-analytics.js"></script>
 </body>
 </html>

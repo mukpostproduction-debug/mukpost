@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production Intake &amp; Spec Sheet | Muk Post</title>
+  <meta name="description" content="Client production intake, camera conform pipeline, and deliverable spec sheet for Muk Post Studio in Toronto and worldwide.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="canonical" href="https://mukpost.com/intake/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://mukpost.com/#organization",
+        "name": "Muk Post",
+        "url": "https://mukpost.com",
+        "email": "contact@mukpost.com",
+        "founder": { "@type": "Person", "name": "Jackson McMurdo" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mukpost.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Production Intake", "item": "https://mukpost.com/intake/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" sizes="96x96" href="../portfolio-assets/site-media/favicon-96.png">
+  <link rel="apple-touch-icon" href="../portfolio-assets/site-media/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --mp-bg: #0A0A0A;
+      --mp-card: #111114;
+      --mp-surface: #16161B;
+      --mp-border: #26262E;
+      --mp-border-strong: #383846;
+      --mp-indigo: #2D318F;
+      --mp-salmon: #F8A695;
+      --mp-live: #10B981;
+      --mp-text: #F5F5F7;
+      --mp-muted: #9CA3AF;
+      --mp-danger: #EF4444;
+      --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background-color: var(--mp-bg);
+      color: var(--mp-text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .intake-topbar {
+      border-bottom: 1px solid var(--mp-border);
+      background-color: #08080A;
+      padding: 16px 24px;
+    }
+    .intake-topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-wordmark {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+    .topbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mp-muted);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--mp-live);
+      display: inline-block;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero-intro {
+      margin-bottom: 28px;
+    }
+    .eyebrow-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mp-salmon);
+      background-color: #171938;
+      border: 1px solid var(--mp-indigo);
+      border-radius: 3px;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+    }
+    .hero-intro h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .hero-intro p {
+      color: var(--mp-muted);
+      font-size: 0.98rem;
+      max-width: 650px;
+    }
+
+    .wizard-shell {
+      background-color: var(--mp-card);
+      border: 1px solid var(--mp-border);
+      border-top: 3px solid var(--mp-indigo);
+      border-radius: 4px;
+      padding: 28px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--mp-border);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mp-salmon);
+    }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: #1E1E26;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background-color: var(--mp-indigo);
+      transition: width 0.22s ease;
+    }
+    .step-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .step-dot-btn {
+      background-color: var(--mp-surface);
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+      color: var(--mp-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .step-dot-btn.is-active {
+      border-color: var(--mp-salmon);
+      color: #FFFFFF;
+      background-color: #191B34;
+    }
+    .step-dot-btn.is-completed {
+      border-color: var(--mp-indigo);
+      color: #D1D5DB;
+    }
+
+    .step-pane { display: none; }
+    .step-pane.is-active { display: block; }
+
+    .step-header {
+      margin-bottom: 22px;
+    }
+    .step-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .step-header p {
+      font-size: 0.92rem;
+      color: var(--mp-muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field-full { grid-column: 1 / -1; }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label, .question-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #D1D5DB;
+    }
+    .req-star { color: var(--mp-salmon); }
+    .opt-tag {
+      color: #6B7280;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: #0B0B0E;
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 11px 13px;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--mp-salmon);
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .chip-btn, .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #0E0E12;
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+      color: #D1D5DB;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .chip-btn:hover, .choice-pill:hover {
+      border-color: var(--mp-border-strong);
+      color: #FFFFFF;
+    }
+    .chip-btn.is-selected, .choice-pill.is-selected {
+      background-color: #171938;
+      border-color: var(--mp-salmon);
+      color: #FFFFFF;
+    }
+    .chip-box {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #525262;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chip-btn.is-selected .chip-box {
+      background-color: var(--mp-salmon);
+      border-color: var(--mp-salmon);
+      color: #0A0A0A;
+    }
+
+    .sub-block {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--mp-border);
+    }
+
+    .review-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .review-card {
+      background-color: #0D0D11;
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+      padding: 16px 18px;
+    }
+    .review-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1E1E26;
+    }
+    .review-card-top h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mp-salmon);
+    }
+    .edit-jump-btn {
+      background: transparent;
+      border: 1px solid var(--mp-border-strong);
+      border-radius: 3px;
+      color: #D1D5DB;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .edit-jump-btn:hover { border-color: var(--mp-salmon); color: #FFFFFF; }
+    .review-dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      font-size: 0.9rem;
+    }
+    .review-dl .full { grid-column: 1 / -1; }
+    .review-dl dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6B7280;
+      margin-bottom: 2px;
+    }
+    .review-dl dd { color: #F3F4F6; word-break: break-word; }
+
+    .terms-card {
+      background-color: #0D0D11;
+      border: 1px solid var(--mp-border);
+      border-left: 3px solid var(--mp-indigo);
+      border-radius: 3px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #D1D5DB;
+    }
+    .terms-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .terms-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .agree-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #E5E7EB;
+      cursor: pointer;
+      padding: 12px 14px;
+      background-color: #0E0E13;
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+    }
+    .agree-check-label input {
+      margin-top: 4px;
+      accent-color: var(--mp-indigo);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .sig-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sig-mode-tabs {
+      display: inline-flex;
+      border: 1px solid var(--mp-border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .sig-tab-btn {
+      background-color: #0B0B0E;
+      border: none;
+      color: var(--mp-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .sig-tab-btn.is-active {
+      background-color: var(--mp-indigo);
+      color: #FFFFFF;
+    }
+    .typed-sig-preview {
+      margin-top: 12px;
+      padding: 16px;
+      background-color: #09090C;
+      border: 1px dashed var(--mp-border-strong);
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .typed-sig-render {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      color: #FFFFFF;
+    }
+    .draw-sig-wrap { display: none; }
+    .draw-canvas-box {
+      background-color: #09090C;
+      border: 1px solid var(--mp-border-strong);
+      border-radius: 3px;
+      padding: 10px;
+    }
+    #sigCanvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      background-color: #0D0D12;
+      border-radius: 2px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .canvas-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--mp-muted);
+    }
+
+    .step-error-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 14px;
+      background-color: #261012;
+      border: 1px solid var(--mp-danger);
+      border-radius: 3px;
+      color: #FCA5A5;
+      font-size: 0.9rem;
+    }
+
+    .step-nav {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--mp-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: transparent;
+      border: 1px solid var(--mp-border-strong);
+      border-radius: 3px;
+      color: #D1D5DB;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      cursor: pointer;
+    }
+    .btn-back:hover { border-color: #FFFFFF; color: #FFFFFF; }
+    .btn-next, .btn-submit-final, .btn-download-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--mp-indigo);
+      border: 1px solid var(--mp-indigo);
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-next:hover, .btn-submit-final:hover, .btn-download-pdf:hover {
+      border-color: var(--mp-salmon);
+    }
+    .btn-submit-final:disabled { opacity: 0.65; cursor: wait; }
+
+    .confirmation-card {
+      display: none;
+      background-color: var(--mp-card);
+      border: 1px solid var(--mp-border);
+      border-top: 3px solid var(--mp-live);
+      border-radius: 4px;
+      padding: 36px 28px;
+      text-align: left;
+    }
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #0D221A;
+      border: 1px solid var(--mp-live);
+      color: #6EE7B7;
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 14px;
+    }
+    .confirmation-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .confirmation-card p {
+      color: var(--mp-muted);
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-home-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border: 1px solid var(--mp-border-strong);
+      border-radius: 3px;
+      color: #E5E7EB;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .btn-home-link:hover { border-color: var(--mp-salmon); color: #FFFFFF; }
+
+    .intake-footer {
+      border-top: 1px solid var(--mp-border);
+      padding: 20px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #6B7280;
+    }
+    .intake-footer a { color: var(--mp-salmon); text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .wizard-shell { padding: 20px 16px; }
+      .field-grid, .review-dl { grid-template-columns: 1fr; }
+      .step-dots { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="intake-topbar">
+    <div class="intake-topbar-inner">
+      <a href="../index.html" class="brand-link" aria-label="Muk Post Home">
+        <img src="../brand/assets/logos/muk-wordmark_white.png" alt="MUK" width="870" height="280" class="brand-wordmark">
+      </a>
+      <div class="topbar-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>STUDIO PRODUCTION INTAKE &middot; TORONTO &amp; WORLDWIDE</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-intro">
+      <span class="eyebrow-tag">// PRODUCTION SPEC &amp; CONFORM BRIEF</span>
+      <h1>Client Production Intake.</h1>
+      <p>Lock in your project scope, camera/audio pipeline, deliverable aspect ratios, and studio schedule. Generates a signed Production Spec Sheet PDF emailed directly to Jackson McMurdo.</p>
+    </div>
+
+    <div class="wizard-shell" id="intakeWizardShell">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressStepText">STEP 1 OF 4 &middot; PRODUCER &amp; PROJECT</span>
+          <span id="progressPctText">25%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+        <div class="step-dots">
+          <button type="button" class="step-dot-btn is-active" data-step-target="1">01. Contact</button>
+          <button type="button" class="step-dot-btn" data-step-target="2">02. Pipeline</button>
+          <button type="button" class="step-dot-btn" data-step-target="3">03. Delivery</button>
+          <button type="button" class="step-dot-btn" data-step-target="4">04. Sign</button>
+        </div>
+      </div>
+
+      <form id="mukProductionIntakeForm" novalidate>
+        <input type="text" name="_gotcha" id="intakeGotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+        <!-- STEP 1: PRODUCER, PROJECT & BILLING -->
+        <section class="step-pane is-active" data-step="1">
+          <div class="step-header">
+            <h2>Producer, Project &amp; Billing Details.</h2>
+            <p>Primary point of contact for creative review links, Frame.io approvals, and invoicing.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-wrap">
+              <label for="clientName">Your Name (Producer / Director / Artist) <span class="req-star">*</span></label>
+              <input type="text" id="clientName" placeholder="e.g. Lauren Sick / Mason Cline" autocomplete="name" required>
+            </div>
+            <div class="field-wrap">
+              <label for="clientEmail">Direct Email Address <span class="req-star">*</span></label>
+              <input type="email" id="clientEmail" placeholder="producer@productionco.com" autocomplete="email" required>
+            </div>
+            <div class="field-wrap">
+              <label for="clientPhone">Mobile / Studio Phone <span class="opt-tag">(optional)</span></label>
+              <input type="tel" id="clientPhone" placeholder="+1 (416) 555-0192" autocomplete="tel">
+            </div>
+            <div class="field-wrap">
+              <label for="company">Production Co / Agency / Label <span class="opt-tag">(optional)</span></label>
+              <input type="text" id="company" placeholder="e.g. Soft Citizen / Pylon Collective">
+            </div>
+            <div class="field-wrap">
+              <label for="projectTitle">Project, Track, or Campaign Title <span class="req-star">*</span></label>
+              <input type="text" id="projectTitle" placeholder="e.g. Porsche 911 'Apex Horizon'" required>
+            </div>
+            <div class="field-wrap">
+              <label for="billingContact">Billing Currency &amp; AP Contact <span class="opt-tag">(optional)</span></label>
+              <input type="text" id="billingContact" placeholder="e.g. CAD (HST) / ap@agency.com">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: DEPARTMENTS, CAMERA & AUDIO PIPELINE -->
+        <section class="step-pane" data-step="2">
+          <div class="step-header">
+            <h2>Departments, Camera &amp; Sound Pipeline.</h2>
+            <p>Select every finishing department required so we configure your DaVinci Wide Gamut and Pro Tools / Fairlight project templates accurately.</p>
+          </div>
+
+          <div class="field-wrap">
+            <span class="question-label">Project Format <span class="req-star">*</span></span>
+            <div class="chip-group">
+              <button type="button" class="choice-pill is-selected" data-field="projectFormat" data-val="Commercial / Brand Film">Commercial / Brand Film</button>
+              <button type="button" class="choice-pill" data-field="projectFormat" data-val="Music Video">Music Video</button>
+              <button type="button" class="choice-pill" data-field="projectFormat" data-val="Narrative Short / Feature">Narrative Short / Feature</button>
+              <button type="button" class="choice-pill" data-field="projectFormat" data-val="Documentary">Documentary</button>
+              <button type="button" class="choice-pill" data-field="projectFormat" data-val="Creator / Podcast Retainer">Creator / Podcast</button>
+              <button type="button" class="choice-pill" data-field="projectFormat" data-val="Director's Treatment">Director's Treatment</button>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <div class="field-wrap">
+              <span class="question-label">Departments Required <span class="req-star">*</span> <span class="opt-tag">(select all that apply)</span></span>
+              <div class="chip-group">
+                <button type="button" class="chip-btn is-selected" data-chip-group="departments" data-val="Offline / Online Video Editing"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Video Editing</button>
+                <button type="button" class="chip-btn" data-chip-group="departments" data-val="DaVinci Resolve Colour Grading (DWG / 2383)"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Colour Grading (DWG / 2383)</button>
+                <button type="button" class="chip-btn" data-chip-group="departments" data-val="5.1 / Stereo Sound Design & Mix"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sound Design &amp; Mix</button>
+                <button type="button" class="chip-btn" data-chip-group="departments" data-val="iZotope RX Dialogue Cleanup"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>iZotope RX Dialogue</button>
+                <button type="button" class="chip-btn" data-chip-group="departments" data-val="Film Title Design & Motion"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Title Design &amp; Motion</button>
+                <button type="button" class="chip-btn" data-chip-group="departments" data-val="On-Set / Near-Set DIT"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>DIT &amp; Dailies</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <div class="field-grid">
+              <div class="field-wrap">
+                <label for="cameraSpec">Camera System &amp; Colour Space</label>
+                <select id="cameraSpec">
+                  <option value="Not sure yet / Pre-production">Not sure yet / Pre-production</option>
+                  <option value="ARRI Alexa 35 / Mini LF (LogC4 / LogC3)">ARRI Alexa 35 / Mini LF (LogC4 / LogC3)</option>
+                  <option value="RED V-Raptor / KOMODO / EPIC-W (R3D IPP2)">RED V-Raptor / KOMODO / EPIC-W (R3D IPP2)</option>
+                  <option value="Sony VENICE / FX6 / FX3 (S-Log3 / S-Gamut3.Cine)">Sony VENICE / FX6 / FX3 (S-Log3)</option>
+                  <option value="Blackmagic URSA / Pocket (BRAW)">Blackmagic URSA / Pocket (BRAW)</option>
+                  <option value="16mm / 35mm Kodak Film Scan (Log DPX / ProRes 4444)">16mm / 35mm Kodak Film Scan (4444 / DPX)</option>
+                  <option value="Mixed Multi-Cam / Archival">Mixed Multi-Cam / Archival</option>
+                </select>
+              </div>
+              <div class="field-wrap">
+                <label for="conformSpec">Editorial / Conform Handoff</label>
+                <select id="conformSpec">
+                  <option value="Raw Camera Originals (Muk Post Cutting Offline + Online)">Raw Camera Originals (Full Edit + Finish)</option>
+                  <option value="Premiere / Resolve XML + Source Media Trim">Premiere / Resolve XML + Trimmed Media</option>
+                  <option value="ProRes 4444 / DNxHR HQX Flat Master + EDL">ProRes 4444 Flat Master + Pre-Conformed EDL</option>
+                  <option value="DaVinci Resolve Project Archive (.dra / .drp)">DaVinci Resolve Archive (.dra / .drp)</option>
+                  <option value="AAF / OMF + Reference Picture Lock (Audio Only)">AAF / OMF + Picture Lock (Sound Only)</option>
+                </select>
+              </div>
+              <div class="field-wrap field-full">
+                <label for="audioSpec">Audio Mix &amp; Loudness Standard</label>
+                <select id="audioSpec">
+                  <option value="Web & Social Stereo Master (-14 LUFS) + Full Stems">Web &amp; Social Stereo (-14 LUFS) + Stems</option>
+                  <option value="Broadcast Stereo (-24 LKFS ATSC A/85 / -23 LUFS EBU R128)">Broadcast Stereo (-24 LKFS / -23 LUFS EBU R128)</option>
+                  <option value="5.1 Theatrical Surround + Stereo Fold-Down + M&E Stems">5.1 Theatrical Surround + Stereo Fold-Down + M&amp;E</option>
+                  <option value="Picture Only (Audio Handled Externally)">Picture Only (Audio Handled Externally)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: DELIVERABLES, ASPECT RATIOS & SCHEDULE -->
+        <section class="step-pane" data-step="3">
+          <div class="step-header">
+            <h2>Deliverables, Aspect Ratios &amp; Schedule.</h2>
+            <p>Specify your final master outputs, rough-cut or camera transfer links, and target delivery window.</p>
+          </div>
+
+          <div class="field-wrap">
+            <span class="question-label">Required Aspect Ratios <span class="opt-tag">(select all that apply)</span></span>
+            <div class="chip-group">
+              <button type="button" class="chip-btn is-selected" data-chip-group="aspectRatios" data-val="16:9 Widescreen"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>16:9 Widescreen</button>
+              <button type="button" class="chip-btn" data-chip-group="aspectRatios" data-val="9:16 Vertical"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>9:16 Reels / Shorts</button>
+              <button type="button" class="chip-btn" data-chip-group="aspectRatios" data-val="4:5 Paid Social"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>4:5 Paid Social</button>
+              <button type="button" class="chip-btn" data-chip-group="aspectRatios" data-val="2.39:1 Anamorphic Scope"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>2.39:1 Scope</button>
+              <button type="button" class="chip-btn" data-chip-group="aspectRatios" data-val="4:3 Academy"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>4:3 Academy</button>
+              <button type="button" class="chip-btn" data-chip-group="aspectRatios" data-val="2K / 4K Festival DCP"><span class="chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Festival DCP</button>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <div class="field-grid">
+              <div class="field-wrap">
+                <label for="runtimeDeliverables">Cutdowns &amp; Estimated Runtime</label>
+                <input type="text" id="runtimeDeliverables" placeholder="e.g. 1x :60 Hero + 2x :30 + 3x :15 Cutdowns">
+              </div>
+              <div class="field-wrap">
+                <label for="resolution">Master Codec &amp; Colour Space</label>
+                <select id="resolution">
+                  <option value="4K UHD ProRes 422 HQ + H.264/H.265 (Rec.709 Gamma 2.4)">4K UHD ProRes 422 HQ + Web H.264 (Rec.709 2.4)</option>
+                  <option value="4K ProRes 4444 Archival + Rec.709 / P3-D65 Masters">4K ProRes 4444 + Rec.709 / P3-D65 Masters</option>
+                  <option value="1080p ProRes 422 HQ + High-Bitrate H.264">1080p ProRes 422 HQ + High-Bitrate H.264</option>
+                  <option value="2K / 4K Unencrypted SMPTE DCP (XYZ)">2K / 4K Festival SMPTE DCP</option>
+                </select>
+              </div>
+              <div class="field-wrap">
+                <label for="timeline">Turnaround / Delivery Deadline</label>
+                <input type="text" id="timeline" placeholder="e.g. First look Dec 10, Final Master Dec 15">
+              </div>
+              <div class="field-wrap">
+                <label for="budget">Approved Budget / Tier</label>
+                <select id="budget">
+                  <option value="Need Studio Estimate Based on Spec">Need Studio Estimate Based on Spec</option>
+                  <option value="$1,500 - $3,500">$1,500 &ndash; $3,500</option>
+                  <option value="$3,500 - $7,500">$3,500 &ndash; $7,500</option>
+                  <option value="$7,500 - $15,000">$7,500 &ndash; $15,000</option>
+                  <option value="$15,000+ (Agency / Feature Package)">$15,000+ (Agency / Feature Package)</option>
+                  <option value="Monthly Creator / Director Retainer">Monthly Retainer</option>
+                </select>
+              </div>
+              <div class="field-wrap field-full">
+                <label for="footageUrl">Frame.io, Google Drive, Dropbox, or MASV Link <span class="opt-tag">(optional)</span></label>
+                <input type="url" id="footageUrl" placeholder="https://app.frame.io/... or Drive link">
+              </div>
+              <div class="field-wrap field-full">
+                <label for="brief">Creative Brief, Look References &amp; Finishing Notes <span class="opt-tag">(optional)</span></label>
+                <textarea id="brief" placeholder="Share visual references, Kodak 2383 film print preferences, sound design cues, burned-in subtitle needs, or producer notes..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: REVIEW, STUDIO TERMS & SIGNATURE -->
+        <section class="step-pane" data-step="4">
+          <div class="step-header">
+            <h2>Review Spec Sheet &amp; Sign Off.</h2>
+            <p>Confirm your production specifications below and add your signature to dispatch your formatted Production Spec PDF.</p>
+          </div>
+
+          <div class="review-grid" id="reviewSummaryContainer"></div>
+
+          <div class="terms-card">
+            <h3>Muk Post Studio Production Terms</h3>
+            <ul>
+              <li><strong>Booking &amp; Invoicing:</strong> Suite holds lock upon written PO confirmation or 50% booking deposit, with balance due upon final master delivery.</li>
+              <li><strong>Revisions &amp; Approvals:</strong> Standard project quotes include two consolidated rounds of timecoded Frame.io client notes per department stage.</li>
+              <li><strong>Media Security &amp; NDA:</strong> All camera originals, rough cuts, and agency pitch materials are stored strictly offline/encrypted on Muk Post's 35TB+ NVMe studio array under strict non-disclosure.</li>
+            </ul>
+          </div>
+
+          <label class="agree-check-label">
+            <input type="checkbox" id="agreedTerms" required>
+            <span>I confirm the production specifications above and agree to the <strong>Muk Post Studio Production Terms</strong>.</span>
+          </label>
+
+          <div class="sub-block">
+            <div class="sig-header-row">
+              <span class="question-label">Producer / Client Authorization Signature <span class="req-star">*</span></span>
+              <div class="sig-mode-tabs" role="tablist">
+                <button type="button" class="sig-tab-btn is-active" data-sig-mode="type">Type Signature</button>
+                <button type="button" class="sig-tab-btn" data-sig-mode="draw">Draw Signature</button>
+              </div>
+            </div>
+
+            <div id="typeSigPanel">
+              <div class="field-grid">
+                <div class="field-wrap">
+                  <label for="signatureTypedName">Type Full Name to Sign <span class="req-star">*</span></label>
+                  <input type="text" id="signatureTypedName" placeholder="e.g. Lauren Sick">
+                </div>
+                <div class="field-wrap">
+                  <label for="signatureDateInput">Date</label>
+                  <input type="date" id="signatureDateInput">
+                </div>
+              </div>
+              <div class="typed-sig-preview">
+                <span class="typed-sig-render" id="typedSigLivePreview">Signature Preview</span>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--mp-muted);">ELECTRONIC AUTHORIZATION &middot; MUK POST</span>
+              </div>
+            </div>
+
+            <div id="drawSigPanel" class="draw-sig-wrap">
+              <div class="draw-canvas-box">
+                <canvas id="sigCanvas" width="720" height="160"></canvas>
+                <div class="canvas-controls">
+                  <span>Sign above with mouse, trackpad, or touch</span>
+                  <button type="button" class="edit-jump-btn" id="clearCanvasBtn">Clear</button>
+                </div>
+              </div>
+              <div class="field-grid" style="margin-top:12px;">
+                <div class="field-wrap">
+                  <label for="drawnSignerName">Printed Name of Signer <span class="req-star">*</span></label>
+                  <input type="text" id="drawnSignerName" placeholder="e.g. Lauren Sick">
+                </div>
+                <div class="field-wrap">
+                  <label for="drawnSignatureDate">Date</label>
+                  <input type="date" id="drawnSignatureDate">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="step-error-banner" id="stepErrorBanner" role="alert"></div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-back" id="prevStepBtn" style="visibility:hidden;">&larr; Previous</button>
+          <button type="button" class="btn-next" id="nextStepBtn">Continue &rarr;</button>
+          <button type="submit" class="btn-submit-final" id="submitIntakeBtn" style="display:none;">
+            <span id="submitBtnLabel">Dispatch Signed Production Spec &rarr;</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="confirmation-card" id="confirmationScreen" aria-live="polite">
+      <div class="confirm-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>PRODUCTION SPEC DISPATCHED</span>
+      </div>
+      <h2 id="confirmTitle">Production Spec Sheet received.</h2>
+      <p id="confirmBody">Your formatted Production Spec PDF has been delivered to Jackson McMurdo at <strong>contact@mukpost.com</strong>. We will reply shortly to confirm suite scheduling and Frame.io ingest.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-download-pdf" id="downloadMyPdfBtn" style="display:none;">
+          Download Signed Spec Sheet (.PDF)
+        </button>
+        <a href="../index.html" class="btn-home-link">Return to Muk Post</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="intake-footer">
+    MUK POST STUDIO &middot; TORONTO &amp; WORLDWIDE &middot;
+    <a href="mailto:contact@mukpost.com">contact@mukpost.com</a> &middot;
+    <a href="tel:+16479476292">+1 (647) 947-6292</a>
+  </footer>
+
+  <script src="../assets/js/muk-analytics.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DRAFT_KEY = 'muk_prod_intake_draft_v1';
+      var ENDPOINT = window.MUK_INTAKE_ENDPOINT || 'https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry';
+      var TOTAL_STEPS = 4;
+      var STEP_LABELS = {
+        1: 'PRODUCER & PROJECT',
+        2: 'CAMERA & AUDIO PIPELINE',
+        3: 'DELIVERABLES & SCHEDULE',
+        4: 'REVIEW & SIGN'
+      };
+
+      var currentStep = 1;
+      var savedPdf = null;
+
+      var state = {
+        clientName: '',
+        clientEmail: '',
+        clientPhone: '',
+        company: '',
+        projectTitle: '',
+        billingContact: '',
+        projectFormat: 'Commercial / Brand Film',
+        departments: ['Offline / Online Video Editing'],
+        cameraSpec: 'Not sure yet / Pre-production',
+        conformSpec: 'Raw Camera Originals (Muk Post Cutting Offline + Online)',
+        audioSpec: 'Web & Social Stereo Master (-14 LUFS) + Full Stems',
+        aspectRatios: ['16:9 Widescreen'],
+        runtimeDeliverables: '',
+        resolution: '4K UHD ProRes 422 HQ + H.264/H.265 (Rec.709 Gamma 2.4)',
+        timeline: '',
+        budget: 'Need Studio Estimate Based on Spec',
+        footageUrl: '',
+        brief: '',
+        agreedTerms: false,
+        signatureMode: 'type',
+        signatureName: '',
+        signatureDate: new Date().toISOString().slice(0, 10),
+        hasCanvasStroke: false
+      };
+
+      var textIds = [
+        'clientName', 'clientEmail', 'clientPhone', 'company', 'projectTitle', 'billingContact',
+        'cameraSpec', 'conformSpec', 'audioSpec', 'runtimeDeliverables', 'resolution',
+        'timeline', 'budget', 'footageUrl', 'brief'
+      ];
+
+      function escapeHtml(s) {
+        var d = document.createElement('div');
+        d.textContent = s == null ? '' : String(s);
+        return d.innerHTML;
+      }
+
+      function syncFromDom() {
+        textIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) state[id] = el.value;
+        });
+        state.agreedTerms = Boolean(document.getElementById('agreedTerms').checked);
+        if (state.signatureMode === 'type') {
+          state.signatureName = document.getElementById('signatureTypedName').value;
+          state.signatureDate = document.getElementById('signatureDateInput').value || state.signatureDate;
+        } else {
+          state.signatureName = document.getElementById('drawnSignerName').value;
+          state.signatureDate = document.getElementById('drawnSignatureDate').value || state.signatureDate;
+        }
+      }
+
+      function saveDraft() {
+        syncFromDom();
+        try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function restoreDraft() {
+        try {
+          var raw = sessionStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(function (k) {
+              if (Object.prototype.hasOwnProperty.call(state, k)) state[k] = parsed[k];
+            });
+          }
+        } catch (e) {}
+      }
+
+      function hydrateDom() {
+        textIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && state[id] != null) el.value = state[id];
+        });
+        document.getElementById('agreedTerms').checked = Boolean(state.agreedTerms);
+        document.getElementById('signatureTypedName').value = state.signatureName || '';
+        document.getElementById('drawnSignerName').value = state.signatureName || '';
+        document.getElementById('signatureDateInput').value = state.signatureDate;
+        document.getElementById('drawnSignatureDate').value = state.signatureDate;
+        refreshPillsAndChips();
+        applySigMode(state.signatureMode);
+        updateSigPreview();
+      }
+
+      function refreshPillsAndChips() {
+        document.querySelectorAll('.choice-pill[data-field]').forEach(function (btn) {
+          var f = btn.getAttribute('data-field');
+          btn.classList.toggle('is-selected', state[f] === btn.getAttribute('data-val'));
+        });
+        document.querySelectorAll('.chip-btn[data-chip-group]').forEach(function (btn) {
+          var g = btn.getAttribute('data-chip-group');
+          var arr = Array.isArray(state[g]) ? state[g] : [];
+          btn.classList.toggle('is-selected', arr.indexOf(btn.getAttribute('data-val')) !== -1);
+        });
+      }
+
+      function applySigMode(mode) {
+        state.signatureMode = mode === 'draw' ? 'draw' : 'type';
+        document.querySelectorAll('.sig-tab-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-sig-mode') === state.signatureMode);
+        });
+        document.getElementById('typeSigPanel').style.display = state.signatureMode === 'type' ? 'block' : 'none';
+        document.getElementById('drawSigPanel').style.display = state.signatureMode === 'draw' ? 'block' : 'none';
+      }
+
+      function updateSigPreview() {
+        var v = document.getElementById('signatureTypedName').value.trim();
+        document.getElementById('typedSigLivePreview').textContent = v || 'Signature Preview';
+      }
+
+      function showError(msg) {
+        var b = document.getElementById('stepErrorBanner');
+        b.innerHTML = msg;
+        b.style.display = 'block';
+      }
+
+      function clearError() {
+        var b = document.getElementById('stepErrorBanner');
+        b.style.display = 'none';
+      }
+
+      function validateStep(stepNum) {
+        syncFromDom();
+        clearError();
+        if (stepNum === 1) {
+          if (!state.clientName.trim()) { showError('Please enter your name.'); document.getElementById('clientName').focus(); return false; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.clientEmail.trim())) { showError('Please enter a valid email address.'); document.getElementById('clientEmail').focus(); return false; }
+          if (!state.projectTitle.trim()) { showError('Please enter a project or campaign title.'); document.getElementById('projectTitle').focus(); return false; }
+        }
+        if (stepNum === 2) {
+          if (!Array.isArray(state.departments) || state.departments.length === 0) {
+            showError('Please select at least one finishing department.');
+            return false;
+          }
+        }
+        if (stepNum === 4) {
+          if (!state.agreedTerms) { showError('Please confirm the Muk Post Studio Production Terms.'); return false; }
+          if (!state.signatureName.trim()) { showError('Please enter your name to sign the spec sheet.'); return false; }
+          if (state.signatureMode === 'draw' && !state.hasCanvasStroke) {
+            showError('Please draw your signature in the pad above or switch to Type Signature.');
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function renderReview() {
+        syncFromDom();
+        if (!state.signatureName.trim() && state.clientName.trim()) {
+          state.signatureName = state.clientName.trim();
+          document.getElementById('signatureTypedName').value = state.signatureName;
+          document.getElementById('drawnSignerName').value = state.signatureName;
+          updateSigPreview();
+        }
+        var delivCombined = [
+          (state.aspectRatios || []).join(', '),
+          state.runtimeDeliverables.trim()
+        ].filter(Boolean).join(' | ') || 'Standard 16:9';
+
+        document.getElementById('reviewSummaryContainer').innerHTML = [
+          '<div class="review-card">',
+            '<div class="review-card-top"><h3>01. Producer &amp; Project</h3><button type="button" class="edit-jump-btn" data-edit-step="1">Edit</button></div>',
+            '<dl class="review-dl">',
+              '<div><dt>Client / Producer</dt><dd><strong>' + escapeHtml(state.clientName) + '</strong></dd></div>',
+              '<div><dt>Email &amp; Phone</dt><dd>' + escapeHtml(state.clientEmail) + (state.clientPhone ? ' &middot; ' + escapeHtml(state.clientPhone) : '') + '</dd></div>',
+              '<div><dt>Project Title</dt><dd>' + escapeHtml(state.projectTitle) + '</dd></div>',
+              '<div><dt>Company / Billing</dt><dd>' + escapeHtml([state.company, state.billingContact].filter(Boolean).join(' | ') || 'Direct') + '</dd></div>',
+            '</dl>',
+          '</div>',
+          '<div class="review-card">',
+            '<div class="review-card-top"><h3>02. Pipeline &amp; Scope</h3><button type="button" class="edit-jump-btn" data-edit-step="2">Edit</button></div>',
+            '<dl class="review-dl">',
+              '<div><dt>Format</dt><dd>' + escapeHtml(state.projectFormat) + '</dd></div>',
+              '<div><dt>Departments</dt><dd><strong>' + escapeHtml((state.departments || []).join(', ')) + '</strong></dd></div>',
+              '<div><dt>Camera &amp; Conform</dt><dd>' + escapeHtml(state.cameraSpec + ' | ' + state.conformSpec) + '</dd></div>',
+              '<div><dt>Audio Spec</dt><dd>' + escapeHtml(state.audioSpec) + '</dd></div>',
+            '</dl>',
+          '</div>',
+          '<div class="review-card">',
+            '<div class="review-card-top"><h3>03. Deliverables &amp; Schedule</h3><button type="button" class="edit-jump-btn" data-edit-step="3">Edit</button></div>',
+            '<dl class="review-dl">',
+              '<div><dt>Outputs</dt><dd>' + escapeHtml(delivCombined) + '</dd></div>',
+              '<div><dt>Master Codec</dt><dd>' + escapeHtml(state.resolution) + '</dd></div>',
+              '<div><dt>Timeline &amp; Budget</dt><dd>' + escapeHtml((state.timeline || 'TBD') + ' | ' + state.budget) + '</dd></div>',
+              (state.footageUrl ? '<div><dt>Media Link</dt><dd>' + escapeHtml(state.footageUrl) + '</dd></div>' : ''),
+              (state.brief ? '<div class="full"><dt>Creative Brief</dt><dd>' + escapeHtml(state.brief) + '</dd></div>' : ''),
+            '</dl>',
+          '</div>'
+        ].join('');
+      }
+
+      function goToStep(target) {
+        if (target < 1 || target > TOTAL_STEPS) return;
+        if (target > currentStep) {
+          for (var s = currentStep; s < target; s++) {
+            if (!validateStep(s)) {
+              currentStep = s;
+              renderUi();
+              return;
+            }
+          }
+        } else {
+          clearError();
+        }
+        currentStep = target;
+        if (currentStep === TOTAL_STEPS) renderReview();
+        saveDraft();
+        renderUi();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderUi() {
+        document.querySelectorAll('.step-pane').forEach(function (p) {
+          p.classList.toggle('is-active', Number(p.getAttribute('data-step')) === currentStep);
+        });
+        document.querySelectorAll('.step-dot-btn').forEach(function (b) {
+          var t = Number(b.getAttribute('data-step-target'));
+          b.classList.toggle('is-active', t === currentStep);
+          b.classList.toggle('is-completed', t < currentStep);
+        });
+        var pct = Math.round((currentStep / TOTAL_STEPS) * 100);
+        document.getElementById('progressBarFill').style.width = pct + '%';
+        document.getElementById('progressPctText').textContent = pct + '%';
+        document.getElementById('progressStepText').textContent = 'STEP ' + currentStep + ' OF ' + TOTAL_STEPS + ' · ' + STEP_LABELS[currentStep];
+        document.getElementById('prevStepBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+        document.getElementById('nextStepBtn').style.display = currentStep === TOTAL_STEPS ? 'none' : 'inline-flex';
+        document.getElementById('submitIntakeBtn').style.display = currentStep === TOTAL_STEPS ? 'inline-flex' : 'none';
+      }
+
+      // Canvas signature pad
+      var canvas = document.getElementById('sigCanvas');
+      var ctx = canvas.getContext('2d');
+      var drawing = false;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function canvasCoords(ev) {
+        var rect = canvas.getBoundingClientRect();
+        var scaleX = canvas.width / rect.width;
+        var scaleY = canvas.height / rect.height;
+        var pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+        return { x: (pt.clientX - rect.left) * scaleX, y: (pt.clientY - rect.top) * scaleY };
+      }
+      canvas.addEventListener('pointerdown', function (ev) {
+        drawing = true;
+        var c = canvasCoords(ev);
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y);
+      });
+      canvas.addEventListener('pointermove', function (ev) {
+        if (!drawing) return;
+        var c = canvasCoords(ev);
+        ctx.lineTo(c.x, c.y);
+        ctx.stroke();
+        state.hasCanvasStroke = true;
+      });
+      window.addEventListener('pointerup', function () { drawing = false; });
+      document.getElementById('clearCanvasBtn').addEventListener('click', function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.hasCanvasStroke = false;
+      });
+
+      // Listeners
+      document.querySelectorAll('.choice-pill[data-field]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state[btn.getAttribute('data-field')] = btn.getAttribute('data-val');
+          refreshPillsAndChips();
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll('.chip-btn[data-chip-group]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var g = btn.getAttribute('data-chip-group');
+          var v = btn.getAttribute('data-val');
+          if (!Array.isArray(state[g])) state[g] = [];
+          var idx = state[g].indexOf(v);
+          if (idx === -1) state[g].push(v);
+          else state[g].splice(idx, 1);
+          refreshPillsAndChips();
+          clearError();
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll('.sig-tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          syncFromDom();
+          applySigMode(b.getAttribute('data-sig-mode'));
+        });
+      });
+
+      document.getElementById('signatureTypedName').addEventListener('input', function () {
+        document.getElementById('drawnSignerName').value = this.value;
+        updateSigPreview();
+        saveDraft();
+      });
+      document.getElementById('drawnSignerName').addEventListener('input', function () {
+        document.getElementById('signatureTypedName').value = this.value;
+        updateSigPreview();
+        saveDraft();
+      });
+
+      document.getElementById('mukProductionIntakeForm').addEventListener('input', saveDraft);
+      document.getElementById('prevStepBtn').addEventListener('click', function () { goToStep(currentStep - 1); });
+      document.getElementById('nextStepBtn').addEventListener('click', function () { goToStep(currentStep + 1); });
+      document.querySelectorAll('.step-dot-btn').forEach(function (b) {
+        b.addEventListener('click', function () { goToStep(Number(b.getAttribute('data-step-target'))); });
+      });
+      document.getElementById('reviewSummaryContainer').addEventListener('click', function (e) {
+        var jump = e.target.closest('[data-edit-step]');
+        if (jump) goToStep(Number(jump.getAttribute('data-edit-step')));
+      });
+
+      document.getElementById('mukProductionIntakeForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!validateStep(TOTAL_STEPS)) return;
+
+        var gotcha = document.getElementById('intakeGotcha').value;
+        if (gotcha) return;
+
+        var submitBtn = document.getElementById('submitIntakeBtn');
+        var submitLabel = document.getElementById('submitBtnLabel');
+        var origLabel = submitLabel.textContent;
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Generating Spec PDF & Dispatching...';
+
+        var attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
+        var delivCombined = [
+          (state.aspectRatios || []).join(', '),
+          state.runtimeDeliverables.trim()
+        ].filter(Boolean).join(' | ') || 'Standard 16:9';
+
+        var payload = {
+          type: 'production_intake',
+          returnPdf: true,
+          clientName: state.clientName.trim(),
+          clientEmail: state.clientEmail.trim(),
+          clientPhone: state.clientPhone.trim(),
+          company: state.company.trim(),
+          projectTitle: state.projectTitle.trim(),
+          billingContact: state.billingContact.trim(),
+          projectFormat: state.projectFormat,
+          services: (state.departments || []).join(', '),
+          cameraSpec: state.cameraSpec,
+          conformSpec: state.conformSpec,
+          audioSpec: state.audioSpec,
+          deliverables: delivCombined,
+          resolution: state.resolution,
+          timeline: state.timeline.trim() || 'TBD',
+          budget: state.budget,
+          footageUrl: state.footageUrl.trim(),
+          brief: state.brief.trim(),
+          agreedTerms: true,
+          signatureMode: state.signatureMode,
+          signatureName: state.signatureName.trim(),
+          signatureDate: state.signatureDate,
+          source_page: attr.source_page || '/intake/',
+          landing_page: attr.landing_page || '/intake/',
+          first_touch_referrer: attr.first_touch_referrer || 'direct',
+          utm_source: attr.utm_source || 'direct',
+          utm_medium: attr.utm_medium || 'none',
+          utm_campaign: attr.utm_campaign || 'none'
+        };
+
+        try {
+          var res = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error((data && data.error) || 'Unable to dispatch production spec right now.');
+          }
+
+          if (data.pdfBase64) {
+            savedPdf = {
+              filename: data.pdfFilename || 'Muk-Post-Production-Spec.pdf',
+              base64: data.pdfBase64
+            };
+            document.getElementById('downloadMyPdfBtn').style.display = 'inline-flex';
+          }
+
+          try { sessionStorage.removeItem(DRAFT_KEY); } catch (err) {}
+
+          if (window.mukTrackEvent) {
+            window.mukTrackEvent('generate_lead', {
+              form_id: 'muk_production_intake',
+              service_needed: payload.services,
+              event_label: payload.projectFormat
+            });
+          }
+
+          document.getElementById('intakeWizardShell').style.display = 'none';
+          document.getElementById('confirmTitle').textContent = state.projectTitle.trim() + ' — Spec Sheet Dispatched.';
+          document.getElementById('confirmationScreen').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          showError((err && err.message ? escapeHtml(err.message) : 'Network error.') + ' Email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.');
+          submitBtn.disabled = false;
+          submitLabel.textContent = origLabel;
+        }
+      });
+
+      document.getElementById('downloadMyPdfBtn').addEventListener('click', function () {
+        if (!savedPdf || !savedPdf.base64) return;
+        var bin = atob(savedPdf.base64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var blob = new Blob([bytes], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = savedPdf.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+
+      restoreDraft();
+      hydrateDom();
+      renderUi();
+    })();
+  </script>
+</body>
+</html>

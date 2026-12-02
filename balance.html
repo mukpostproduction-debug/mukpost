@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
+    </script>
+
     <title>ColorPro 2026 DaVinci Resolve PowerGrade Suite | Muk Post</title>
     <meta name="description" content="Download the 10-node DaVinci Wide Gamut pipeline, 6 timelines (.drt) & 4 PowerGrades (.drx) built by Jackson McMurdo for the ColorPro 2026 Challenge.">
     <meta name="keywords" content="davinci wide gamut powergrade, colorpro 2026 challenge grade suite, free davinci resolve powergrades, 10 node color grading pipeline, muk post balance, jackson mcmurdo">
@@ -1004,7 +1023,7 @@
     <header class="nav-wrapper">
         <div class="nav-inner">
             <a href="https://mukpost.com" class="nav-brand" aria-label="Muk Post">
-                <img src="/brand/assets/logos/muk-m_white.png" alt="Muk Post">
+                <img src="brand/assets/logos/muk-m_white.png" alt="Muk Post" width="679" height="686">
             </a>
             <div class="nav-badge">
                 <span class="nav-badge-dot"></span>
@@ -1057,9 +1076,9 @@
                         <span class="card-codec">SONY S-LOG3</span>
                     </div>
                     <div class="slider-container" id="slider1">
-                        <img src="/balance/assets/shots/shot1_iceland_before.jpg" alt="Shot 1 Iceland Raw Log" class="slider-base">
+                        <img src="balance/assets/shots/shot1_iceland_before.jpg" srcset="balance/assets/shots/shot1_iceland_before-640w.webp 640w, balance/assets/shots/shot1_iceland_before.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" alt="Shot 1 Iceland Raw Log" class="slider-base" width="1080" height="1920">
                         <div class="slider-clip">
-                            <img src="/balance/assets/shots/shot1_iceland_after.jpg" alt="Shot 1 Iceland Graded" class="slider-overlay-img">
+                            <img src="balance/assets/shots/shot1_iceland_after.jpg" srcset="balance/assets/shots/shot1_iceland_after-640w.webp 640w, balance/assets/shots/shot1_iceland_after.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" alt="Shot 1 Iceland Graded" class="slider-overlay-img" width="1080" height="1920">
                         </div>
                         <div class="slider-divider">
                             <div class="slider-divider-button">⇄</div>
@@ -1085,9 +1104,9 @@
                         <span class="card-codec">SONY S-LOG3</span>
                     </div>
                     <div class="slider-container" id="slider2">
-                        <img src="/balance/assets/shots/shot2_volcano_before.jpg" alt="Shot 2 Volcano Raw Log" class="slider-base">
+                        <img src="balance/assets/shots/shot2_volcano_before.jpg" srcset="balance/assets/shots/shot2_volcano_before-640w.webp 640w, balance/assets/shots/shot2_volcano_before.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 2 Volcano Raw Log" class="slider-base" width="1080" height="1920">
                         <div class="slider-clip">
-                            <img src="/balance/assets/shots/shot2_volcano_after.jpg" alt="Shot 2 Volcano Graded" class="slider-overlay-img">
+                            <img src="balance/assets/shots/shot2_volcano_after.jpg" srcset="balance/assets/shots/shot2_volcano_after-640w.webp 640w, balance/assets/shots/shot2_volcano_after.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 2 Volcano Graded" class="slider-overlay-img" width="1080" height="1920">
                         </div>
                         <div class="slider-divider">
                             <div class="slider-divider-button">⇄</div>
@@ -1113,9 +1132,9 @@
                         <span class="card-codec">DJI D-LOG</span>
                     </div>
                     <div class="slider-container" id="slider3">
-                        <img src="/balance/assets/shots/shot3_reine_before.jpg" alt="Shot 3 Reine Raw Log" class="slider-base">
+                        <img src="balance/assets/shots/shot3_reine_before.jpg" srcset="balance/assets/shots/shot3_reine_before-640w.webp 640w, balance/assets/shots/shot3_reine_before.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 3 Reine Raw Log" class="slider-base" width="1080" height="1920">
                         <div class="slider-clip">
-                            <img src="/balance/assets/shots/shot3_reine_after.jpg" alt="Shot 3 Reine Graded" class="slider-overlay-img">
+                            <img src="balance/assets/shots/shot3_reine_after.jpg" srcset="balance/assets/shots/shot3_reine_after-640w.webp 640w, balance/assets/shots/shot3_reine_after.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 3 Reine Graded" class="slider-overlay-img" width="1080" height="1920">
                         </div>
                         <div class="slider-divider">
                             <div class="slider-divider-button">⇄</div>
@@ -1141,9 +1160,9 @@
                         <span class="card-codec">DJI D-LOG</span>
                     </div>
                     <div class="slider-container" id="slider4">
-                        <img src="/balance/assets/shots/shot4_mountain_before.jpg" alt="Shot 4 Mountain Raw Log" class="slider-base">
+                        <img src="balance/assets/shots/shot4_mountain_before.jpg" srcset="balance/assets/shots/shot4_mountain_before-640w.webp 640w, balance/assets/shots/shot4_mountain_before.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 4 Mountain Raw Log" class="slider-base" width="1080" height="1920">
                         <div class="slider-clip">
-                            <img src="/balance/assets/shots/shot4_mountain_after.jpg" alt="Shot 4 Mountain Graded" class="slider-overlay-img">
+                            <img src="balance/assets/shots/shot4_mountain_after.jpg" srcset="balance/assets/shots/shot4_mountain_after-640w.webp 640w, balance/assets/shots/shot4_mountain_after.jpg 1080w" sizes="(max-width: 900px) 92vw, 25vw" loading="lazy" decoding="async" alt="Shot 4 Mountain Graded" class="slider-overlay-img" width="1080" height="1920">
                         </div>
                         <div class="slider-divider">
                             <div class="slider-divider-button">⇄</div>
@@ -1175,7 +1194,7 @@
                 <p class="lead-desc">Enter your details to instantly receive the master studio archive containing all 6 DaVinci Resolve timelines (.drt), 4 PowerGrades (.drx), and 12-step contact sheets.</p>
             </div>
 
-            <form id="downloadForm" action="https://formspree.io/f/xrpzyngg" method="POST">
+            <form id="downloadForm" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST">
                 <input type="hidden" name="_subject" value="New Lead: ColorPro 6-Timeline Master Kit Download">
                 <input type="hidden" name="source" value="colorpro_balance_reel">
                 <input type="hidden" name="campaign" value="ColorProWithMe2026">
@@ -1227,15 +1246,15 @@
                     Your download of the complete 6-timeline package has begun automatically. You can also download the bundle or individual shot packages below:
                 </p>
                 <div class="download-options">
-                    <a href="/downloads/MukPost_ColorPro_2026_Full_Suite_Kit.zip" class="primary-download-link" id="directDownloadLink" download>
+                    <a href="downloads/MukPost_ColorPro_2026_Full_Suite_Kit.zip" class="primary-download-link" id="directDownloadLink" download>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         Download Full Suite (All 6 Timelines + 4 PowerGrades) (.ZIP — 4.0 MB)
                     </a>
                     <div class="individual-downloads">
-                        <a href="/downloads/MukPost_ColorPro_2026_10Node_Balance_Kit.zip" class="secondary-dl-link" download>Shot 01: Iceland</a>
-                        <a href="/downloads/MukPost_ColorPro_2026_Shot1_Volcano_Kit.zip" class="secondary-dl-link" download>Shot 02: Volcano</a>
-                        <a href="/downloads/MukPost_ColorPro_2026_Shot4_Reine_Kit.zip" class="secondary-dl-link" download>Shot 03: Reine</a>
-                        <a href="/downloads/MukPost_ColorPro_2026_Shot5_Mountain_Kit.zip" class="secondary-dl-link" download>Shot 04: Mountain</a>
+                        <a href="downloads/MukPost_ColorPro_2026_10Node_Balance_Kit.zip" class="secondary-dl-link" download>Shot 01: Iceland</a>
+                        <a href="downloads/MukPost_ColorPro_2026_Shot1_Volcano_Kit.zip" class="secondary-dl-link" download>Shot 02: Volcano</a>
+                        <a href="downloads/MukPost_ColorPro_2026_Shot4_Reine_Kit.zip" class="secondary-dl-link" download>Shot 03: Reine</a>
+                        <a href="downloads/MukPost_ColorPro_2026_Shot5_Mountain_Kit.zip" class="secondary-dl-link" download>Shot 04: Mountain</a>
                     </div>
                 </div>
                 <p class="notice-footnote" style="margin-top: 20px;">
@@ -1285,9 +1304,9 @@
     <!-- Footer -->
     <footer class="footer">
         <a href="https://mukpost.com">
-            <img src="/brand/assets/logos/muk-m_white.png" alt="Muk Post" class="footer-logo">
+            <img src="brand/assets/previews/logos/muk-m_white.webp" alt="Muk Post" class="footer-logo" width="540" height="546" loading="lazy" decoding="async">
         </a>
-        <p>Muk Post Studio · Toronto · <a href="mailto:contact@mukpost.com">contact@mukpost.com</a> · <a href="https://mukpost.com">mukpost.com</a></p>
+        <p>Muk Post Studio · Toronto · <a href="mailto:contact@mukpost.com">contact@mukpost.com</a> · <a href="index.html">Home</a> · <a href="video-editing-toronto.html">Video Editing</a> · <a href="music-video-editing-toronto.html">Music Videos</a> · <a href="colour.html">Colour</a> · <a href="sound.html">Sound</a> · <a href="design.html">Design</a> · <a href="creators.html">Creators</a> · <a href="treatments.html">Treatments</a></p>
 
     </footer>
 
@@ -1389,8 +1408,10 @@
 
         downloadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const gotcha = downloadForm.querySelector('input[name="_gotcha"]');
+            if (gotcha && gotcha.value) return;
 
-            // Set loading state
+            const origBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.style.opacity = '0.7';
             submitBtn.innerHTML = 'Preparing Your Master Archive...';
@@ -1398,23 +1419,41 @@
             const formData = new FormData(downloadForm);
 
             // Trigger instant download of the complete 6-timeline master kit
-            const downloadUrl = '../downloads/MukPost_ColorPro_2026_Full_Suite_Kit.zip';
+            const downloadUrl = 'downloads/MukPost_ColorPro_2026_Full_Suite_Kit.zip';
             const dlAnchor = document.createElement('a');
             dlAnchor.href = downloadUrl;
             dlAnchor.download = 'MukPost_ColorPro_2026_Full_Suite_Kit.zip';
+            dlAnchor.setAttribute('data-muk-skip-dl-track', '1');
             document.body.appendChild(dlAnchor);
             dlAnchor.click();
             document.body.removeChild(dlAnchor);
 
-            // Send form data asynchronously to Formspree
+            // Send lead data asynchronously to Muk Post Studio Intake Worker
             try {
-                await fetch(downloadForm.action, {
+                const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
+                const payload = Object.fromEntries(formData.entries());
+                payload.type = 'lead_magnet';
+                payload['Source Page'] = attr.source_page || '/balance.html';
+                payload['Landing Page'] = attr.landing_page || '/balance.html';
+                payload['First-Touch Referrer'] = attr.first_touch_referrer || 'direct';
+                payload['UTM Source'] = attr.utm_source || 'direct';
+                payload['UTM Medium'] = attr.utm_medium || 'none';
+                payload['UTM Campaign'] = attr.utm_campaign || 'none';
+                const res = await fetch(downloadForm.action, {
                     method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
+                    body: JSON.stringify(payload),
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
                 });
+                if (res.ok && window.mukTrackEvent) {
+                    window.mukTrackEvent('generate_lead', { form_id: 'balance_download_form', service_needed: 'ColorPro 2026 Suite Lead Magnet' });
+                    window.mukTrackEvent('lead_magnet_download', { event_label: 'MukPost_ColorPro_2026_Full_Suite_Kit.zip', file_name: 'MukPost_ColorPro_2026_Full_Suite_Kit.zip' });
+                }
             } catch (err) {
                 console.warn('Form notice:', err);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '';
+                submitBtn.innerHTML = origBtnHtml;
             }
 
             // Save local registration
@@ -1431,5 +1470,6 @@
             successBox.classList.add('active');
         });
     </script>
+    <script src="assets/js/muk-analytics.js"></script>
 </body>
 </html>

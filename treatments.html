@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) with Team Exclusion Guard -->
+    <script>
+      try {
+        if (localStorage.getItem('muk_team_exclude') === '1' || /(?:^|[?&])(team|notrack)=(1|true|exclude)(?:&|$)/i.test(location.search)) {
+          window['ga-disable-G-J0VH574JS1'] = true;
+          window.__MUK_IS_TEAM = true;
+        }
+      } catch (e) {}
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0VH574JS1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-J0VH574JS1');
+      if (!window.__MUK_IS_TEAM) {
+        gtag('js', new Date());
+        gtag('config', 'G-J0VH574JS1');
+      }
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Commercial Director Treatments & Pitch Decks | Muk Post</title>
     <meta name="description" content="Fast-turnaround 24h-48h commercial director's treatments, ghostwriting, 4K cinema visual research & interactive motion pitch decks by Muk Post Toronto.">
@@ -286,7 +295,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Core Muk Post Studio Design System -->
     <link rel="stylesheet" href="styles.css">
@@ -1094,45 +1104,77 @@
     <!-- GLOBAL NAVIGATION -->
     <nav>
         <div class="container">
-            <a href="index.html">
-                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="M Logo" class="nav-logo">
+            <a href="index.html" aria-label="Muk Post Home">
+                <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M mark" class="nav-logo" width="256" height="256">
             </a>
             <div class="nav-right">
                 <div class="nav-links">
                     <a href="index.html#work">Work</a>
-                    <a href="index.html#selected-works">Directory</a>
-                    <a href="index.html#about">Workflow</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Video Editing</span>
+                                <a href="video-editing-toronto.html" role="menuitem">Commercial &amp; Narrative Editing</a>
+                                <a href="music-video-editing-toronto.html" role="menuitem">Music Video Editing &amp; Finish</a>
+                                <a href="creators.html" role="menuitem">YouTube &amp; Podcast Retainers</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Colour &amp; Sound</span>
+                                <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
+                                <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
+                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Design &amp; Pitch</span>
+                                <a href="design.html" role="menuitem">Film Titling &amp; Motion</a>
+                                <a href="treatments.html" role="menuitem">Director's Treatments</a>
+                            </div>
+                            <div class="nav-dropdown-group">
+                                <span class="nav-dropdown-label">Studio &amp; Tools</span>
+                                <a href="post-production-toronto.html" role="menuitem">Toronto Post House</a>
+                                <a href="balance.html" role="menuitem">Free Resolve PowerGrades</a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="colour.html">Colour</a>
                     <a href="sound.html">Sound</a>
                     <a href="design.html">Design</a>
-                    <button type="button" class="nav-contact-btn" onclick="openInquiryModal()" data-inquiry>Get in touch <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3M8.5 1.5V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <a href="treatments.html" class="active">Treatments</a>
+                    <a href="#intake" class="nav-contact-btn">Get in touch ↗</a>
                 </div>
                 <div class="nav-socials">
-                    <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-links">
-                <a href="index.html#work">Work</a>
-                <a href="index.html#selected-works">Directory</a>
-                <a href="index.html#about">Workflow</a>
-                <a href="colour.html">Colour</a>
-                <a href="sound.html">Sound</a>
-                <a href="design.html">Design</a>
-                <button type="button" class="mobile-contact-btn" onclick="openInquiryModal()" data-inquiry>Get in touch <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3M8.5 1.5V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <a href="index.html#work">Showreels &amp; Work</a>
+                <div class="mobile-services-grid">
+                    <a href="video-editing-toronto.html">Video Editing</a>
+                    <a href="music-video-editing-toronto.html">Music Videos</a>
+                    <a href="creators.html">Creators &amp; Pods</a>
+                    <a href="colour.html">Colour Suite</a>
+                    <a href="sound.html">Sound &amp; RX</a>
+                    <a href="design.html">Title Design</a>
+                    <a href="treatments.html" class="active">Treatments</a>
+                    <a href="balance.html">Free Tools</a>
+                </div>
+                <a href="#intake" class="mobile-contact-btn">Get in touch ↗</a>
             </div>
             <div class="mobile-socials">
-                <a href="https://www.instagram.com/muk.post/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://x.com/muk_post" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.threads.net/@muk.post" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Muk Post Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="Muk Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" title="Threads" aria-label="Muk Post Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Muk Post LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </nav>
@@ -1147,7 +1189,7 @@
                     <span class="hero-tag">TORONTO · LONDON · NYC</span>
                 </div>
 
-                <h1 class="treatments-h1">Commercial Director's Treatments That Win Bids.</h1>
+                <h1 class="treatments-h1">Commercial director's treatments that win bids.</h1>
 
                 <p class="treatments-lead">
                     We partner with commercial directors, executive producers, and ad agencies to transform raw scripts and director voice notes into award-winning pitch decks. Ghostwritten directorial prose, 4K auteur cinema pulls, and living motion presentations.
@@ -1386,6 +1428,26 @@
             </div>
         </section>
 
+        <!-- VISIBLE PRODUCER FAQ MATCHING JSON-LD -->
+        <section class="muk-faq-section" id="faq">
+            <div class="container">
+                <div class="muk-faq-header">
+                    <span class="muk-faq-eyebrow">// TREATMENT TURNAROUND &amp; DELIVERABLES</span>
+                    <h2 class="muk-faq-title">Commercial pitch deck FAQs for directors and executive producers.</h2>
+                </div>
+                <div class="muk-faq-list">
+                    <details class="muk-faq-item" open>
+                        <summary class="muk-faq-q">How fast can Muk Post turn around a commercial director's treatment?</summary>
+                        <p class="muk-faq-a">We offer 24-hour rush turnarounds for curated 4K visual research pulls and 48-to-72-hour turnarounds for complete 10–16 spread ghostwritten Adobe InDesign and interactive motion treatment decks.</p>
+                    </details>
+                    <details class="muk-faq-item" open>
+                        <summary class="muk-faq-q">What formats are delivered with a Muk Post treatment?</summary>
+                        <p class="muk-faq-a">Every full treatment package delivers a print-ready high-resolution PDF, packaged Adobe InDesign (.indd) source files, and an optional private interactive web deck with custom looping cinemagraph GIFs.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- RUSH TREATMENT INTAKE FORM -->
         <section class="intake-section" id="intake">
             <div class="container">
@@ -1400,7 +1462,7 @@
                         </p>
                     </div>
 
-                    <form action="https://formspree.io/f/xrpzyngg" method="POST" id="treatmentIntakeForm">
+                    <form action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" id="treatmentIntakeForm">
                         <input type="hidden" name="_subject" value="URGENT: New Director's Treatment Intake — Muk Post">
                         
                         <!-- HONEYPOT ANTI-SPAM -->
@@ -1480,9 +1542,15 @@
                         </button>
 
                         <p class="guarantee-note">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 6px; vertical-align: middle;"><path d="M12 2L4 5V11.5C4 16.5 7.4 21.1 12 22C16.6 21.1 20 16.5 20 11.5V5L12 2Z" stroke="var(--accent-orange)" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 6V18" stroke="var(--accent-orange)" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="2" fill="var(--accent-orange)"/></svg>Non-Disclosure &amp; Complete Discretion Guaranteed · Direct Review by Jackson McMurdo &amp; Declan
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 6px; vertical-align: middle;"><path d="M12 2L4 5V11.5C4 16.5 7.4 21.1 12 22C16.6 21.1 20 16.5 20 11.5V5L12 2Z" stroke="var(--accent-orange)" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 6V18" stroke="var(--accent-orange)" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="2" fill="var(--accent-orange)"/></svg>Non-Disclosure &amp; Complete Discretion Guaranteed &middot; Direct Review by Jackson McMurdo &middot; <a href="tel:+16479476292" style="color:#ffffff;">+1 (647) 947-6292</a>
                         </p>
+                        <div id="treatmentFormError" class="inline-quote-error" role="alert"></div>
                     </form>
+
+                    <div id="treatmentSuccessBox" class="inline-quote-success" role="status">
+                        <h3>Pitch brief received.</h3>
+                        <p>Thank you, <strong id="treatConfirmName"></strong>. Your commercial pitch inquiry has been dispatched under strict NDA to <strong>contact@mukpost.com</strong>. Jackson will reply to <strong id="treatConfirmEmail"></strong> within 60 minutes during studio hours.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1491,35 +1559,55 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-content">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post M Logo" class="footer-logo">
-                    <span class="footer-tagline">Director's Treatments &amp; Remote Post-Production</span>
-                </div>
-                <div class="footer-contact">
-                    <a href="mailto:contact@mukpost.com" class="footer-email">contact@mukpost.com</a>
-                    <div class="footer-meta">
-                        <span>Toronto, Canada · Serving Directors Worldwide</span>
+            <div class="muk-footer-directory" style="margin-top: 0; padding-top: 0; border-top: none;">
+                <div class="muk-footer-cols">
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Video Editing</div>
+                        <ul>
+                            <li><a href="video-editing-toronto.html">Commercial &amp; Narrative Editing</a></li>
+                            <li><a href="music-video-editing-toronto.html">Music Video Editing &amp; Finish</a></li>
+                            <li><a href="creators.html">YouTube &amp; Podcast Retainers</a></li>
+                            <li><a href="post-production-toronto.html">Toronto Post-Production House</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Colour &amp; Sound</div>
+                        <ul>
+                            <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
+                            <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
+                            <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                            <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Design, Pitch &amp; Remote</div>
+                        <ul>
+                            <li><a href="design.html">Film Title Design &amp; Calligraphy</a></li>
+                            <li><a href="treatments.html">Commercial Director's Treatments</a></li>
+                            <li><a href="colourist-london.html">London &amp; UK Remote Colourist</a></li>
+                            <li><a href="post-production-london.html">London &amp; UK Finishing Suite</a></li>
+                        </ul>
+                    </div>
+                    <div class="muk-footer-col">
+                        <div class="muk-footer-col-title">Studio &amp; Free Tools</div>
+                        <ul>
+                            <li><a href="index.html">Home &amp; Department Showreels</a></li>
+                            <li><a href="balance.html">Free ColorPro 2026 PowerGrades</a></li>
+                            <li><a href="brand/">Muk Post Brand System v1.0</a></li>
+                            <li><a href="links.html">Direct Booking &amp; Studio Links</a></li>
+                        </ul>
                     </div>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-nav">
-                    <a href="index.html#work">Work</a>
-                    <a href="colour.html">Colour</a>
-                    <a href="sound.html">Sound</a>
-                    <a href="design.html">Design</a>
-                    <a href="brand/">Brand Hub</a>
-                </div>
-                <div class="footer-copy">
-                    &copy; 2026 Muk Post. All rights reserved.
+                <div class="muk-footer-bottom-meta">
+                    <span>&copy; 2026 Muk Post &middot; Toronto, Canada &middot; Serving Directors Worldwide.</span>
+                    <span>contact@mukpost.com &middot; +1 (647) 947-6292</span>
                 </div>
             </div>
         </div>
-
     </footer>
 
     <!-- CLIENT INTERACTIONS LOGIC -->
+    <script src="assets/js/muk-analytics.js"></script>
     <script>
         function preselectPackage(pkg) {
             const select = document.getElementById('intakePackage');
@@ -1530,14 +1618,107 @@
             if (pkg === 'director-retainer') select.value = 'Director Retainer ($5,000/mo)';
         }
 
-        // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
-            // Mobile menu toggle
+            // Mobile menu toggle (.open matches styles.css)
             const mobileBtn = document.getElementById('mobileMenuBtn');
             const drawer = document.getElementById('mobileDrawer');
             if (mobileBtn && drawer) {
-                mobileBtn.addEventListener('click', () => {
-                    drawer.classList.toggle('active');
+                mobileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = drawer.classList.toggle('open');
+                    mobileBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+                });
+                document.addEventListener('click', (e) => {
+                    if (drawer.classList.contains('open') && !drawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+                        drawer.classList.remove('open');
+                        mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    }
+                });
+                drawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        drawer.classList.remove('open');
+                        mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    });
+                });
+            }
+
+            // Turnaround radio visual toggle
+            document.querySelectorAll('.turnaround-opt input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    document.querySelectorAll('.turnaround-opt').forEach(opt => opt.classList.remove('selected'));
+                    if (radio.closest('.turnaround-opt')) radio.closest('.turnaround-opt').classList.add('selected');
+                });
+            });
+
+            // AJAX Studio Intake Submission for #treatmentIntakeForm
+            const form = document.getElementById('treatmentIntakeForm');
+            const submitBtn = document.getElementById('intakeSubmitBtn');
+            const errBox = document.getElementById('treatmentFormError');
+            const successBox = document.getElementById('treatmentSuccessBox');
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const gotcha = form.querySelector('input[name="_gotcha"]');
+                    if (gotcha && gotcha.value) return;
+
+                    const nameVal = (document.getElementById('intakeName') || {}).value?.trim() || '';
+                    const emailVal = (document.getElementById('intakeEmail') || {}).value?.trim() || '';
+                    if (!nameVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                        if (errBox) {
+                            errBox.textContent = 'Please enter your name and a valid email address.';
+                            errBox.style.display = 'block';
+                        }
+                        return;
+                    }
+                    if (errBox) errBox.style.display = 'none';
+
+                    const origHtml = submitBtn ? submitBtn.innerHTML : 'Submit Pitch Brief';
+                    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting Pitch Brief...'; }
+
+                    const pkg = (document.getElementById('intakePackage') || {}).value || 'Commercial Treatment';
+                    const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
+                    const data = Object.fromEntries(new FormData(form).entries());
+                    data.type = 'treatment_intake';
+                    data._replyto = emailVal;
+                    data['Source Page'] = attr.source_page || '/treatments.html';
+                    data['Landing Page'] = attr.landing_page || '/treatments.html';
+                    data['First-Touch Referrer'] = attr.first_touch_referrer || 'direct';
+                    data['UTM Source'] = attr.utm_source || 'direct';
+                    data['UTM Medium'] = attr.utm_medium || 'none';
+                    data['UTM Campaign'] = attr.utm_campaign || 'none';
+
+                    try {
+                        const res = await fetch(form.action, {
+                            method: 'POST',
+                            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        if (res.ok) {
+                            if (window.mukTrackEvent) {
+                                window.mukTrackEvent('generate_lead', {
+                                    form_id: 'treatmentIntakeForm',
+                                    service_needed: pkg,
+                                    event_label: pkg
+                                });
+                            }
+                            form.style.display = 'none';
+                            document.getElementById('treatConfirmName').textContent = nameVal;
+                            document.getElementById('treatConfirmEmail').textContent = emailVal;
+                            if (successBox) successBox.style.display = 'block';
+                            form.reset();
+                        } else if (errBox) {
+                            errBox.innerHTML = 'Unable to submit right now. Email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                            errBox.style.display = 'block';
+                        }
+                    } catch (_) {
+                        if (errBox) {
+                            errBox.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                            errBox.style.display = 'block';
+                        }
+                    } finally {
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
+                    }
                 });
             }
         });
