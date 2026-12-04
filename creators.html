@@ -282,7 +282,7 @@
           "name": "Can we test Muk Post before committing to a monthly creator retainer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot ($500) with zero long-term lock-in."
+            "text": "Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot with zero long-term lock-in."
           }
         },
         {
@@ -585,46 +585,89 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .works-grid-creator {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
+        .creator-case-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
             margin-top: 3rem;
         }
 
-        .creator-work-card {
+        .creator-feature-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 10px;
             overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .creator-work-card:hover {
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        .creator-feature-card:hover {
+            border-color: rgba(255, 255, 255, 0.26);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
         }
 
-        .creator-thumb-wrap {
+        .creator-feature-card.vertical-feature {
+            grid-template-columns: 260px minmax(0, 1fr);
+        }
+
+        .creator-breakdown-points {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .creator-breakdown-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+
+        .creator-breakdown-label {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--mp-salmon);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 4px;
+        }
+
+        .creator-breakdown-text {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .creator-media-trigger {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000;
+            background: #050505;
             overflow: hidden;
+            cursor: pointer;
+            border-right: 1px solid var(--border);
         }
 
-        .creator-thumb-wrap img {
+        .creator-media-trigger.aspect-16-9 {
+            aspect-ratio: 16 / 9;
+            height: 100%;
+            min-height: 310px;
+        }
+
+        .creator-media-trigger.aspect-9-16 {
+            aspect-ratio: 9 / 16;
+        }
+
+        .creator-media-trigger img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            display: block;
+            transition: transform 0.45s var(--ease-out);
         }
 
-        .creator-work-card:hover .creator-thumb-wrap img {
+        .creator-media-trigger:hover img {
             transform: scale(1.03);
         }
 
@@ -633,48 +676,63 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
-            background: rgba(10, 10, 10, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(10, 10, 10, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.32);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #ffffff;
             font-size: 1rem;
-            transition: all 0.25s ease;
+            transition: all 0.25s var(--ease-out);
         }
 
-        .creator-work-card:hover .creator-play-badge {
+        .creator-media-trigger:hover .creator-play-badge,
+        .short-reel-card:hover .creator-play-badge {
             background: #ffffff;
             color: #0a0a0a;
-            transform: translate(-50%, -50%) scale(1.1);
+            transform: translate(-50%, -50%) scale(1.08);
         }
 
         .creator-format-pill {
             position: absolute;
             top: 12px;
             left: 12px;
-            background: rgba(10, 10, 10, 0.8);
+            background: rgba(10, 10, 10, 0.82);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 3px 8px;
-            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 4px 9px;
+            border-radius: 3px;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.08em;
         }
 
-        .creator-card-body {
-            padding: 24px;
+        .creator-runtime-pill {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: #eee;
+            letter-spacing: 0.05em;
+        }
+
+        .creator-feature-body {
+            padding: 30px 32px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            flex-grow: 1;
+            gap: 12px;
+            justify-content: center;
         }
 
         .creator-pillar-tag {
@@ -682,43 +740,192 @@
             font-size: 0.72rem;
             color: var(--mp-indigo-ui);
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.11em;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
         .creator-card-title {
             font-family: var(--font-display);
-            font-size: 1.35rem;
+            font-size: clamp(1.35rem, 2.1vw, 1.7rem);
             font-weight: 700;
             color: var(--text-primary);
-            line-height: 1.25;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .creator-credit-line {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-dim);
+            letter-spacing: 0.04em;
         }
 
         .creator-card-desc {
-            font-size: 0.88rem;
-            line-height: 1.55;
+            font-size: 0.92rem;
+            line-height: 1.6;
             color: var(--text-secondary);
+        }
+
+        .creator-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .creator-card-specs {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: auto;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            gap: 7px;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--text-dim);
         }
 
         .creator-spec-pill {
             background: rgba(255, 255, 255, 0.04);
-            padding: 2px 7px;
+            padding: 3px 8px;
             border-radius: 3px;
             border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .creator-ext-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.04);
+            transition: all 0.2s var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .creator-ext-link:hover {
+            background: #ffffff;
+            color: #0a0a0a;
+            border-color: #ffffff;
+        }
+
+        /* 1 -> 5 REPURPOSED SHORTS ENGINE PANEL */
+        .shorts-engine-panel {
+            background: #0d0d0f;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px 28px 28px;
+            margin-top: -12px;
+        }
+
+        .shorts-engine-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .shorts-engine-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--mp-signal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .shorts-engine-sub {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .shorts-strip-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .short-reel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
+        }
+
+        .short-reel-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .short-reel-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #050505;
+            overflow: hidden;
+        }
+
+        .short-reel-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .short-reel-card:hover .short-reel-thumb img {
+            transform: scale(1.04);
+        }
+
+        .short-reel-card .creator-play-badge {
+            width: 42px;
+            height: 42px;
+            font-size: 0.85rem;
+        }
+
+        .short-reel-meta {
+            padding: 11px 12px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-top: 1px solid var(--border);
+            flex-grow: 1;
+        }
+
+        .short-reel-num {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .short-reel-title {
+            font-family: var(--font);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
         }
 
         /* COMPARISON / DEMO STRIP */
@@ -749,160 +956,6 @@
             max-width: 600px;
             margin: 0;
             line-height: 1.5;
-        }
-
-        /* PRICING & RETAINER TIERS */
-        .pricing-section {
-            padding: 90px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 3.5rem;
-        }
-
-        .pricing-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 32px 28px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            transition: all 0.25s ease;
-        }
-
-        .pricing-card:hover {
-            border-color: rgba(255, 255, 255, 0.28);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-        }
-
-        .pricing-card.featured {
-            border-color: rgba(255, 255, 255, 0.35);
-            background: #141416;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        .pricing-card.featured::before {
-            content: 'MOST POPULAR';
-            position: absolute;
-            top: -12px;
-            left: 28px;
-            background: #ffffff;
-            color: #0a0a0a;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 999px;
-            letter-spacing: 0.1em;
-        }
-
-        .tier-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .tier-name {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.4rem;
-        }
-
-        .tier-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            min-height: 42px;
-        }
-
-        .tier-price-wrap {
-            margin-bottom: 1.8rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-        }
-
-        .tier-price {
-            font-family: var(--font-display);
-            font-size: 2.6rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.03em;
-            line-height: 1;
-        }
-
-        .tier-cadence {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .tier-features {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 2rem 0;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            flex-grow: 1;
-        }
-
-        .tier-features li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.86rem;
-            color: var(--text-secondary);
-            line-height: 1.45;
-        }
-
-        .tier-features li i {
-            color: var(--mp-signal);
-            font-size: 0.8rem;
-            margin-top: 3px;
-            flex-shrink: 0;
-        }
-
-        .tier-cta-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 13px;
-            border-radius: 6px;
-            font-family: var(--font);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: #ffffff;
-        }
-
-        .tier-cta-btn:hover {
-            background: #ffffff;
-            color: #0a0a0a;
-            border-color: #ffffff;
-        }
-
-        .pricing-card.featured .tier-cta-btn {
-            background: #ffffff;
-            color: #0a0a0a;
-            border-color: #ffffff;
-        }
-
-        .pricing-card.featured .tier-cta-btn:hover {
-            background: #e6e6e6;
         }
 
         /* WORKFLOW / SPRINT SECTION */
@@ -1091,11 +1144,16 @@
             box-shadow: 0 30px 90px rgba(0,0,0,0.9);
         }
 
+        .video-modal-container.is-vertical {
+            max-width: 420px;
+        }
+
         .video-modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
+            gap: 12px;
+            padding: 14px 18px;
             border-bottom: 1px solid var(--border);
             background: #161616;
         }
@@ -1103,8 +1161,39 @@
         .video-modal-header-title {
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .video-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .video-modal-ext {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fff;
+            text-decoration: none;
+            padding: 5px 9px;
+            border-radius: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .video-modal-ext:hover {
+            background: #fff;
+            color: #0a0a0a;
         }
 
         .video-modal-close-btn {
@@ -1128,18 +1217,45 @@
             background: #000;
         }
 
-        .video-modal-player-wrap iframe {
+        .video-modal-container.is-vertical .video-modal-player-wrap {
+            aspect-ratio: 9 / 16;
+            max-height: 78vh;
+        }
+
+        .video-modal-player-wrap iframe,
+        .video-modal-player-wrap video {
             width: 100%;
             height: 100%;
             border: none;
+            display: block;
+            object-fit: contain;
+            background: #000;
         }
 
         /* RESPONSIVE */
+        @media (max-width: 1080px) {
+            .shorts-strip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
         @media (max-width: 992px) {
             .metrics-strip { grid-template-columns: repeat(2, 1fr); }
             .bottlenecks-grid { grid-template-columns: repeat(2, 1fr); }
-            .works-grid-creator { grid-template-columns: 1fr; }
-            .pricing-grid { grid-template-columns: 1fr; }
+            .creator-breakdown-points { grid-template-columns: 1fr; }
+            .creator-feature-card,
+            .creator-feature-card.vertical-feature {
+                grid-template-columns: 1fr;
+            }
+            .creator-media-trigger {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .creator-media-trigger.aspect-16-9 { min-height: 0; }
+            .creator-feature-card.vertical-feature .creator-media-trigger.aspect-9-16 {
+                max-width: 340px;
+                margin: 20px auto 0;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+            }
             .sprint-timeline { grid-template-columns: repeat(2, 1fr); }
             .intake-wrapper { padding: 28px 20px; }
             .intake-form-grid { grid-template-columns: 1fr; }
@@ -1150,6 +1266,9 @@
         @media (max-width: 580px) {
             .metrics-strip { grid-template-columns: 1fr; }
             .bottlenecks-grid { grid-template-columns: 1fr; }
+            .shorts-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .creator-feature-body { padding: 22px 20px; }
+            .shorts-engine-panel { padding: 20px 16px; }
             .sprint-timeline { grid-template-columns: 1fr; }
         }
     </style>
@@ -1323,97 +1442,158 @@
             </div>
         </section>
 
-        <!-- CREATOR WORK SHOWCASE (4 PILLARS) -->
+        <!-- CREATOR WORK SHOWCASE -->
         <section class="showcase-section" id="showcase">
             <div class="container">
                 <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
                     <div>
-                        <span class="section-tag">SELECTED CREATOR HIGHLIGHTS</span>
-                        <h2 class="section-title">Crafted for Channels &amp; Shows</h2>
-                        <p class="section-lead">A look at how we handle multi-cam interviews, kinetic pacing, and studio-grade color.</p>
+                        <span class="section-tag">SELECTED CREATOR &amp; SHORT-FORM WORK</span>
+                        <h2 class="section-title">Long-Form YouTube &amp; 9:16 Cutdowns</h2>
+                        <p class="section-lead">Real channel builds, structured deep-dive reviews, repurposed Shorts ecosystems, and bespoke vertical creator Reels.</p>
                     </div>
                 </div>
 
-                <div class="works-grid-creator">
-                    <!-- Pillar 1: Multi-Cam Podcast / Sports Media -->
-                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('a3y5_lFqbsE', 'bCLUTCH Sports Media — NHL All-Star Series', 'Multi-Cam Dialogue Editing &bull; Sound Design &bull; High-Energy Sports Pacing', 'https://bclutch.com')">
-                        <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/draft-night.jpg" alt="bCLUTCH Sports Media NHL All-Star Series" loading="lazy" decoding="async" width="1280" height="960">
-                            <span class="creator-format-pill">Multi-Cam Interview</span>
-                            <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
+                <div class="creator-case-stack">
+                    <!-- CASE 01: FLAGSHIP LONG-FORM YOUTUBE EPISODE -->
+                    <article class="creator-feature-card">
+                        <div class="creator-media-trigger aspect-16-9" role="button" tabindex="0" aria-label="Play Tilta Nucleus-M II Deep Dive Review" onclick="openCreatorModal({ ytId: '21s_jYWpsFY', title: 'Tilta Nucleus-M II — 10-Month Deep Dive Review (ft. DP Dario Butera)', vertical: false, extUrl: 'https://www.youtube.com/watch?v=21s_jYWpsFY', extLabel: 'YouTube' })">
+                            <img src="portfolio-assets/thumbs/tilta-nucleus-mii-review.jpg" alt="Tilta Nucleus MII Review by Director of Photography Dario Butera — Edited by Muk Post" loading="lazy" decoding="async" width="1920" height="1080">
+                            <span class="creator-format-pill">Long-Form YouTube &bull; 16:9</span>
+                            <span class="creator-runtime-pill">10:50</span>
+                            <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
                         </div>
-                        <div class="creator-card-body">
-                            <div class="creator-pillar-tag"><i class="fa-solid fa-podcast"></i> Multi-Camera &bull; Athlete Media</div>
-                            <div class="creator-card-title">bCLUTCH — NHL All-Star Weekend Series</div>
-                            <div class="creator-card-desc">High-turnaround athlete interviews, multi-track microphone balancing, dynamic B-roll cut-aways, and broadcast loudness mastering for sports media.</div>
-                            <div class="creator-card-specs">
-                                <span class="creator-spec-pill">Multi-Cam Sync</span>
-                                <span class="creator-spec-pill">Dialogue Leveling</span>
-                                <span class="creator-spec-pill">Sports Pacing</span>
-                                <span class="creator-spec-pill">-14 LUFS Mix</span>
+                        <div class="creator-feature-body">
+                            <div class="creator-pillar-tag"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Long-Form Episode &bull; Pylon Collective</div>
+                            <h3 class="creator-card-title">Tilta Nucleus-M II — 10-Month Deep Dive Review</h3>
+                            <div class="creator-credit-line">Host: DP Dario Butera &middot; Edited &amp; Produced by Muk Post</div>
+                            <p class="creator-card-desc">
+                                Full 11-minute technical gear review structured across 6 retention chapters — balancing studio A-cam commentary with real on-set music video B-roll, hardware callouts, clean Fairlight dialogue polish, and a calibrated DaVinci Wide Gamut colour finish.
+                            </p>
+                            <div class="creator-card-footer">
+                                <div class="creator-card-specs">
+                                    <span class="creator-spec-pill">6-Chapter Pacing</span>
+                                    <span class="creator-spec-pill">On-Set B-Roll</span>
+                                    <span class="creator-spec-pill">DWG Colour</span>
+                                    <span class="creator-spec-pill">Fairlight Vocal Mix</span>
+                                </div>
+                                <a href="https://www.youtube.com/watch?v=21s_jYWpsFY" target="_blank" rel="noopener noreferrer" class="creator-ext-link">Watch on YouTube <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- COMPANION 1 -> 5 REPURPOSED SHORTS ENGINE -->
+                    <div class="shorts-engine-panel">
+                        <div class="shorts-engine-header">
+                            <div>
+                                <div class="shorts-engine-eyebrow"><span class="pulse-dot"></span> Repurposed 9:16 Shorts Engine &bull; 1 Episode &rarr; 5 Vertical Cutdowns</div>
+                                <div class="shorts-engine-sub">All 5 YouTube Shorts extracted, reframed, captioned, and sound-designed directly from the long-form review above.</div>
+                            </div>
+                            <a href="https://www.youtube.com/@PylonCollective/shorts" target="_blank" rel="noopener noreferrer" class="creator-ext-link">@PylonCollective Shorts <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+                        </div>
+
+                        <div class="shorts-strip-grid">
+                            <div class="short-reel-card" role="button" tabindex="0" onclick="openCreatorModal({ ytId: '4_tslRxaqKs', title: 'Short 01 — Tilta Nucleus M2 Deep Dive Hook', vertical: true, extUrl: 'https://www.youtube.com/shorts/4_tslRxaqKs', extLabel: 'YouTube Short' })">
+                                <div class="short-reel-thumb">
+                                    <img src="portfolio-assets/thumbs/tilta-short-01-intro.jpg" alt="Tilta Nucleus M2 Deep Dive Review Short — DP Dario Butera" loading="lazy" decoding="async" width="405" height="720">
+                                    <span class="creator-runtime-pill">0:18</span>
+                                    <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="short-reel-meta">
+                                    <span class="short-reel-num">Clip 01 &bull; Episode Hook</span>
+                                    <div class="short-reel-title">10-Month Deep Dive Intro with DP Dario Butera</div>
+                                </div>
+                            </div>
+
+                            <div class="short-reel-card" role="button" tabindex="0" onclick="openCreatorModal({ ytId: '_JnJL-ycvvA', title: 'Short 02 — What to Expect in Our Nucleus M2 Deep Dive', vertical: true, extUrl: 'https://www.youtube.com/shorts/_JnJL-ycvvA', extLabel: 'YouTube Short' })">
+                                <div class="short-reel-thumb">
+                                    <img src="portfolio-assets/thumbs/tilta-short-02-overview.jpg" alt="What to expect in our Tilta Nucleus M2 deep dive Short" loading="lazy" decoding="async" width="405" height="720">
+                                    <span class="creator-runtime-pill">0:10</span>
+                                    <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="short-reel-meta">
+                                    <span class="short-reel-num">Clip 02 &bull; Teaser</span>
+                                    <div class="short-reel-title">What to Expect in Our Nucleus M2 Deep Dive</div>
+                                </div>
+                            </div>
+
+                            <div class="short-reel-card" role="button" tabindex="0" onclick="openCreatorModal({ ytId: 'yZ6u5lfmCyI', title: 'Short 03 — Breaking Down New Tilta Nucleus M2 Accessories', vertical: true, extUrl: 'https://www.youtube.com/shorts/yZ6u5lfmCyI', extLabel: 'YouTube Short' })">
+                                <div class="short-reel-thumb">
+                                    <img src="portfolio-assets/thumbs/tilta-short-03-accessories.jpg" alt="Breaking down the new Tilta Nucleus M2 accessories Short" loading="lazy" decoding="async" width="405" height="720">
+                                    <span class="creator-runtime-pill">0:58</span>
+                                    <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="short-reel-meta">
+                                    <span class="short-reel-num">Clip 03 &bull; Gear Callouts</span>
+                                    <div class="short-reel-title">Breaking Down the New Nucleus M2 Accessories</div>
+                                </div>
+                            </div>
+
+                            <div class="short-reel-card" role="button" tabindex="0" onclick="openCreatorModal({ ytId: 'CPY5Ett5e9c', title: 'Short 04 — Real-World Set Testing with the Nucleus M2', vertical: true, extUrl: 'https://www.youtube.com/shorts/CPY5Ett5e9c', extLabel: 'YouTube Short' })">
+                                <div class="short-reel-thumb">
+                                    <img src="portfolio-assets/thumbs/tilta-short-04-testing.jpg" alt="Real-world testing with the Tilta Nucleus M2 Short" loading="lazy" decoding="async" width="405" height="720">
+                                    <span class="creator-runtime-pill">0:26</span>
+                                    <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="short-reel-meta">
+                                    <span class="short-reel-num">Clip 04 &bull; On-Set Proof</span>
+                                    <div class="short-reel-title">Real-World Set Testing with the Nucleus M2</div>
+                                </div>
+                            </div>
+
+                            <div class="short-reel-card" role="button" tabindex="0" onclick="openCreatorModal({ ytId: 'R-abekr2Yfs', title: 'Short 05 — The Final Verdict: Should You Upgrade?', vertical: true, extUrl: 'https://www.youtube.com/shorts/R-abekr2Yfs', extLabel: 'YouTube Short' })">
+                                <div class="short-reel-thumb">
+                                    <img src="portfolio-assets/thumbs/tilta-short-05-verdict.jpg" alt="The final verdict: Should you upgrade to the Tilta Nucleus M2 Short" loading="lazy" decoding="async" width="405" height="720">
+                                    <span class="creator-runtime-pill">0:26</span>
+                                    <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="short-reel-meta">
+                                    <span class="short-reel-num">Clip 05 &bull; Verdict</span>
+                                    <div class="short-reel-title">The Final Verdict: Should You Upgrade to M2?</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Pillar 2: Kinetic Pacing & High-Retention Edit -->
-                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('CKdqD851gQ0', 'insyt. — &quot;360°&quot;', 'Co-Editor &bull; Colour Grading &bull; Motion Titles &bull; Sound Design &bull; Muk Post', 'https://www.youtube.com/watch?v=CKdqD851gQ0')">
-                        <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/insyt-360.jpg" alt="insyt. 360 Kinetic Cut" loading="lazy" decoding="async" width="1280" height="675">
-                            <span class="creator-format-pill">Kinetic Retention Cut</span>
-                            <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
+                    <!-- CASE 02: STANDALONE SHORT-FORM CREATOR / BRAND REEL -->
+                    <article class="creator-feature-card vertical-feature">
+                        <div class="creator-media-trigger aspect-9-16" role="button" tabindex="0" aria-label="Play SmallHD Ultra 7 Unboxing Reel with DP Dario Butera" onclick="openCreatorModal({ videoSrc: 'portfolio-assets/videos/dario-smallhd-unboxing-1080p.mp4', title: 'SmallHD Ultra 7 Unboxing — DP Dario Butera', vertical: true, extUrl: 'https://www.instagram.com/reel/DexM0gyp6Li/', extLabel: 'Instagram Reel' })">
+                            <img src="portfolio-assets/thumbs/dario-smallhd-unboxing.jpg" alt="SmallHD Ultra 7 Unboxing Reel with DP Dario Butera — Edited & Motion UI by Muk Post" loading="lazy" decoding="async" width="1080" height="1920">
+                            <span class="creator-format-pill">Instagram Reel &bull; 9:16</span>
+                            <span class="creator-runtime-pill">0:55</span>
+                            <div class="creator-play-badge"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
                         </div>
-                        <div class="creator-card-body">
-                            <div class="creator-pillar-tag"><i class="fa-solid fa-bolt"></i> Rhythmic Editorial &bull; Visual Hooks</div>
-                            <div class="creator-card-title">insyt. — "360°" Kinetic Visual Pacing</div>
-                            <div class="creator-card-desc">Rapid visual transitions, bespoke animated typography overlays, sound-driven speed ramps, and frame-by-frame rhythmic cutting that holds viewer focus.</div>
-                            <div class="creator-card-specs">
-                                <span class="creator-spec-pill">Kinetic Pacing</span>
-                                <span class="creator-spec-pill">Bespoke Titles</span>
-                                <span class="creator-spec-pill">SFX Impact Accents</span>
-                                <span class="creator-spec-pill">DaVinci Studio</span>
+                        <div class="creator-feature-body">
+                            <div class="creator-pillar-tag"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Standalone Short-Form &bull; Creator &amp; Brand Reel</div>
+                            <h3 class="creator-card-title">SmallHD Ultra 7 Monitor Unboxing — DP Dario Butera</h3>
+                            <div class="creator-credit-line">Creator: DP Dario Butera &middot; Editorial, Motion UI &amp; Sound by Muk Post</div>
+                            <p class="creator-card-desc">
+                                Fast-paced 55-second vertical unboxing cut for Instagram Reels with custom floating product UI cards (SmallHD Ultra 7, Teradek Bolt 7, Creative Solutions), tight jump-cut cadence, frame-accurate captions, and tactile sound design accents.
+                            </p>
+                            <div class="creator-breakdown-points">
+                                <div class="creator-breakdown-item">
+                                    <div class="creator-breakdown-label">01 &bull; Motion UI</div>
+                                    <div class="creator-breakdown-text">Bespoke floating hardware callout cards &amp; social profile popups.</div>
+                                </div>
+                                <div class="creator-breakdown-item">
+                                    <div class="creator-breakdown-label">02 &bull; Retention Cut</div>
+                                    <div class="creator-breakdown-text">Zero-dead-air jump cuts, reframing punches &amp; unboxing B-roll beats.</div>
+                                </div>
+                                <div class="creator-breakdown-item">
+                                    <div class="creator-breakdown-label">03 &bull; Audio &amp; Captions</div>
+                                    <div class="creator-breakdown-text">Clean vocal chain, tactile risers/impacts &amp; synced pill captions.</div>
+                                </div>
+                            </div>
+                            <div class="creator-card-footer">
+                                <div class="creator-card-specs">
+                                    <span class="creator-spec-pill">Custom Floating UI</span>
+                                    <span class="creator-spec-pill">Kinetic Captions</span>
+                                    <span class="creator-spec-pill">Retention Pacing</span>
+                                    <span class="creator-spec-pill">SFX Accents</span>
+                                </div>
+                                <a href="https://www.instagram.com/reel/DexM0gyp6Li/" target="_blank" rel="noopener noreferrer" class="creator-ext-link">View on Instagram <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Pillar 3: Cinema-Grade Creator Vlog & Lifestyle Finishing -->
-                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('m3GzM8sJ_V8', 'Donat Jackson — &quot;needmoretime!&quot;', 'DWG Colour Grading &bull; DIT &bull; VFX &bull; Sound Design &bull; Title Design', 'https://www.youtube.com/watch?v=m3GzM8sJ_V8')">
-                        <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/donatjackson-needmoretime.jpg" alt="Donat Jackson needmoretime cinema colour finish" loading="lazy" decoding="async" width="1280" height="960">
-                            <span class="creator-format-pill">Cinematic Lifestyle</span>
-                            <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
-                        </div>
-                        <div class="creator-card-body">
-                            <div class="creator-pillar-tag"><i class="fa-solid fa-film"></i> Cinema Color &bull; 35mm Aesthetic</div>
-                            <div class="creator-card-title">Donat Jackson — "needmoretime!" Lifestyle Finish</div>
-                            <div class="creator-card-desc">Custom 35mm film emulation, DaVinci Wide Gamut tonal roll-off, authentic grain structure, and telephone-wire graphic design for premier creator aesthetics.</div>
-                            <div class="creator-card-specs">
-                                <span class="creator-spec-pill">DWG Scene-Referred</span>
-                                <span class="creator-spec-pill">Film Emulation</span>
-                                <span class="creator-spec-pill">Skin Tone Isolation</span>
-                                <span class="creator-spec-pill">4K Master</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pillar 4: Live Studio Multi-Track Session & Audio Polish -->
-                    <div class="creator-work-card" role="button" tabindex="0" onclick="openVideoModal('zOgTcW_rOoQ', 'Lady Marge — &quot;Beer League&quot;', 'Live Audio Recording &bull; Colour Grading &bull; Assistant Edit &bull; Titling', 'https://youtu.be/zOgTcW_rOoQ')">
-                        <div class="creator-thumb-wrap">
-                            <img src="portfolio-assets/thumbs/ladymarge-beerleague-thumb.jpg" alt="Lady Marge Live Session" loading="lazy" decoding="async" width="1280" height="960">
-                            <span class="creator-format-pill">Live Studio Session</span>
-                            <div class="creator-play-badge"><i class="fa-solid fa-play"></i></div>
-                        </div>
-                        <div class="creator-card-body">
-                            <div class="creator-pillar-tag"><i class="fa-solid fa-sliders"></i> Multi-Track Audio &bull; Multi-Angle</div>
-                            <div class="creator-card-title">Lady Marge — Live Studio Multi-Cam</div>
-                            <div class="creator-card-desc">Capturing live multi-channel audio in untreated acoustic environments, multi-angle camera balance, and rich warm color grading on real musical instruments.</div>
-                            <div class="creator-card-specs">
-                                <span class="creator-spec-pill">Room Acoustic EQ</span>
-                                <span class="creator-spec-pill">Multi-Cam Alignment</span>
-                                <span class="creator-spec-pill">Camera Match</span>
-                                <span class="creator-spec-pill">Clean Stereo Mix</span>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
 
                 <!-- Callout Box -->
@@ -1423,82 +1603,6 @@
                         <p>Send over 45 seconds of your raw camera and audio feed. We'll cut, color, and master a free side-by-side retention sample so you can see the difference before committing to a retainer.</p>
                     </div>
                     <button class="btn-primary-creator" onclick="document.getElementById('intake').scrollIntoView({behavior: 'smooth'})">Request 45s Free Sample <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-            </div>
-        </section>
-
-        <!-- PRICING & MONTHLY RETAINERS -->
-        <section class="pricing-section" id="pricing">
-            <div class="container">
-                <span class="section-tag">PREDICTABLE MONTHLY SPRINT CYCLES</span>
-                <h2 class="section-title">Transparent Creator Retainers</h2>
-                <p class="section-lead">No surprise hourly overages. Fixed monthly retainers with guaranteed turnaround windows and direct editor communication.</p>
-
-                <div class="pricing-grid">
-                    <!-- Tier 1: Short Form -->
-                    <div class="pricing-card">
-                        <div class="tier-header">
-                            <div class="tier-name">Short-Form Engine</div>
-                            <div class="tier-desc">For creators &amp; podcasters scaling TikTok, IG Reels, and YouTube Shorts.</div>
-                        </div>
-                        <div class="tier-price-wrap">
-                            <span class="tier-price">$1,250</span>
-                            <span class="tier-cadence">/ month</span>
-                        </div>
-                        <ul class="tier-features">
-                            <li><i class="fa-solid fa-check"></i> <strong>12 to 16 native 9:16 vertical clips</strong></li>
-                            <li><i class="fa-solid fa-check"></i> Frame-accurate kinetic captions &amp; motion graphics</li>
-                            <li><i class="fa-solid fa-check"></i> Sound design accents (whooshes, risers, punch impacts)</li>
-                            <li><i class="fa-solid fa-check"></i> Dynamic zoom punches &amp; visual re-hooks</li>
-                            <li><i class="fa-solid fa-check"></i> 24h–48h delivery per weekly batch</li>
-                            <li><i class="fa-solid fa-check"></i> Frame.io timecoded review links</li>
-                        </ul>
-                        <button class="tier-cta-btn" onclick="selectCreatorTier('Short-Form Engine ($1,250/mo)')">Choose Short-Form</button>
-                    </div>
-
-                    <!-- Tier 2: Core YouTube Retainer -->
-                    <div class="pricing-card featured">
-                        <div class="tier-header">
-                            <div class="tier-name">Core Channel Retainer</div>
-                            <div class="tier-desc">Full editorial, color, and audio for weekly 10–25 minute YouTube videos.</div>
-                        </div>
-                        <div class="tier-price-wrap">
-                            <span class="tier-price">$2,250</span>
-                            <span class="tier-cadence">/ month</span>
-                        </div>
-                        <ul class="tier-features">
-                            <li><i class="fa-solid fa-check"></i> <strong>4 Long-form YouTube videos</strong> (up to 20 mins)</li>
-                            <li><i class="fa-solid fa-check"></i> <strong>8 High-impact 9:16 Shorts</strong> repurposed per month</li>
-                            <li><i class="fa-solid fa-check"></i> DaVinci Wide Gamut cinema color grade</li>
-                            <li><i class="fa-solid fa-check"></i> iZotope RX dialogue cleaning &amp; vocal leveling</li>
-                            <li><i class="fa-solid fa-check"></i> Rhythmic B-roll insertion &amp; music ducking</li>
-                            <li><i class="fa-solid fa-check"></i> <strong>Guaranteed 48h first-cut turnaround</strong></li>
-                            <li><i class="fa-solid fa-check"></i> Dedicated Frame.io project workspace</li>
-                        </ul>
-                        <button class="tier-cta-btn" onclick="selectCreatorTier('Core Channel Retainer ($2,250/mo)')">Lock In Channel Retainer</button>
-                    </div>
-
-                    <!-- Tier 3: Podcast & Studio Suite -->
-                    <div class="pricing-card">
-                        <div class="tier-header">
-                            <div class="tier-name">Studio Podcast Suite</div>
-                            <div class="tier-desc">Turnkey post-production for weekly multi-camera podcasts and interview shows.</div>
-                        </div>
-                        <div class="tier-price-wrap">
-                            <span class="tier-price">$3,500</span>
-                            <span class="tier-cadence">/ month</span>
-                        </div>
-                        <ul class="tier-features">
-                            <li><i class="fa-solid fa-check"></i> <strong>4 Full multi-camera episodes</strong> (up to 60 mins)</li>
-                            <li><i class="fa-solid fa-check"></i> Multi-cam automated switching &amp; reaction cuts</li>
-                            <li><i class="fa-solid fa-check"></i> <strong>16 Short-form viral video clips</strong> with animated titles</li>
-                            <li><i class="fa-solid fa-check"></i> Multi-track vocal isolation, de-reverb &amp; room EQ</li>
-                            <li><i class="fa-solid fa-check"></i> Broadcast -14 LUFS mastering for Spotify &amp; Apple</li>
-                            <li><i class="fa-solid fa-check"></i> Custom high-converting thumbnail design concept</li>
-                            <li><i class="fa-solid fa-check"></i> Full DaVinci Resolve project archive files</li>
-                        </ul>
-                        <button class="tier-cta-btn" onclick="selectCreatorTier('Studio Podcast Suite ($3,500/mo)')">Book Podcast Suite</button>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1556,7 +1660,7 @@
                     </details>
                     <details class="muk-faq-item" open>
                         <summary class="muk-faq-q">Can we test Muk Post before committing to a monthly creator retainer?</summary>
-                        <p class="muk-faq-a">Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot ($500) with zero long-term lock-in.</p>
+                        <p class="muk-faq-a">Yes. Creators and show producers can request a free 45-second side-by-side retention sample from raw camera and mic feeds or book a single-episode pilot with zero long-term lock-in.</p>
                     </details>
                     <details class="muk-faq-item" open>
                         <summary class="muk-faq-q">How do you fix untreated room echo and muddy Sony/Canon/iPhone log profiles?</summary>
@@ -1597,13 +1701,13 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label" for="creatorPackage">Retainer Tier / Requirement *</label>
+                                <label class="form-label" for="creatorPackage">Scope / Cadence *</label>
                                 <select id="creatorPackage" name="package" class="form-select" required>
-                                    <option value="Core Channel Retainer ($2,250/mo)">Core Channel Retainer ($2,250 / mo)</option>
-                                    <option value="Short-Form Engine ($1,250/mo)">Short-Form Engine ($1,250 / mo)</option>
-                                    <option value="Studio Podcast Suite ($3,500/mo)">Studio Podcast Suite ($3,500 / mo)</option>
-                                    <option value="Single Episode Trial ($500)">Single Episode Pilot / Trial ($500)</option>
-                                    <option value="Free 45-Second Sample Test">Free 45-Second Retention Sample Test</option>
+                                    <option value="Long-Form YouTube + Shorts Retainer">Long-Form YouTube + Repurposed Shorts Retainer</option>
+                                    <option value="Short-Form Reels & Shorts Engine">Short-Form Reels &amp; YouTube Shorts Engine</option>
+                                    <option value="Multi-Cam Podcast & Studio Suite">Multi-Cam Podcast &amp; Studio Suite</option>
+                                    <option value="Single Episode Pilot">Single Episode Pilot</option>
+                                    <option value="Free 45-Second Retention Sample Test">Free 45-Second Retention Sample Test</option>
                                 </select>
                             </div>
 
@@ -1689,13 +1793,17 @@
 
     <!-- SHARED VIDEO MODAL -->
     <div class="video-modal-backdrop" id="videoModalBackdrop" onclick="closeVideoModal(event)">
-        <div class="video-modal-container" onclick="event.stopPropagation()">
+        <div class="video-modal-container" id="videoModalContainer" onclick="event.stopPropagation()">
             <div class="video-modal-header">
                 <div class="video-modal-header-title" id="videoModalTitle">Featured Video</div>
-                <button class="video-modal-close-btn" onclick="closeVideoModal()" aria-label="Close video modal"><i class="fa-solid fa-xmark"></i></button>
+                <div class="video-modal-actions">
+                    <a id="videoModalExt" class="video-modal-ext" href="#" target="_blank" rel="noopener noreferrer">Open <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+                    <button class="video-modal-close-btn" onclick="closeVideoModal()" aria-label="Close video modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
             </div>
-            <div class="video-modal-player-wrap">
+            <div class="video-modal-player-wrap" id="videoModalPlayerWrap">
                 <iframe id="videoModalIframe" title="Muk Post Creator Showcase" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <video id="videoModalNative" controls playsinline preload="metadata" style="display:none;"></video>
             </div>
         </div>
     </div>
@@ -1704,12 +1812,38 @@
     <script src="assets/js/muk-analytics.js"></script>
     <script>
         const modalBackdrop = document.getElementById('videoModalBackdrop');
+        const modalContainer = document.getElementById('videoModalContainer');
         const modalTitle = document.getElementById('videoModalTitle');
         const modalIframe = document.getElementById('videoModalIframe');
+        const modalNative = document.getElementById('videoModalNative');
+        const modalExt = document.getElementById('videoModalExt');
 
-        function openVideoModal(ytId, title) {
-            modalTitle.textContent = title;
-            modalIframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+        function openCreatorModal(opts) {
+            modalTitle.textContent = opts.title || 'Creator Work';
+            modalContainer.classList.toggle('is-vertical', Boolean(opts.vertical));
+
+            if (opts.extUrl && modalExt) {
+                modalExt.href = opts.extUrl;
+                modalExt.innerHTML = `${opts.extLabel || 'Original'} <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>`;
+                modalExt.style.display = 'inline-flex';
+            } else if (modalExt) {
+                modalExt.style.display = 'none';
+            }
+
+            if (opts.videoSrc) {
+                modalIframe.src = '';
+                modalIframe.style.display = 'none';
+                modalNative.style.display = 'block';
+                modalNative.src = opts.videoSrc;
+                modalNative.play().catch(() => {});
+            } else if (opts.ytId) {
+                modalNative.pause();
+                modalNative.removeAttribute('src');
+                modalNative.style.display = 'none';
+                modalIframe.style.display = 'block';
+                modalIframe.src = `https://www.youtube-nocookie.com/embed/${opts.ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+            }
+
             modalBackdrop.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1718,6 +1852,9 @@
             if (event && event.target !== modalBackdrop && !event.target.closest('.video-modal-close-btn')) return;
             modalBackdrop.classList.remove('active');
             modalIframe.src = '';
+            modalNative.pause();
+            modalNative.removeAttribute('src');
+            modalNative.load();
             document.body.style.overflow = '';
         }
 
@@ -1725,13 +1862,11 @@
             if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) {
                 closeVideoModal();
             }
+            if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute('role') === 'button') {
+                e.preventDefault();
+                e.target.click();
+            }
         });
-
-        function selectCreatorTier(tierName) {
-            const select = document.getElementById('creatorPackage');
-            if (select) select.value = tierName;
-            document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
-        }
 
         window.addEventListener('DOMContentLoaded', () => {
             // Mobile drawer (.open matches styles.css)
