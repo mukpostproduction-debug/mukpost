@@ -1364,6 +1364,41 @@
             transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
             filter: brightness(0.96);
         }
+        .laurels-wrapper img { cursor: zoom-in; }
+        .laurels-wrapper img:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 6px; border-radius: 4px; }
+        /* Laurel lightbox */
+        .laurel-lightbox {
+            position: fixed; inset: 0; z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(5,5,5,0.92);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            cursor: zoom-out;
+            overflow: hidden;
+        }
+        .laurel-lightbox.open { opacity: 1; visibility: visible; }
+        .laurel-lightbox img {
+            width: min(92vw, 1100px); height: auto; max-height: 82vh; object-fit: contain;
+            transform: scale(0.96); transition: transform 0.3s var(--ease-out, ease);
+        }
+        .laurel-lightbox.open img { transform: scale(1); }
+        .laurel-lb-btn {
+            position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+            color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.3rem; line-height: 1;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .laurel-lb-btn:hover { background: rgba(255,255,255,0.18); }
+        .laurel-lb-close { top: 20px; right: 20px; }
+        .laurel-lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .laurel-lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+        @media (max-width: 640px) {
+            .laurel-lightbox img { width: 116vw; max-width: none; max-height: none; } /* PNGs carry transparent padding; crop it visually */
+            .laurel-lb-prev, .laurel-lb-next { top: auto; bottom: 28px; transform: none; }
+            .laurel-lb-prev { left: calc(50% - 60px); }
+            .laurel-lb-next { right: calc(50% - 60px); }
+        }
         .laurels-wrapper img:hover {
             opacity: 1;
             transform: scale(1.05) translateY(-2px);
@@ -3740,5 +3775,43 @@
         })();
     </script>
     <script src="assets/js/muk-analytics.js"></script>
+    <!-- Laurel lightbox -->
+    <div class="laurel-lightbox" id="laurelLightbox" role="dialog" aria-modal="true" aria-label="Festival laurel">
+        <button type="button" class="laurel-lb-btn laurel-lb-close" aria-label="Close">&times;</button>
+        <button type="button" class="laurel-lb-btn laurel-lb-prev" aria-label="Previous laurel">&#8249;</button>
+        <img src="" alt="">
+        <button type="button" class="laurel-lb-btn laurel-lb-next" aria-label="Next laurel">&#8250;</button>
+    </div>
+    <script>
+    (function () {
+        const imgs = Array.from(document.querySelectorAll('.laurels-wrapper img'));
+        const lb = document.getElementById('laurelLightbox');
+        if (!imgs.length || !lb) return;
+        const big = lb.querySelector('img');
+        let idx = 0, lastFocus = null;
+        const show = i => { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].src; big.alt = imgs[idx].alt; };
+        const open = i => { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.laurel-lb-close').focus(); };
+        const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+        imgs.forEach((img, i) => {
+            img.setAttribute('role', 'button');
+            img.setAttribute('tabindex', '0');
+            img.addEventListener('click', () => open(i));
+            img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+        });
+        lb.addEventListener('click', e => { if (e.target === lb || e.target === big) close(); });
+        lb.querySelector('.laurel-lb-close').addEventListener('click', close);
+        lb.querySelector('.laurel-lb-prev').addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+        lb.querySelector('.laurel-lb-next').addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+        document.addEventListener('keydown', e => {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(idx - 1);
+            else if (e.key === 'ArrowRight') show(idx + 1);
+        });
+        let sx = null;
+        lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
+    })();
+    </script>
 </body>
 </html>
