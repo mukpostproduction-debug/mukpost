@@ -118,7 +118,7 @@
         "@type": "Person",
         "@id": "https://mukpost.com/#jackson-mcmurdo",
         "name": "Jackson McMurdo",
-        "jobTitle": "Founder, Senior Colorist, Editor & Re-Recording Mixer",
+        "jobTitle": "Founder, Colourist, Editor & Re-Recording Mixer",
         "url": "https://mukpost.com",
         "sameAs": [
           "https://www.linkedin.com/in/jackson-mcmurdo-8907aa198",
@@ -204,7 +204,7 @@
       "@type": "Person",
       "@id": "https://mukpost.com/#jackson-mcmurdo",
       "name": "Jackson McMurdo",
-      "jobTitle": "Founder, Senior Colourist & Post-Production Finisher",
+      "jobTitle": "Founder, Colourist & Post-Production Finisher",
       "url": "https://mukpost.com/",
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "email": "contact@mukpost.com",
@@ -2023,7 +2023,7 @@
                                 <span class="nav-dropdown-label">Colour &amp; Sound</span>
                                 <a href="colour.html" role="menuitem">Colour Grading Gallery</a>
                                 <a href="colourist-toronto.html" role="menuitem">Toronto DI &amp; 2383 Suite</a>
-                                <a href="sound.html" role="menuitem">Interactive Stem Mixer</a>
+                                <a href="sound.html" role="menuitem">Sound Design &amp; Post Mix</a>
                                 <a href="sound-design-toronto.html" role="menuitem">5.1 Mix &amp; RX Restoration</a>
                             </div>
                             <div class="nav-dropdown-group">
@@ -2408,7 +2408,7 @@
                     </div>
 
                     <!-- Johnny Tsatsos - Cerberus -->
-                    <div class="work-video-card" role="button" tabindex="0" data-category="sound" onclick="openVideoModal('portfolio-assets/videos/cerberus-1080p.mp4', 'Cerberus', 'Sound Design &amp; Mix &bull; Directed by Johnny Tsatsos', 'sound.html')">
+                    <div class="work-video-card" role="button" tabindex="0" data-category="sound" onclick="openVideoModal('portfolio-assets/videos/cerberus-1080p.mp4', 'Cerberus', 'Sound Design &amp; Mix &bull; Directed by Johnny Tsatsos')">
                         <div class="work-thumb-wrap">
                             <img src="portfolio-assets/thumbs/cerberus.jpg?v=4" alt="Cerberus — Narrative Short Film" loading="lazy" decoding="async" width="1280" height="480">
                             <div class="work-play-btn"><i class="fa-solid fa-play"></i></div>
@@ -2651,6 +2651,41 @@
             </a>
         </div>
 
+
+        <!-- MAILING LIST SIGNUP -->
+        <section class="muk-list-card" id="mailing-list" aria-labelledby="mukListTitle">
+            <span class="inline-quote-eyebrow"><i class="scope-dot" aria-hidden="true"></i> The Muk Post List</span>
+            <h2 class="inline-quote-title" id="mukListTitle">Join the mailing list.</h2>
+            <p class="inline-quote-sub">New work, colour breakdowns, free PowerGrades and studio slot openings. Occasional, no spam, unsubscribe anytime.</p>
+            <form id="mukListForm" class="muk-list-form" novalidate>
+                <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+                <input type="text" name="name" placeholder="Name (optional)" aria-label="Name" autocomplete="name">
+                <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <p class="muk-list-msg" id="mukListMsg" role="status" aria-live="polite"></p>
+        </section>
+        <script>
+        (function(){
+            var f=document.getElementById('mukListForm'); if(!f) return;
+            var m=document.getElementById('mukListMsg'), b=f.querySelector('button');
+            f.addEventListener('submit',function(e){
+                e.preventDefault();
+                var d=new FormData(f), email=(d.get('email')||'').trim();
+                if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='Please enter a valid email address.';m.className='muk-list-msg err';return;}
+                b.disabled=true; m.className='muk-list-msg'; m.textContent='Subscribing...';
+                fetch('https://mukpost-intake.jackson-1eb.workers.dev/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({email:email,name:d.get('name')||'',_gotcha:d.get('_gotcha')||'',source_page:location.pathname})})
+                .then(function(r){return r.json().catch(function(){return{};});})
+                .then(function(j){
+                    if(j&&j.success){f.reset();m.textContent="You're on the list. Thanks!";m.className='muk-list-msg ok';}
+                    else{m.textContent=(j&&j.error)||'Something went wrong. Email contact@mukpost.com.';m.className='muk-list-msg err';}
+                }).catch(function(){m.textContent='Network error. Email contact@mukpost.com to join.';m.className='muk-list-msg err';})
+                .then(function(){b.disabled=false;});
+            });
+        })();
+        </script>
+
         <div class="muk-footer-directory">
             <div class="muk-footer-cols">
                 <div class="muk-footer-col">
@@ -2667,7 +2702,7 @@
                     <ul>
                         <li><a href="colour.html">Colour Grading Stills (230+)</a></li>
                         <li><a href="colourist-toronto.html">Toronto DaVinci Resolve Colourist</a></li>
-                        <li><a href="sound.html">Interactive Stem Breakdown Mixer</a></li>
+                        <li><a href="sound.html">Sound Design &amp; Post Mixing</a></li>
                         <li><a href="sound-design-toronto.html">Toronto 5.1 Sound &amp; RX Suite</a></li>
                     </ul>
                 </div>

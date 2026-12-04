@@ -295,9 +295,10 @@ nav .container {
 }
 
 .nav-socials a {
-  color: var(--text-dim);
+  color: #ffffff !important;
+  text-decoration: none !important;
   font-size: 1rem;
-  transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -306,7 +307,8 @@ nav .container {
 }
 
 .nav-socials a:hover {
-  color: var(--accent);
+  color: #ffffff !important;
+  opacity: 0.72;
   transform: translateY(-2px);
 }
 
@@ -390,10 +392,10 @@ nav .container {
 }
 
 .mobile-socials a {
-  color: var(--text-dim) !important;
+  color: #ffffff !important;
   text-decoration: none !important;
   font-size: 1.25rem;
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .mobile-socials a:hover {
   color: var(--accent) !important;
@@ -1047,6 +1049,111 @@ a.nav-contact-btn::after,
   transform: translate(1.5px, -1.5px);
 }
 
+/* ==========================================================================
+   CINEMA VIDEO PLAYER QUALITY SELECTOR (720p Preset / 1080p HD / 4K UHD)
+   ========================================================================== */
+.muk-quality-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 30;
+}
+
+.muk-quality-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.muk-quality-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+}
+
+.muk-quality-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-signal, #10b981);
+  flex-shrink: 0;
+}
+
+.muk-quality-menu {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 178px;
+  background: rgba(14, 14, 18, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 5px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+  flex-direction: column;
+  gap: 2px;
+}
+
+.muk-quality-wrap.drop-down .muk-quality-menu {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+.muk-quality-wrap.open .muk-quality-menu {
+  display: flex;
+}
+
+.muk-quality-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 8px 10px;
+  color: var(--text-secondary, #aaaaaa);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.muk-quality-opt:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.muk-quality-opt.active {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.muk-quality-sub {
+  font-size: 0.62rem;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
 .nav-dropdown {
   position: relative;
   display: inline-flex;
@@ -1568,3 +1675,12 @@ details.muk-faq-item[open] summary.muk-faq-q::after {
     transform: none !important;
   }
 }
+
+/* Mailing list signup */
+.muk-list-card { background:#111; border:1px solid #262626; border-radius:var(--radius-md); padding:2rem 2.5rem; margin:2rem 0; }
+.muk-list-form { display:grid; grid-template-columns:1fr 1.3fr auto; gap:.75rem; max-width:760px; }
+.muk-list-form input[type=text], .muk-list-form input[type=email] { background:#0a0a0a; border:1px solid #333; border-radius:8px; color:#fff; padding:.8rem 1rem; font:inherit; min-width:0; }
+.muk-list-form input:focus-visible { outline:2px solid var(--mp-signal); outline-offset:1px; }
+.muk-list-msg { min-height:1.4em; margin-top:.8rem; font-size:.88rem; color:var(--text-secondary); }
+.muk-list-msg.ok { color:#7fe3a0; } .muk-list-msg.err { color:#ff8a7a; }
+@media (max-width:700px){ .muk-list-card{padding:1.5rem 1.25rem;} .muk-list-form{grid-template-columns:1fr;} }

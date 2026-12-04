@@ -415,4 +415,12 @@
   } else {
     bindInteractiveComponents();
   }
+
+  // Load multi-resolution cinema player upgrade (720p preset / 1080p HD / 4K UHD)
+  if (!window.__MUK_PLAYER_BOOTED && !document.querySelector('script[src*="muk-video-player.js"]')) {
+    var vp = document.createElement('script');
+    vp.src = 'assets/js/muk-video-player.js';
+    vp.defer = true;
+    (document.head || document.documentElement).appendChild(vp);
+  }
 })();
