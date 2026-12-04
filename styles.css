@@ -983,36 +983,68 @@ footer {
 /* ==========================================================================
    GLOBAL NAV SERVICES MENU, CONTACT CTA & REDUCED MOTION
    ========================================================================== */
-.nav-contact-btn,
-.mobile-contact-btn {
+.nav-links a.nav-contact-btn,
+a.nav-contact-btn,
+button.nav-contact-btn,
+.mobile-menu a.mobile-contact-btn,
+a.mobile-contact-btn,
+button.mobile-contact-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background: #ffffff;
-  color: #000000 !important;
-  border: 1px solid #ffffff;
-  padding: 0.52rem 1.05rem;
-  border-radius: var(--radius-sm);
+  background: var(--mp-paper, #ffffff);
+  color: var(--mp-ink, #0a0a0a) !important;
+  border: 1px solid var(--mp-paper, #ffffff);
+  padding: 0.58rem 1.05rem;
+  border-radius: 3px;
   font-family: var(--font);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
+  line-height: 1;
   text-transform: uppercase;
   text-decoration: none !important;
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
   white-space: nowrap;
 }
-.nav-contact-btn:hover,
-.mobile-contact-btn:hover {
-  background: #e5e5ea;
-  border-color: #e5e5ea;
+.nav-links a.nav-contact-btn {
+  margin-left: 0.35rem;
+}
+.mobile-menu a.mobile-contact-btn,
+a.mobile-contact-btn {
+  display: flex;
+  width: 100%;
+  padding: 0.9rem 1.4rem;
+  font-size: 0.8rem;
+  margin-top: 0.85rem;
+}
+.nav-links a.nav-contact-btn:hover,
+a.nav-contact-btn:hover,
+button.nav-contact-btn:hover,
+.mobile-menu a.mobile-contact-btn:hover,
+a.mobile-contact-btn:hover,
+button.mobile-contact-btn:hover {
+  background: #e8e8ed;
+  border-color: #e8e8ed;
+  color: var(--mp-ink, #0a0a0a) !important;
   transform: translateY(-1px);
 }
-.nav-contact-btn::after,
+.nav-links a.nav-contact-btn::after,
+a.nav-contact-btn::after,
 .mobile-contact-btn::after {
   display: none !important;
+}
+.nav-contact-btn .btn-arrow,
+.mobile-contact-btn .btn-arrow {
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-out);
+}
+.nav-contact-btn:hover .btn-arrow,
+.mobile-contact-btn:hover .btn-arrow {
+  transform: translate(1.5px, -1.5px);
 }
 
 .nav-dropdown {
