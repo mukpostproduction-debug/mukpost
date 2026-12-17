@@ -114,59 +114,32 @@
     }
 
     /* ==========================================
-       COMING SOON TOP BANNER
+       FULL-SCREEN COMING SOON COVER
     ========================================== */
-    .coming-soon-banner {
-      background: var(--navy-deep);
-      border-bottom: 1px solid rgba(209, 170, 103, 0.38);
-      color: var(--stone-light);
-      padding: 10px 40px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-    }
-
-    .coming-soon-inner {
-      max-width: 1380px;
-      margin: 0 auto;
+    .site-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #000000;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      padding: 24px;
       text-align: center;
     }
 
-    .soon-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--gold);
-      color: var(--navy-deep);
+    .site-cover p {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
       font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0;
     }
 
-    .soon-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--navy-deep);
-    }
-
-    .soon-copy {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .soon-copy strong {
-      color: var(--gold-soft);
-      font-weight: 700;
+    body > *:not(.site-cover) {
+      display: none !important;
     }
 
     /* ==========================================
@@ -1378,21 +1351,9 @@
 
     @media (max-width: 780px) {
       .wrap,
-      .header-inner,
-      .coming-soon-banner {
+      .header-inner {
         padding-left: 22px;
         padding-right: 22px;
-      }
-      .coming-soon-banner {
-        font-size: 0.72rem;
-        padding-top: 9px;
-        padding-bottom: 9px;
-      }
-      .coming-soon-inner {
-        gap: 8px;
-      }
-      .hero-h1 {
-        font-size: clamp(2rem, 8.2vw, 2.75rem);
       }
       .nav-links {
         display: none;
@@ -1433,14 +1394,9 @@
 </head>
 <body>
 
-  <!-- COMING SOON BANNER -->
-  <div class="coming-soon-banner" role="region" aria-label="Site status">
-    <div class="coming-soon-inner">
-      <span class="soon-pill">Coming Soon</span>
-      <span class="soon-copy">
-        <strong>New Gold Star Drywall Website Launching Early 2027</strong> &mdash; Client Preview &amp; Build in Progress. For active bids or inquiries, call <a href="tel:5196995050" style="color:var(--gold); text-decoration:underline;">(519) 699-5050</a>.
-      </span>
-    </div>
+  <!-- FULL-SCREEN COMING SOON COVER -->
+  <div class="site-cover" role="main" aria-label="Coming soon">
+    <p>Coming soon...</p>
   </div>
 
   <!-- STICKY HEADER -->
