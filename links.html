@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- Intro gate: sand-M intro plays once per session, never with reduced motion, never without JS -->
+    <!-- Intro gate: sand-M intro plays once per session, never with reduced motion, data saver or 2G, never without JS -->
     <script>
       try {
         if (!sessionStorage.getItem('muk_links_intro_seen') &&
             !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) &&
-            !/(?:^|[?&])nointro(?:=|&|$)/.test(location.search)) {
+            !/(?:^|[?&])nointro(?:=|&|$)/.test(location.search) &&
+            !(navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || '')))) {
           document.documentElement.classList.add('intro-on');
         }
       } catch (e) {}
@@ -2054,6 +2055,9 @@
             canvas.style.display = 'none';
             backdrop.style.display = 'none';
             video.addEventListener('ended', function () { finish(false); });
+            // Slow network: if the render hasn't started within 2.5 s, skip straight to the page
+            var stall = setTimeout(function () { finish(true); }, 2500);
+            video.addEventListener('playing', function () { clearTimeout(stall); });
             video.addEventListener('error', fallback, true);
             video.load();
             var p = video.play();
