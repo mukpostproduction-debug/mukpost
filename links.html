@@ -2040,7 +2040,7 @@
         overlay.addEventListener('click', function () { finish(true); });
         overlay.addEventListener('touchstart', function () { finish(true); }, { passive: true });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(true); });
-        safety = setTimeout(function () { finish(true); }, 6000);
+        safety = setTimeout(function () { finish(true); }, 8000);
 
         // ---------- Final render path (video) ----------
         function playVideo() {
@@ -2115,7 +2115,7 @@
                         VX[k] = 0; VY[k] = 0;
                         // Release: top of the M crumbles first, with a ragged edge
                         var ny = r / rows, nx = c / cols;
-                        T[k] = 0.85 + ny * 0.75 + Math.random() * 0.45 + Math.abs(nx - 0.5) * 0.12;
+                        T[k] = 1.0 + ny * 0.75 + Math.random() * 0.45 + Math.abs(nx - 0.5) * 0.12;
                         A[k] = 0.55 + Math.random() * 0.45;
                         S[k] = step * (0.7 + Math.random() * 0.55);
                         k++;
@@ -2128,7 +2128,7 @@
                 var eCount = 0;
 
                 var G = H * 2.2;            // gravity, px/s^2 scaled to screen
-                var WIPE_START = 1.55, WIPE_END = 3.0, END = 3.15;
+                var WIPE_START = 1.75, WIPE_END = 3.2, END = 3.35;
                 var start = 0, last = 0;
 
                 function frame(now) {
