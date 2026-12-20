@@ -2,7 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Intro gate: sand-M intro plays once per session, never with reduced motion, data saver or 2G, never without JS -->
+    <script>
+      try {
+        if (!sessionStorage.getItem('muk_links_intro_seen') &&
+            !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) &&
+            !/(?:^|[?&])nointro(?:=|&|$)/.test(location.search) &&
+            !(navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || '')))) {
+          document.documentElement.classList.add('intro-on');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Google tag (gtag.js) with Team Exclusion Guard -->
     <script>
@@ -23,8 +35,8 @@
       }
     </script>
 
-    <title>Muk Post | Direct Booking, Showreels & Studio Links</title>
-    <meta name="description" content="Direct project scope intake, department showreels, color & sound portfolios, and credits for Muk Post (Jackson McMurdo) in Toronto & remote.">
+    <title>Muk Post | Book Post-Production in Toronto</title>
+    <meta name="description" content="Book editing, colour grading and sound with Muk Post, Toronto. Showreels, colour stills, socials and a 3-step project quote form.">
     <meta name="keywords" content="muk post links, book muk post, jackson mcmurdo links, muk post instagram, muk post youtube, post production quote">
     <meta name="author" content="Jackson McMurdo — Muk Post">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -55,10 +67,10 @@
     <meta property="og:locale" content="en_CA">
     <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:title" content="Muk Post | Direct Booking, Showreels & Studio Links">
-    <meta property="og:description" content="Direct project scope intake, department showreels, color & sound portfolios, and credits for Muk Post (Jackson McMurdo) in Toronto & remote.">
+    <meta property="og:title" content="Muk Post | Book Post-Production in Toronto">
+    <meta property="og:description" content="Book editing, colour grading and sound with Muk Post, Toronto. Showreels, colour stills, socials and a 3-step project quote form.">
     <meta property="og:image" content="https://mukpost.com/portfolio-assets/site-media/muk-og-share.png">
-    <meta property="og:image:alt" content="Muk Post | Direct Booking, Showreels & Studio Links — Jackson McMurdo">
+    <meta property="og:image:alt" content="Muk Post | Book Post-Production in Toronto — Jackson McMurdo">
     <meta property="og:url" content="https://mukpost.com/links.html">
     <meta property="og:type" content="website">
 
@@ -66,8 +78,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@muk_post">
     <meta name="twitter:creator" content="@muk_post">
-    <meta name="twitter:title" content="Muk Post | Direct Booking, Showreels & Studio Links">
-    <meta name="twitter:description" content="Direct project scope intake, department showreels, color & sound portfolios, and credits for Muk Post (Jackson McMurdo) in Toronto & remote.">
+    <meta name="twitter:title" content="Muk Post | Book Post-Production in Toronto">
+    <meta name="twitter:description" content="Book editing, colour grading and sound with Muk Post, Toronto. Showreels, colour stills, socials and a 3-step project quote form.">
     <meta name="twitter:image" content="https://mukpost.com/portfolio-assets/site-media/muk-og-share.png">
 
     <!-- Structured Data / JSON-LD Knowledge Graph -->
@@ -91,9 +103,8 @@
       "url": "https://mukpost.com",
       "logo": "https://mukpost.com/portfolio-assets/site-media/muk-logo-dark.png",
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
-      "description": "Toronto-based remote and local post-production studio founded by Jackson McMurdo. Video editing, DaVinci Resolve Studio color grading, Avid Pro Tools 5.1/stereo sound design, iZotope RX dialogue cleanup, and DIT workflows for narrative films (CERBERUS, To Catch a Bear, SP!KE), music videos, and commercials (NHL Alumni Association, Griffin Poetry Prize).",
+      "description": "Toronto-based remote and local post-production studio founded by Jackson McMurdo. Video editing, DaVinci Resolve Studio color grading, Avid Pro Tools sound design, iZotope RX dialogue cleanup, and DIT workflows for narrative films (CERBERUS, To Catch a Bear, SP!KE), music videos, and commercials (NHL Alumni Association, Griffin Poetry Prize).",
       "email": "contact@mukpost.com",
-      "telephone": "+1-647-947-6292",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -208,7 +219,6 @@
       "url": "https://mukpost.com/",
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "email": "contact@mukpost.com",
-      "telephone": "+1-647-947-6292",
       "worksFor": {
         "@id": "https://mukpost.com/#organization"
       },
@@ -285,643 +295,564 @@
     <!-- Metricool Tracking Script -->
     <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}if(!window.__MUK_IS_TEAM)loadScript(function(){if(window.beTracker)beTracker.t({hash:"94e33d4ae0fb314a9f07b7e43a242b4d"})});</script>
 
+
     <style>
         /* ==========================================================================
-           LINKS & RESOURCES HUB SPECIFIC STYLES
+           LINKS PAGE (link-in-bio / business-card QR landing) — rebuild Dec 2026
+           Order: intro overlay -> hero -> book work -> featured work -> colour
+           stills -> socials -> more links -> footer. Sticky Book button on mobile.
            ========================================================================== */
         body {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            padding: 3.5rem 1.25rem 5rem;
             background-color: var(--bg);
+            min-height: 100vh;
         }
-
+        .sr-only {
+            position: absolute !important;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0);
+            white-space: nowrap; border: 0;
+        }
         .links-container {
             width: 100%;
-            max-width: 580px;
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 0 1.25rem 6rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .links-container > section {
+            padding: 0;
+            border: 0;
+        }
+
+        /* ---------- INTRO OVERLAY (sand M) ---------- */
+        #intro { display: none; }
+        html.intro-on, html.intro-on body { overflow: hidden; }
+        html.intro-on #intro {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #introBackdrop {
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+            will-change: clip-path;
+        }
+        #introCanvas, #introVideo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #introVideo {
+            object-fit: cover;
+            display: none;
+            max-width: none;
+        }
+        #introSkip {
+            position: absolute;
+            right: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.45);
+            background: none;
+            border: 0;
+            padding: 8px;
+        }
+        #intro.intro-done {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        /* Page content gently rises in as the sand clears */
+        html.intro-on .links-container {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        html.intro-reveal .links-container {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.25rem;
+            text-align: center;
+            padding: 4.25rem 0 2rem !important;
+        }
+        .hero h1 {
+            margin: 0;
+            line-height: 1;
+        }
+        .hero-wordmark {
+            width: min(132px, 34vw);
+            height: auto;
             margin: 0 auto;
         }
-
-        /* HEADER & LOGO */
-        .profile-logo-wrap {
-            margin-bottom: 0.5rem;
-            transition: transform 0.3s var(--ease-out);
-            display: inline-block;
-        }
-        .profile-logo-wrap:hover {
-            transform: scale(1.06);
-        }
-        .profile-logo {
-            width: 60px;
-            height: auto;
-            border-radius: var(--radius-sm);
-        }
-
-        h1 {
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            margin-bottom: 0.4rem;
-            font-weight: 800;
+        .hero-tagline {
+            margin-top: 1.15rem;
+            font-family: var(--font-display);
+            font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
             color: var(--text-main);
+            line-height: 1.35;
+            text-wrap: balance;
         }
-
-        p.bio {
-            color: var(--text-dim);
-            font-size: 0.82rem;
-            text-align: center;
-            margin-bottom: 0.8rem;
-            line-height: 1.5;
-            letter-spacing: 0.02em;
-        }
-
-        .hero-wordmark {
-            width: 280px;
-            max-width: 80vw;
-            margin-bottom: 0.25rem;
-        }
-
-        /* 4 PILLARS BADGE ROW */
-        .pillars-row {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 1rem;
-        }
-        .pillar-tag {
-            font-size: 0.65rem;
-            text-transform: uppercase;
+        .hero-tagline .accent { color: var(--mp-indigo-ui); }
+        .hero-meta {
+            margin-top: 0.85rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
             letter-spacing: 0.16em;
+            text-transform: uppercase;
             color: var(--text-dim);
-            font-weight: 700;
-            padding: 0.35rem 0.8rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-full);
-            background: var(--surface);
         }
 
-        /* SECTION LABELS */
-        .section-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: var(--text-dim);
-            font-weight: 700;
-            margin-top: 1.2rem;
-            margin-bottom: 0.3rem;
-            width: 100%;
+        /* ---------- BOOK WORK ---------- */
+        .book {
+            background: none;
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0;
+            padding: 1.75rem 0 0 !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .book > * { position: relative; z-index: 1; }
+        .book-top {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
         }
-        .section-label::before,
+        .book-where {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .book h2 {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin: 0 0 1rem;
+        }
+        .book-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+        .book-actions {
+            display: grid;
+            gap: 0.7rem;
+        }
+        .btn-book, .btn-email {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            min-height: 62px;
+            padding: 0 1.3rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            transition: transform 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-book {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+            box-shadow: 0 6px 28px rgba(255, 255, 255, 0.14);
+        }
+        .btn-book:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(139, 144, 232, 0.28); }
+        .btn-email {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+        .btn-email:hover { border-color: var(--mp-indigo-ui); color: var(--mp-indigo-ui); }
+        .btn-sub {
+            display: block;
+            font-family: var(--font);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+        .btn-book .fa-arrow-right, .btn-email i { font-size: 1rem; }
+
+        /* ---------- SECTION LABELS ---------- */
+        .block { margin-top: 3rem; }
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin: 0 0 1rem;
+        }
         .section-label::after {
-            content: '';
+            content: "";
             flex: 1;
             height: 1px;
             background: var(--border);
         }
+        .section-label .num { color: var(--mp-indigo-ui); }
 
-        /* FEATURED OUT-NOW VIDEO CARD */
+        /* ---------- FEATURED WORK ---------- */
         .featured-card {
-            width: 100%;
-            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
+            background: var(--surface);
             overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.35s var(--ease-out);
-            box-shadow: var(--shadow-sm), var(--shadow-inner);
         }
-        .featured-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md), var(--shadow-inner);
-        }
-
-        .video-card-thumb {
+        .featured-thumb {
             position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000000;
+            display: block;
+            aspect-ratio: 4 / 3;
             overflow: hidden;
+            background: #000;
         }
-        .video-card-thumb img {
+        .featured-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s var(--ease-out);
+            transition: transform 0.6s var(--ease-out);
         }
-        .featured-card:hover .video-card-thumb img {
-            transform: scale(1.04);
-        }
-
-        .video-play-badge {
+        .featured-thumb:hover img { transform: scale(1.03); }
+        .play-badge {
             position: absolute;
             inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.3);
-            transition: background 0.3s ease;
+            display: grid;
+            place-items: center;
         }
-        .featured-card:hover .video-play-badge {
-            background: rgba(0, 0, 0, 0.15);
-        }
-
-        .play-icon-box {
-            width: 58px;
-            height: 40px;
-            background: rgba(14, 14, 18, 0.88);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ff0000;
-            font-size: 1.6rem;
-            transition: all 0.25s var(--ease-out);
-            box-shadow: var(--shadow-md);
-        }
-        .featured-card:hover .play-icon-box {
-            background: #ff0000;
-            color: #ffffff;
-            transform: scale(1.1);
-        }
-
-        .status-pill {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: rgba(7, 7, 9, 0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            padding: 0.35rem 0.75rem;
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: #ffffff;
-        }
-
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
-            background: #ff3333;
-            border-radius: var(--radius-full);
-            animation: redBlink 1.8s ease-in-out infinite;
-        }
-        .pulse-dot.dot-emerald {
-            background: #10B981;
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-            animation: emeraldBlink 1.8s ease-in-out infinite;
-        }
-        @keyframes redBlink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.85); }
-        }
-        @keyframes emeraldBlink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.85); }
-        }
-
-        .card-body {
-            padding: 1.25rem 1.4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border);
-            background: var(--surface);
-        }
-        .card-body-text {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-        .card-headline {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-        .card-subtext {
-            font-size: 0.78rem;
-            color: var(--text-dim);
-        }
-        .card-cta-arrow {
-            color: var(--text-dim);
+        .play-badge span {
+            width: 62px; height: 62px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.92);
+            color: #000;
             font-size: 1.1rem;
-            transition: transform 0.25s var(--ease-out), color 0.25s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
         }
-        .featured-card:hover .card-cta-arrow {
-            transform: translateX(4px);
-            color: var(--accent);
-        }
-
-        /* FEATURED CARD ACTIONS ROW */
-        .card-actions-row {
-            display: flex;
-            border-top: 1px solid var(--border);
-            background: #09090d;
-        }
-        .card-action-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.85rem 0.5rem;
-            color: var(--text-dim);
-            text-decoration: none;
-            font-size: 0.72rem;
+        .featured-body { padding: 1rem 1.1rem 0.4rem; }
+        .featured-title {
+            display: block;
+            font-family: var(--font-display);
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border-right: 1px solid var(--border);
-            transition: all 0.2s var(--ease-out);
+            font-size: 1.12rem;
+            color: #fff;
         }
-        .card-action-btn:last-child {
-            border-right: none;
-        }
-        .card-action-btn:hover {
-            color: var(--accent);
-            background: var(--surface-hover);
-        }
-        .card-action-btn.card-action-yt:hover {
-            color: #ff3333;
-        }
-
-        /* STANDARD LINK BUTTONS */
-        .link-btn {
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 1.1rem 1.4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-decoration: none;
-            color: inherit;
-            border-radius: var(--radius-md);
-            transition: all 0.25s var(--ease-out);
-            cursor: pointer;
-            box-shadow: var(--shadow-sm);
-        }
-        .btn-left {
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-        }
-        .btn-left i {
-            font-size: 1.15rem;
+        .featured-sub {
+            display: block;
+            font-size: 0.8rem;
             color: var(--text-dim);
-            width: 22px;
-            text-align: center;
-            transition: color 0.2s ease;
+            margin-top: 0.2rem;
         }
-        .btn-details {
+        .chip-row {
             display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            text-align: left;
-        }
-        .btn-title {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: 0.02em;
-        }
-        .btn-hint {
-            font-size: 0.72rem;
-            color: var(--text-dim);
-        }
-        .btn-arrow {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            transition: transform 0.25s var(--ease-out), color 0.2s ease;
-        }
-
-        .link-btn:hover {
-            background: var(--surface-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-        .link-btn:hover .btn-left i,
-        .link-btn:hover .btn-arrow {
-            color: var(--accent);
-        }
-        .link-btn:hover .btn-arrow {
-            transform: translateX(4px);
-        }
-
-        /* SPECIAL QUOTE CTA BUTTON */
-        .link-btn-quote {
-            background: #ffffff;
-            border-color: #ffffff;
-        }
-        .link-btn-quote .btn-title { color: #000000; font-weight: 800; }
-        .link-btn-quote .btn-hint { color: #555555; }
-        .link-btn-quote .btn-left i { color: #000000; }
-        .link-btn-quote .btn-arrow { color: #000000; }
-        .link-btn-quote:hover {
-            background: #e2e2e8;
-            border-color: #e2e2e8;
-            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
-        }
-
-        /* DROPDOWN MENU */
-        .video-list-dropdown {
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: border-color 0.25s ease;
-        }
-        .dropdown-trigger {
-            width: 100%;
-            padding: 1.1rem 1.4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: transparent;
-            border: none;
-            color: inherit;
-            cursor: pointer;
-        }
-        .dropdown-trigger:hover {
-            background: var(--surface-hover);
-        }
-        .dropdown-chevron {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            transition: transform 0.3s var(--ease-out);
-        }
-        .video-list-dropdown.open .dropdown-chevron {
-            transform: rotate(180deg);
-            color: var(--accent);
-        }
-        .dropdown-content {
-            display: none;
-            flex-direction: column;
-            border-top: 1px solid var(--border);
-            background: #09090d;
-        }
-        .video-list-dropdown.open .dropdown-content {
-            display: flex;
-        }
-        .dropdown-item {
-            padding: 0.95rem 1.4rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: var(--text-main);
-            border-bottom: 1px solid var(--border);
-            transition: background 0.2s ease;
-        }
-        .dropdown-item:last-child {
-            border-bottom: none;
-        }
-        .dropdown-item:hover {
-            background: var(--surface-hover);
-        }
-        .item-tag {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--accent-emerald);
-            font-weight: 700;
-        }
-
-        /* PIPELINE ACTIVE BADGE */
-        .pipeline-badge {
-            margin-top: 1.5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--text-dim);
-            font-weight: 600;
-        }
-        .badge-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent-emerald);
-            border-radius: var(--radius-full);
-            box-shadow: 0 0 10px var(--accent-emerald);
-        }
-
-        /* SOCIAL ICONS ROW */
-        .social-row {
-            display: flex;
-            gap: 1.2rem;
-            margin-top: 0.75rem;
-            margin-bottom: 1rem;
-        }
-        .social-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-dim);
-            font-size: 1.15rem;
-            text-decoration: none;
-            transition: all 0.25s var(--ease-out);
-        }
-        .social-icon:hover {
-            color: var(--accent);
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
-            background: var(--surface-hover);
-        }
-    
-        /* ==========================================================================
-           HERO DIRECT BOOKING CARD (HIGH CONVERSION)
-           ========================================================================== */
-        .booking-hero-card {
-            width: 100%;
-            background: linear-gradient(180deg, #13141a 0%, #0c0d12 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.6rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.95rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            transition: all 0.3s var(--ease-out);
-        }
-        .booking-hero-card:hover {
-            border-color: rgba(255, 255, 255, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(16, 185, 129, 0.1);
-        }
-        .booking-hero-badge-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem;
+            padding: 0.8rem 1.1rem 1.1rem;
         }
-        .status-pill-live {
+        .chip {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 0.3rem 0.8rem;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            gap: 0.45rem;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--border-hover);
             border-radius: var(--radius-full);
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--accent-emerald);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        .booking-badge-time {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            color: var(--text-dim);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .booking-hero-title {
-            font-size: 1.38rem;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-            margin: 0;
-            text-align: left;
-        }
-        .booking-hero-desc {
-            font-size: 0.84rem;
-            color: var(--text-dim);
-            line-height: 1.48;
-            margin: 0;
-            text-align: left;
-        }
-        .booking-hero-cta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            width: 100%;
-            padding: 0.95rem 1.4rem;
-            background: #ffffff;
-            color: #000000;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-body);
-            font-size: 0.86rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.25s var(--ease-out);
-            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.18);
+            color: var(--text-main);
             text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
         }
-        .booking-hero-cta:hover {
-            background: #f0f0f0;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.32);
+        .chip:hover { border-color: var(--mp-indigo-ui); color: #fff; }
+        .chip .fa-youtube { color: #ff3333; }
+        .work-links {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 0.6rem;
+            margin-top: 0.7rem;
         }
 
-        /* ==========================================================================
-           MOBILE FLOATING GET IN TOUCH BAR
-           ========================================================================== */
-        .floating-mobile-cta {
-            position: fixed;
-            bottom: 16px;
-            left: 16px;
-            right: 16px;
-            z-index: 9999;
-            display: none;
-            pointer-events: none;
-        }
-        @media (max-width: 768px) {
-            .floating-mobile-cta {
-                display: block;
-            }
-            body {
-                padding-bottom: 6.5rem;
-            }
-        }
-        .floating-cta-inner {
-            width: 100%;
-            max-width: 440px;
-            margin: 0 auto;
-            background: rgba(14, 15, 20, 0.95);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: var(--radius-full);
-            padding: 8px 16px;
+        /* ---------- LINK ROWS ---------- */
+        .link-btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 20px rgba(16, 185, 129, 0.15);
-            pointer-events: auto;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 0.95rem 1.05rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            text-decoration: none;
+            text-align: left;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
         }
-        .floating-cta-left {
+        .link-btn:hover {
+            border-color: var(--border-active);
+            background: var(--surface-hover);
+            transform: translateX(2px);
+        }
+        .link-list { display: grid; gap: 0.55rem; }
+        .btn-left { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+        .btn-left > i { color: var(--text-secondary); font-size: 1rem; width: 1.3em; }
+        .btn-details { display: flex; flex-direction: column; min-width: 0; }
+        .btn-title { font-weight: 600; font-size: 0.92rem; color: #fff; }
+        .btn-hint { font-size: 0.74rem; color: var(--text-dim); margin-top: 1px; }
+        .btn-arrow { color: var(--text-muted); font-size: 0.8rem; }
+        .work-links .link-btn { padding: 0.85rem 0.9rem; }
+        .work-links .btn-title { font-size: 0.86rem; }
+
+        /* ---------- COLOUR STILLS ---------- */
+        .stills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .stills-grid a { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
+        .stills-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s var(--ease-out), filter 0.3s ease;
+        }
+        .stills-grid a:hover img { transform: scale(1.04); }
+        .stills-caption {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            margin: 0.7rem 0 0.8rem;
+        }
+        @media (min-width: 560px) {
+            .stills-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* ---------- SOCIALS ---------- */
+        .social-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 0.55rem;
+        }
+        .social-grid .link-btn { padding: 0.85rem 0.95rem; }
+        .social-grid .btn-left > i { color: #fff; }
+        .social-grid .wide { grid-column: 1 / -1; }
+
+        /* ---------- MORE MUSIC VIDEOS DROPDOWN ---------- */
+        .video-list-dropdown {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            overflow: hidden;
+        }
+        .dropdown-trigger {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0.95rem 1.05rem;
+            background: none;
+            border: 0;
+            color: inherit;
+            text-align: left;
         }
-        .floating-cta-text {
+        .dropdown-chevron { color: var(--text-muted); transition: transform 0.25s ease; }
+        .video-list-dropdown.open .dropdown-chevron { transform: rotate(180deg); }
+        .dropdown-content {
+            display: none;
+            border-top: 1px solid var(--border);
+        }
+        .video-list-dropdown.open .dropdown-content { display: block; }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.8rem 1.05rem;
+            font-size: 0.84rem;
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+        }
+        .dropdown-item:last-child { border-bottom: 0; }
+        .dropdown-item:hover { background: var(--surface-hover); }
+        .dropdown-item span:nth-child(2) { flex: 1; }
+        .item-icon { color: var(--text-dim); }
+        .item-tag {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #ffffff;
+            font-size: 0.6rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-        }
-        .floating-cta-btn {
-            background: #ffffff;
-            color: #000000;
-            border: none;
+            padding: 0.2rem 0.5rem;
+            border: 1px solid var(--border-hover);
             border-radius: var(--radius-full);
-            padding: 7px 16px;
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            cursor: pointer;
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .links-footer {
+            margin-top: 3rem;
+            padding: 0 !important;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .links-footer a { color: var(--text-dim); text-decoration: none; }
+        .pipeline-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
+            gap: 8px;
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
         }
-        .floating-cta-btn:hover {
-            background: #eaeaea;
-            transform: scale(1.02);
+
+        /* ---------- SELECTED WORK COLLAGE ---------- */
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .work-tile {
+            position: relative;
+            display: block;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: var(--radius-sm, 6px);
+            background: #111;
+            text-decoration: none;
+        }
+        .work-tile img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .work-tile:hover img { transform: scale(1.04); }
+        .work-tile::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+        }
+        .work-tile-info {
+            position: absolute;
+            left: 0.7rem; right: 0.7rem; bottom: 0.65rem;
+            z-index: 1;
+            display: flex; flex-direction: column; gap: 0.2rem;
+        }
+        .work-tile-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.88rem;
+            line-height: 1.15;
+            color: #fff;
+        }
+        .work-tile-role {
+            font-family: var(--font-mono);
+            font-size: 0.58rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.35;
+        }
+        @media (min-width: 900px) {
+            .work-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+        .dept-social { margin-top: 0.55rem; }
+
+        /* ---------- SOCIAL ICONS ---------- */
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0 0.25rem;
+        }
+        .social-icon {
+            display: grid;
+            place-items: center;
+            width: 56px; height: 56px;
+            color: var(--text-secondary, #b5b5b5);
+            border-radius: 50%;
+            transition: color 0.25s ease, transform 0.35s cubic-bezier(.2,1.6,.4,1);
+        }
+        .social-icon svg { width: 24px; height: 24px; fill: currentColor; transition: transform 0.35s cubic-bezier(.2,1.6,.4,1); }
+        .social-icon:hover, .social-icon:focus-visible { color: #fff; transform: translateY(-4px); }
+        .social-icon:hover svg, .social-icon:focus-visible svg { transform: scale(1.18) rotate(-8deg); }
+        .social-icon:active svg { transform: scale(0.88); }
+        .social-icon:focus-visible { outline: 1px solid rgba(255,255,255,0.4); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            .social-icon, .social-icon svg { transition: color 0.2s ease; transform: none !important; }
+        }
+
+        /* ---------- STICKY MOBILE BOOK BUTTON ---------- */
+        .sticky-book {
+            position: fixed;
+            left: 14px;
+            right: 14px;
+            bottom: calc(14px + env(safe-area-inset-bottom));
+            z-index: 9000;
+            display: none;
+            transform: translateY(140%);
+            transition: transform 0.35s var(--ease-out);
+        }
+        .sticky-book .btn-book {
+            min-height: 56px;
+            max-width: 460px;
+            margin: 0 auto;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+        }
+        @media (max-width: 768px) {
+            .sticky-book { display: block; }
+        }
+        body.show-sticky .sticky-book { transform: none; }
+
+        @media (min-width: 769px) {
+            .hero { padding-top: 5.5rem !important; }
+            .book { padding: 2rem 0 0 !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
 
 /* ==========================================================================
@@ -1359,311 +1290,204 @@
 </head>
 <body>
 
-    <main id="main" class="links-container">
-        
-        <!-- LOGO & BRANDING -->
-        <a href="https://mukpost.com" class="profile-logo-wrap" aria-label="Muk Post Homepage">
-            <img src="portfolio-assets/site-media/muk-favicon-m.png" alt="Muk Post Logo" class="profile-logo" width="256" height="256">
-        </a>
-        
-        <h1>Muk Post — Toronto post-production.</h1>
-        <p class="bio">Toronto-Based Remote Post-Production House</p>
-
-        <!-- CAPABILITY PILLS -->
-        <div class="pillars-row">
-            <span class="pillar-tag">Editing</span>
-            <span class="pillar-tag">Sound Design & Mix</span>
-            <span class="pillar-tag">Colour Grading</span>
-            <span class="pillar-tag">Film Titling</span>
-        </div>
-
-
-        <!-- 0. HIGH PRIORITY DIRECT BOOKING HERO CARD -->
-        <div class="booking-hero-card">
-            <div class="booking-hero-badge-row">
-                <span class="status-pill-live">
-                    <span class="pulse-dot dot-emerald"></span>
-                    <span>Dec 7&ndash;31: 2 Final 2026 Slots Open</span>
-                </span>
-                <span class="booking-badge-time">Toronto &bull; London &bull; Remote</span>
-            </div>
-            <div class="booking-hero-body">
-                <h2 class="booking-hero-title">Start a project with Muk Post.</h2>
-                <p class="booking-hero-desc">Bespoke Title Design, DaVinci Wide Gamut Colour Grading, 5.1/Stereo Sound &amp; Editorial under one roof. Estimates within 24h.</p>
-            </div>
-            <button type="button" class="booking-hero-cta" onclick="openInquiryModal()" data-inquiry>
-                <span>Request a Project Quote</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-
-        <!-- 1. OUT NOW: LATEST FEATURED PROJECT -->
-        <div class="section-label">Latest Release • Out Now</div>
-        
-        <div class="featured-card">
-            <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="video-card-thumb" aria-label="Watch sweartogod! Music Video on YouTube">
-                <div class="status-pill">
-                    <span class="pulse-dot dot-emerald"></span>
-                    <span>Out Now</span>
-                </div>
-                <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg" alt="Donat Jackson - sweartogod! Music Video" width="1280" height="960">
-                <div class="video-play-badge">
-                    <div class="play-icon-box">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-            </a>
-            <div class="card-body">
-                <div class="card-body-text">
-                    <span class="card-headline">Donat Jackson — "sweartogod!"</span>
-                    <span class="card-subtext">Official Music Video • Directed by Mason Cline • Post: Muk Post</span>
-                </div>
-            </div>
-            <!-- DIRECT PREMIERE ACCESS ROW -->
-            <div class="card-actions-row">
-                <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="card-action-btn card-action-yt" title="Watch on YouTube">
-                    <i class="fa-brands fa-youtube" style="color: #ff3333;"></i> Watch on YouTube
-                </a>
-                <a href="colour.html#sweartogod-project" class="card-action-btn" title="Inspect 53 Colour Grading Stills">
-                    <i class="fa-solid fa-palette"></i> 53 Colour Stills
-                </a>
-                <a href="index.html#work" class="card-action-btn" title="View Portfolio">
-                    <i class="fa-solid fa-film"></i> Portfolio
-                </a>
-            </div>
-        </div>
-
-        <!-- 3. PORTFOLIO & WORK EXPLORATION -->
-        <div class="section-label">Explore Portfolio</div>
-
-        <!-- Dedicated Colour Portfolio -->
-        <a href="colour.html#sweartogod-project" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-palette"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Colour Grading Gallery</span>
-                    <span class="btn-hint">"sweartogod!" (53 Stills) • Log vs Graded • Projects</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Dedicated Sound Portfolio -->
-        <a href="sound.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-headphones"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Sound Design & Post Mix</span>
-                    <span class="btn-hint">Interactive Stems • Cerberus (Dir. Johnny Tsatsos)</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Dedicated Design Portfolio -->
-        <a href="design.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-pen-nib"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Graphic & Title Design</span>
-                    <span class="btn-hint">Custom Title Sequences • "sweartogod!" Cover • Calligraphy</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Video Showreels Section -->
-        <a href="index.html#work" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-film"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Showreels & Selected Work</span>
-                    <span class="btn-hint">Full-Screen Editing, Sound, Colour & Titling Reels</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Full Website -->
-        <a href="index.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-globe"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Main Website</span>
-                    <span class="btn-hint">Interactive Comparison Sliders & In-House Tools</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-                <!-- Commercial & Narrative Video Editing -->
-        <a href="video-editing-toronto.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-scissors"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Commercial &amp; Narrative Video Editing</span>
-                    <span class="btn-hint">Offline/Online Assembly • Toronto &amp; Remote</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Music Video Editing & Colour -->
-        <a href="music-video-editing-toronto.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-compact-disc"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Music Video Editing, Colour &amp; Titles</span>
-                    <span class="btn-hint">Donat Jackson • Between Friends • Lady Marge</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Creators & Podcasts -->
-        <a href="creators.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-podcast"></i>
-                <div class="btn-details">
-                    <span class="btn-title">YouTube &amp; Podcast Retainers</span>
-                    <span class="btn-hint">48h Turnaround • DWG Colour • RX Vocal Chain</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Commercial Director Treatments -->
-        <a href="treatments.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-book-open"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Commercial Director's Treatments</span>
-                    <span class="btn-hint">24h–48h Rush Pitch Decks • InDesign &amp; Motion</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- Free Resolve PowerGrades -->
-        <a href="balance.html" class="link-btn">
-            <div class="btn-left">
-                <i class="fa-solid fa-download"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Free DaVinci Resolve PowerGrades</span>
-                    <span class="btn-hint">ColorPro 2026 10-Node DWG Suite (.DRT + .DRX)</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right btn-arrow"></i>
-        </a>
-
-        <!-- 4. MUSIC VIDEOS & CLIENT RELEASES CATALOG -->
-        <div class="video-list-dropdown" id="videoDropdown">
-            <button class="dropdown-trigger" type="button" onclick="toggleDropdown()" aria-expanded="false">
-                <div class="btn-left">
-                    <i class="fa-brands fa-youtube" style="color: #ff3333;"></i>
-                    <div class="btn-details">
-                        <span class="btn-title">More Music Videos & Projects</span>
-                        <span class="btn-hint">Watch Recent Post-Production Credits</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-down dropdown-chevron"></i>
-            </button>
-            <div class="dropdown-content">
-                <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                    <i class="fa-brands fa-youtube item-icon" style="color: #ff3333;"></i>
-                    <span>Donat Jackson — "sweartogod!"</span>
-                    <span class="item-tag" style="color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.1);">Out Now</span>
-                </a>
-                <a href="colour.html#sweartogod-project" class="dropdown-item">
-                    <i class="fa-solid fa-palette item-icon" style="color: #ffffff;"></i>
-                    <span>Donat Jackson — "sweartogod!" (53 Stills)</span>
-                    <span class="item-tag">New Stills</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=m3GzM8sJ_V8" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                    <i class="fa-brands fa-youtube item-icon"></i>
-                    <span>Donat Jackson — "Need More Time"</span>
-                    <span class="item-tag">Sep 2026</span>
-                </a>
-                <a href="https://youtu.be/zOgTcW_rOoQ?si=IGJrhRt-HWirDR08" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                    <i class="fa-brands fa-youtube item-icon"></i>
-                    <span>Lady Marge — "Beer League"</span>
-                    <span class="item-tag">Live Session</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=chQBG5lTCnM" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                    <i class="fa-brands fa-youtube item-icon"></i>
-                    <span>insyt. — "Toll"</span>
-                    <span class="item-tag">Music Video</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=CKdqD851gQ0" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                    <i class="fa-brands fa-youtube item-icon"></i>
-                    <span>insyt. — "360°"</span>
-                    <span class="item-tag">Music Video</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 5. INTAKE & DIRECT HIRE (HIGH CONVERSION CTA) -->
-        <div class="section-label">Book Post-Production</div>
-
-        <button type="button" class="link-btn link-btn-quote" onclick="openInquiryModal()" data-inquiry style="width: 100%; cursor: pointer; text-align: left;">
-            <div class="btn-left">
-                <i class="fa-solid fa-bolt"></i>
-                <div class="btn-details">
-                    <span class="btn-title">Request a Project Quote</span>
-                    <span class="btn-hint">Direct Intake Form • Fast Estimates</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-arrow-right btn-arrow"></i>
-        </button>
-
-        <!-- PIPELINE STATUS BADGE -->
-        <div class="pipeline-badge">
-            <span class="badge-dot"></span>
-            <span>15TB+ High-Speed SSD/HDD • Ready For Projects</span>
-        </div>
-
-        <!-- SOCIALS -->
-        <div class="social-row">
-            <a href="mailto:contact@mukpost.com" class="social-icon" title="Email Us" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-            <a href="tel:+16479476292" class="social-icon" title="Call Studio: +1 (647) 947-6292" aria-label="Phone +1 (647) 947-6292"><i class="fa-solid fa-phone"></i></a>
-            <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" class="social-icon" title="X (Twitter)" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" class="social-icon" title="Threads" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
-            <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        </div>
-
-        <!-- FOOTER -->
-        <footer>
-            &copy; 2026 <a href="https://mukpost.com">Muk Post</a>. All rights reserved.
-        </footer>
-
+    <!-- INTRO OVERLAY: white M breaks into falling sand and wipes down to reveal the page.
+         Only shown when JS adds html.intro-on (once per session, never with reduced motion).
+         Placeholder = canvas particles. Final Blender render plugs in via USE_VIDEO_INTRO below. -->
+    <div id="intro" aria-hidden="true">
+        <div id="introBackdrop"></div>
+        <video id="introVideo" muted playsinline preload="none"></video>
+        <canvas id="introCanvas"></canvas>
+        <button type="button" id="introSkip" tabindex="-1">Tap to skip</button>
     </div>
 
-    <!-- INTERACTIVE ACCORDION SCRIPT -->
-    <script>
-        function toggleDropdown() {
-            const dropdown = document.getElementById('videoDropdown');
-            const trigger = dropdown.querySelector('.dropdown-trigger');
-            const isOpen = dropdown.classList.toggle('open');
-            trigger.setAttribute('aria-expanded', isOpen);
-        }
-    </script>
+    <main id="main" class="links-container">
 
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <h1>
+                <img src="brand/assets/logos/muk-m_white.png" alt="Muk Post" class="hero-wordmark" width="679" height="686">
+                <span class="sr-only"> — Toronto post-production</span>
+            </h1>
+            <p class="hero-tagline">Edit. Colour. Sound Design.</p>
+            <p class="hero-meta">Toronto &bull; London &bull; Remote</p>
+        </section>
 
-    <!-- FLOATING MOBILE GET IN TOUCH BAR -->
-    <aside class="floating-mobile-cta" id="floatingMobileCta" aria-label="Quick inquiry booking">
-        <div class="floating-cta-inner">
-            <div class="floating-cta-left">
-                <span class="pulse-dot dot-emerald"></span>
-                <span class="floating-cta-text">Dec 7&ndash;31: 2 Slots Open</span>
+        <!-- BOOK WORK (primary goal of the page) -->
+        <section class="book" id="book" aria-labelledby="bookHeading">
+            <h2 id="bookHeading">Booking 2027 &middot; Estimates within 24h</h2>
+            <div class="book-actions" id="bookActions">
+                <!-- Opens the 3-step inquiry checklist (dialog below). Without JS it falls back to email. -->
+                <a href="mailto:contact@mukpost.com?subject=Project%20booking" class="btn-book" data-inquiry data-cta="book_work_main">
+                    <span>Book work<span class="btn-sub">3 quick steps &bull; scope, timeline, budget</span></span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="mailto:contact@mukpost.com?subject=Project%20inquiry" class="btn-email">
+                    <span>Email<span class="btn-sub">contact@mukpost.com</span></span>
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
             </div>
-            <button type="button" class="floating-cta-btn" onclick="openInquiryModal()" data-inquiry>
-                <span>Get In Touch</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
+        </section>
+
+        <!-- FEATURED WORK / SHOWREEL -->
+        <section class="block" aria-labelledby="workHeading">
+            <h2 class="section-label" id="workHeading"><span class="num">01</span> Selected work</h2>
+            <div class="work-grid">
+                <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="work-tile">
+                    <img src="portfolio-assets/thumbs/links/sweartogod-4x5.jpg" alt="Donat Jackson  sweartogod!" loading="lazy">
+                    <span class="work-tile-info"><span class="work-tile-title">Donat Jackson &mdash; &ldquo;sweartogod!&rdquo;</span><span class="work-tile-role">Edit &bull; Colour &bull; Titles</span></span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=CKdqD851gQ0" target="_blank" rel="noopener noreferrer" class="work-tile">
+                    <img src="portfolio-assets/thumbs/links/insyt-360-4x5.jpg" alt="insyt.  360" loading="lazy">
+                    <span class="work-tile-info"><span class="work-tile-title">insyt. &mdash; &ldquo;360&deg;&rdquo;</span><span class="work-tile-role">Colour &bull; Co-edit &bull; Sound design</span></span>
+                </a>
+                <a href="https://youtu.be/zOgTcW_rOoQ" target="_blank" rel="noopener noreferrer" class="work-tile">
+                    <img src="portfolio-assets/thumbs/links/ladymarge-beer-league-4x5.jpg" alt="Lady Marge  Beer League" loading="lazy">
+                    <span class="work-tile-info"><span class="work-tile-title">Lady Marge &mdash; &ldquo;Beer League&rdquo;</span><span class="work-tile-role">Colour &bull; Live audio &bull; Titles</span></span>
+                </a>
+                <a href="index.html#selected-works" class="work-tile">
+                    <img src="portfolio-assets/thumbs/links/cerberus-4x5.jpg" alt="Cerberus" loading="lazy">
+                    <span class="work-tile-info"><span class="work-tile-title">Cerberus</span><span class="work-tile-role">Sound design &amp; mix &bull; Best Picture, Toronto Reeljects</span></span>
+                </a>
+            </div>
+            <div class="work-links">
+                <a href="index.html#work" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-film"></i>
+                        <div class="btn-details">
+                            <span class="btn-title">Showreels</span>
+                            <span class="btn-hint">Edit, sound, colour, titles</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+                <a href="index.html#selected-works" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-table-cells-large"></i>
+                        <div class="btn-details">
+                            <span class="btn-title">Selected Works</span>
+                            <span class="btn-hint">Full portfolio</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SERVICES: commercial finishing split by discipline, plus social -->
+        <section class="block" aria-labelledby="deptHeading">
+            <h2 class="section-label" id="deptHeading"><span class="num">02</span> Commercial finishing</h2>
+            <div class="dept-grid">
+                <a href="video-editing-toronto.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-scissors"></i>
+                        <div class="btn-details"><span class="btn-title">Edit</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+                <a href="sound.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <div class="btn-details"><span class="btn-title">Sound</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+                <a href="colour.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-palette"></i>
+                        <div class="btn-details"><span class="btn-title">Colour</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+                <a href="design.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <div class="btn-details"><span class="btn-title">Design</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+            </div>
+            <div class="link-list dept-social">
+                <a href="creators.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <div class="btn-details"><span class="btn-title">Social &amp; creator editing</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="block" aria-labelledby="socialHeading">
+            <h2 class="section-label" id="socialHeading"><span class="num">03</span> Follow</h2>
+            <div class="social-row">
+                <a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Muk Post on Instagram">
+                    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@MukPostProduction" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Muk Post on YouTube">
+                    <svg viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>
+                </a>
+                <a href="https://x.com/muk_post" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Muk Post on X">
+                    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg>
+                </a>
+                <a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Muk Post on Threads">
+                    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Muk Post on LinkedIn">
+                    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- MORE: PORTFOLIO, SERVICES & RESOURCES -->
+        <section class="block" aria-labelledby="moreHeading">
+            <h2 class="section-label" id="moreHeading"><span class="num">04</span> More</h2>
+            <div class="link-list">
+                <a href="index.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-globe"></i>
+                        <div class="btn-details">
+                            <span class="btn-title">Main website</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="links-footer">
+            <div class="pipeline-badge">
+                <span>35TB+ High-Speed SSD/HDD &bull; Ready For Projects</span>
+            </div>
+            <div>&copy; 2026 <a href="https://mukpost.com">Muk Post</a>. All rights reserved.</div>
+        </footer>
+
+    </main>
+
+    <!-- STICKY MOBILE BOOK BUTTON (appears once the main Book buttons scroll away) -->
+    <aside class="sticky-book" id="stickyBook" aria-label="Book work">
+        <a href="mailto:contact@mukpost.com?subject=Project%20booking" class="btn-book" data-inquiry data-cta="book_work_sticky" tabindex="-1">
+            <span>Book work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
     </aside>
 
+    <!-- INTERACTIVE ACCORDION + STICKY BUTTON SCRIPT -->
+    <script>
+        (function stickyBook() {
+            var target = document.getElementById('bookActions');
+            var bar = document.getElementById('stickyBook');
+            if (!target || !bar || !('IntersectionObserver' in window)) return;
+            var link = bar.querySelector('a');
+            new IntersectionObserver(function (entries) {
+                var e = entries[0];
+                // Show only once the Book buttons have scrolled up out of view (not before reaching them)
+                var past = !e.isIntersecting && e.boundingClientRect.top < 0;
+                document.body.classList.toggle('show-sticky', past);
+                if (link) link.tabIndex = past ? 0 : -1;
+            }).observe(target);
+        })();
+    </script>
 
 <!-- GET IN TOUCH / PROJECT INQUIRY WALKTHROUGH MODAL -->
     <dialog id="inquiry-dialog" class="inquiry-dialog" aria-labelledby="inquiryDialogHeading">
@@ -2157,13 +1981,13 @@
                                 const errMessage = (errData && errData.errors && errData.errors.map(err => err.message).join(', ')) ||
                                     'There was an issue dispatching your inquiry. Please email us directly at contact@mukpost.com';
                                 if (step3Error) {
-                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> &bull; <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>`;
+                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a>`;
                                     step3Error.style.display = 'block';
                                 }
                             }
                         } catch (err) {
                             if (step3Error) {
-                                step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                                step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a>.';
                                 step3Error.style.display = 'block';
                             }
                         } finally {
@@ -2183,6 +2007,217 @@
             }
         })();
     </script>
+    <!-- INTRO: SAND M (placeholder canvas particles; final Blender video plugs in via USE_VIDEO_INTRO) -->
+    <script>
+    (function mukSandIntro() {
+        // Flip to true once the Blender renders are uploaded to portfolio-assets/site-media/links-intro/
+        var USE_VIDEO_INTRO = false;
+        var VIDEO_DIR = 'portfolio-assets/site-media/links-intro/';
+        var SEEN_KEY = 'muk_links_intro_seen';
+        var root = document.documentElement;
+        if (!root.classList.contains('intro-on')) return;
+
+        var overlay = document.getElementById('intro');
+        var backdrop = document.getElementById('introBackdrop');
+        var canvas = document.getElementById('introCanvas');
+        var video = document.getElementById('introVideo');
+        var finished = false, rafId = 0, safety = 0;
+
+        try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+
+        function finish(fast) {
+            if (finished) return;
+            finished = true;
+            cancelAnimationFrame(rafId);
+            clearTimeout(safety);
+            root.classList.add('intro-reveal');
+            overlay.classList.add('intro-done');
+            setTimeout(function () {
+                root.classList.remove('intro-on');
+                overlay.parentNode && overlay.parentNode.removeChild(overlay);
+            }, fast ? 360 : 380);
+            if (window.mukTrackEvent) { try { window.mukTrackEvent('links_intro', { event_label: fast ? 'skipped' : 'completed' }); } catch (e) {} }
+        }
+        overlay.addEventListener('click', function () { finish(true); });
+        overlay.addEventListener('touchstart', function () { finish(true); }, { passive: true });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(true); });
+        safety = setTimeout(function () { finish(true); }, 8000);
+
+        // ---------- Final render path (video) ----------
+        function playVideo() {
+            var portrait = window.innerHeight >= window.innerWidth;
+            var base = VIDEO_DIR + (portrait ? 'links-intro-portrait' : 'links-intro-landscape');
+            video.poster = base + '-poster.jpg';
+            video.innerHTML =
+                '<source src="' + base + '-hevc.mov" type=\'video/mp4; codecs="hvc1"\'>' +
+                '<source src="' + base + '.webm" type="video/webm">';
+            video.style.display = 'block';
+            canvas.style.display = 'none';
+            backdrop.style.display = 'none';
+            video.addEventListener('ended', function () { finish(false); });
+            // Slow network: if the render hasn't started within 2.5 s, skip straight to the page
+            var stall = setTimeout(function () { finish(true); }, 2500);
+            video.addEventListener('playing', function () { clearTimeout(stall); });
+            video.addEventListener('error', fallback, true);
+            video.load();
+            var p = video.play();
+            if (p && p.catch) p.catch(fallback);
+            function fallback() {
+                if (finished || video.dataset.failed) return;
+                video.dataset.failed = '1';
+                video.style.display = 'none';
+                canvas.style.display = '';
+                backdrop.style.display = '';
+                runCanvas();
+            }
+        }
+
+        // ---------- Placeholder path (canvas sand) ----------
+        function runCanvas() {
+            var ctx = canvas.getContext('2d');
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var W = window.innerWidth, H = window.innerHeight;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            var img = new Image();
+            img.onerror = function () { finish(true); };
+            img.onload = function () {
+                // M size and position (css px)
+                var size = Math.min(W * 0.46, H * 0.34, 300);
+                var mw = size, mh = size * img.height / img.width;
+                var mx = (W - mw) / 2, my = (H - mh) / 2 - H * 0.03;
+
+                // Sample the PNG alpha into grains. Grain spacing chosen to cap particle count.
+                var MAX = W < 700 ? 2600 : 4200;
+                var step = Math.max(2, Math.round(size / 75));
+                var cols, rows, data, grains;
+                for (;;) {
+                    cols = Math.ceil(mw / step); rows = Math.ceil(mh / step);
+                    var off = document.createElement('canvas');
+                    off.width = cols; off.height = rows;
+                    var octx = off.getContext('2d');
+                    octx.drawImage(img, 0, 0, cols, rows);
+                    data = octx.getImageData(0, 0, cols, rows).data;
+                    var count = 0;
+                    for (var i = 3; i < data.length; i += 4) if (data[i] > 110) count++;
+                    if (count <= MAX) break;
+                    step += 1;
+                }
+                // Typed arrays keep it light on mid phones
+                var n = 0;
+                for (var j = 3; j < data.length; j += 4) if (data[j] > 110) n++;
+                var X = new Float32Array(n), Y = new Float32Array(n), VX = new Float32Array(n), VY = new Float32Array(n);
+                var T = new Float32Array(n), A = new Float32Array(n), S = new Float32Array(n);
+                var k = 0;
+                for (var r = 0; r < rows; r++) {
+                    for (var c = 0; c < cols; c++) {
+                        if (data[(r * cols + c) * 4 + 3] <= 110) continue;
+                        X[k] = mx + c * step + Math.random() * step * 0.4;
+                        Y[k] = my + r * step + Math.random() * step * 0.4;
+                        VX[k] = 0; VY[k] = 0;
+                        // Release: top of the M crumbles first, with a ragged edge
+                        var ny = r / rows, nx = c / cols;
+                        T[k] = 1.0 + ny * 0.75 + Math.random() * 0.45 + Math.abs(nx - 0.5) * 0.12;
+                        A[k] = 0.55 + Math.random() * 0.45;
+                        S[k] = step * (0.7 + Math.random() * 0.55);
+                        k++;
+                    }
+                }
+
+                // Extra drift grains spawned along the wipe edge
+                var EXTRA = W < 700 ? 500 : 900;
+                var EX = new Float32Array(EXTRA), EY = new Float32Array(EXTRA), EVY = new Float32Array(EXTRA), EVX = new Float32Array(EXTRA), EA = new Float32Array(EXTRA);
+                var eCount = 0;
+
+                var G = H * 2.2;            // gravity, px/s^2 scaled to screen
+                var WIPE_START = 1.75, WIPE_END = 3.2, END = 3.35;
+                var start = 0, last = 0;
+
+                function frame(now) {
+                    if (finished) return;
+                    if (!start) { start = now; last = now; }
+                    var t = (now - start) / 1000;
+                    var dt = Math.min((now - last) / 1000, 1 / 30);
+                    last = now;
+                    ctx.clearRect(0, 0, W, H);
+
+                    // 0 - 0.85s: the solid M fades / settles in
+                    if (t < 0.85) {
+                        var a = Math.min(1, t / 0.45);
+                        var sc = 0.96 + 0.04 * Math.min(1, t / 0.85);
+                        ctx.globalAlpha = a;
+                        ctx.drawImage(img, W / 2 - mw * sc / 2, my + mh / 2 - mh * sc / 2, mw * sc, mh * sc);
+                        ctx.globalAlpha = 1;
+                    } else {
+                        ctx.fillStyle = '#f4efe7';
+                        for (var i = 0; i < n; i++) {
+                            if (t > T[i]) {
+                                if (VY[i] === 0) { VX[i] = (Math.random() - 0.5) * 40; VY[i] = Math.random() * 30 + 1; }
+                                VY[i] += G * dt * (0.75 + A[i] * 0.4);
+                                VX[i] *= 0.985;
+                                X[i] += VX[i] * dt;
+                                Y[i] += VY[i] * dt;
+                                if (Y[i] > H + 10) continue;
+                                ctx.globalAlpha = A[i] * 0.9;
+                                var s = S[i] * 0.8;
+                                ctx.fillRect(X[i], Y[i], s, s * 1.15);
+                            } else {
+                                ctx.globalAlpha = 1;
+                                ctx.fillRect(X[i], Y[i], S[i] + 0.6, S[i] + 0.6);
+                            }
+                        }
+                        ctx.globalAlpha = 1;
+                    }
+
+                    // Wipe: dark backdrop recedes top-to-bottom behind the falling sand
+                    if (t > WIPE_START) {
+                        var p = Math.min(1, (t - WIPE_START) / (WIPE_END - WIPE_START));
+                        p = p * p * (3 - 2 * p); // smoothstep
+                        var edge = p * H;
+                        backdrop.style.clipPath = 'inset(' + edge.toFixed(1) + 'px 0 0 0)';
+                        if (p > 0.15) root.classList.add('intro-reveal');
+                        // spawn dust along the edge
+                        var spawn = Math.min(EXTRA - eCount, W < 700 ? 9 : 14);
+                        for (var q = 0; q < spawn; q++, eCount++) {
+                            EX[eCount] = Math.random() * W; EY[eCount] = edge - Math.random() * 6;
+                            EVY[eCount] = 120 + Math.random() * 260; EVX[eCount] = (Math.random() - 0.5) * 30;
+                            EA[eCount] = 0.3 + Math.random() * 0.5;
+                        }
+                        // soft glow line on the edge
+                        if (p < 1) {
+                            var grad = ctx.createLinearGradient(0, edge - 24, 0, edge + 2);
+                            grad.addColorStop(0, 'rgba(139,144,232,0)');
+                            grad.addColorStop(1, 'rgba(139,144,232,0.22)');
+                            ctx.fillStyle = grad;
+                            ctx.fillRect(0, edge - 24, W, 26);
+                        }
+                    }
+                    if (eCount) {
+                        ctx.fillStyle = '#f4efe7';
+                        for (var e = 0; e < eCount; e++) {
+                            EVY[e] += G * 0.6 * dt;
+                            EY[e] += EVY[e] * dt; EX[e] += EVX[e] * dt;
+                            if (EY[e] > H + 5) continue;
+                            ctx.globalAlpha = EA[e];
+                            ctx.fillRect(EX[e], EY[e], 1.6, 1.9);
+                        }
+                        ctx.globalAlpha = 1;
+                    }
+
+                    if (t >= END) { finish(false); return; }
+                    rafId = requestAnimationFrame(frame);
+                }
+                rafId = requestAnimationFrame(frame);
+            };
+            img.src = 'brand/assets/logos/muk-m_white.png';
+        }
+
+        if (USE_VIDEO_INTRO) playVideo(); else runCanvas();
+    })();
+    </script>
+
     <script src="assets/js/muk-analytics.js"></script>
 </body>
 </html>
