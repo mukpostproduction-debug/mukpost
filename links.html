@@ -104,7 +104,6 @@
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "description": "Toronto-based remote and local post-production studio founded by Jackson McMurdo. Video editing, DaVinci Resolve Studio color grading, Avid Pro Tools 5.1/stereo sound design, iZotope RX dialogue cleanup, and DIT workflows for narrative films (CERBERUS, To Catch a Bear, SP!KE), music videos, and commercials (NHL Alumni Association, Griffin Poetry Prize).",
       "email": "contact@mukpost.com",
-      "telephone": "+1-647-947-6292",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -219,7 +218,6 @@
       "url": "https://mukpost.com/",
       "image": "https://mukpost.com/portfolio-assets/site-media/muk-og-share.png",
       "email": "contact@mukpost.com",
-      "telephone": "+1-647-947-6292",
       "worksFor": {
         "@id": "https://mukpost.com/#organization"
       },
@@ -397,7 +395,7 @@
             line-height: 1;
         }
         .hero-wordmark {
-            width: min(250px, 62vw);
+            width: min(132px, 34vw);
             height: auto;
             margin: 0 auto;
         }
@@ -1268,7 +1266,7 @@
         <!-- HERO -->
         <section class="hero" id="top">
             <h1>
-                <img src="brand/assets/logos/muk-wordmark_white.png" alt="Muk Post" class="hero-wordmark" width="870" height="280">
+                <img src="brand/assets/logos/muk-m_white.png" alt="Muk Post" class="hero-wordmark" width="679" height="686">
                 <span class="sr-only"> — Toronto post-production</span>
             </h1>
             <!-- PLACEHOLDER LINE: Jackson to confirm final wording -->
@@ -1281,7 +1279,7 @@
             <div class="book-top">
                 <span class="status-pill-live">
                     <span class="pulse-dot"></span>
-                    <span>Dec 7&ndash;31: 2 Final 2026 Slots Open</span>
+                    <span>Now booking 2027</span>
                 </span>
                 <span class="book-where">Estimates within 24h</span>
             </div>
@@ -1306,7 +1304,7 @@
             <div class="featured-card">
                 <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="featured-thumb" aria-label="Watch sweartogod! music video on YouTube">
                     <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg" alt="Donat Jackson - sweartogod! Music Video" width="1280" height="960" loading="lazy">
-                    <span class="status-pill-live"><span class="pulse-dot"></span><span>Out now</span></span>
+                    <span class="status-pill-live"><span class="pulse-dot"></span><span>Featured</span></span>
                     <span class="play-badge"><span><i class="fa-solid fa-play"></i></span></span>
                 </a>
                 <div class="featured-body">
@@ -1385,9 +1383,6 @@
                 <a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener noreferrer" class="link-btn">
                     <div class="btn-left"><i class="fa-brands fa-linkedin-in"></i><div class="btn-details"><span class="btn-title">LinkedIn</span><span class="btn-hint">Muk Post</span></div></div>
                 </a>
-                <a href="tel:+16479476292" class="link-btn">
-                    <div class="btn-left"><i class="fa-solid fa-phone"></i><div class="btn-details"><span class="btn-title">Call</span><span class="btn-hint">+1 (647) 947-6292</span></div></div>
-                </a>
             </div>
         </section>
 
@@ -1412,7 +1407,6 @@
                         <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                             <i class="fa-brands fa-youtube item-icon" style="color: #ff3333;"></i>
                             <span>Donat Jackson &mdash; "sweartogod!"</span>
-                            <span class="item-tag is-new">Out Now</span>
                         </a>
                         <a href="https://www.youtube.com/watch?v=m3GzM8sJ_V8" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                             <i class="fa-brands fa-youtube item-icon"></i>
@@ -1539,7 +1533,7 @@
         <footer class="links-footer">
             <div class="pipeline-badge">
                 <span class="pulse-dot"></span>
-                <span>15TB+ High-Speed SSD/HDD &bull; Ready For Projects</span>
+                <span>35TB+ High-Speed SSD/HDD &bull; Ready For Projects</span>
             </div>
             <div>&copy; 2026 <a href="https://mukpost.com">Muk Post</a>. All rights reserved.</div>
         </footer>
@@ -2069,13 +2063,13 @@
                                 const errMessage = (errData && errData.errors && errData.errors.map(err => err.message).join(', ')) ||
                                     'There was an issue dispatching your inquiry. Please email us directly at contact@mukpost.com';
                                 if (step3Error) {
-                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> &bull; <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>`;
+                                    step3Error.innerHTML = `${errMessage} &bull; <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a>`;
                                     step3Error.style.display = 'block';
                                 }
                             }
                         } catch (err) {
                             if (step3Error) {
-                                step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a> or call <a href="tel:+16479476292" style="color:#ffffff;text-decoration:underline;">+1 (647) 947-6292</a>.';
+                                step3Error.innerHTML = 'Network error. Email <a href="mailto:contact@mukpost.com?subject=Project Quote Request" style="color:#ffffff;text-decoration:underline;">contact@mukpost.com</a>.';
                                 step3Error.style.display = 'block';
                             }
                         } finally {
