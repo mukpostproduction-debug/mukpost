@@ -2012,7 +2012,7 @@
     <script>
     (function mukSandIntro() {
         // Flip to true once the Blender renders are uploaded to portfolio-assets/site-media/links-intro/
-        var USE_VIDEO_INTRO = false;
+        var USE_VIDEO_INTRO = true;
         var VIDEO_DIR = 'portfolio-assets/site-media/links-intro/';
         var SEEN_KEY = 'muk_links_intro_seen';
         var root = document.documentElement;
@@ -2045,16 +2045,22 @@
             var portrait = window.innerHeight >= window.innerWidth;
             var base = VIDEO_DIR + (portrait ? 'links-intro-portrait' : 'links-intro-landscape');
             video.poster = base + '-poster.jpg';
-            video.innerHTML =
-                '<source src="' + base + '-hevc.mov" type=\'video/mp4; codecs="hvc1"\'>' +
-                '<source src="' + base + '.webm" type="video/webm">';
+            // Pick one file up front: HEVC with alpha for Safari/iPhone, VP9 WebM with alpha elsewhere.
+            // (With <source> fallbacks, the unsupported first source fires 'error' and would trip the canvas fallback.)
+            var hevc = video.canPlayType('video/mp4; codecs="hvc1"');
+            var webm = video.canPlayType('video/webm; codecs="vp9"');
+            if (!hevc && !webm) { fallback(); return; }
+            var ua = navigator.userAgent;
+            var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+                        (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua));
+            video.src = base + ((hevc && (apple || !webm)) ? '-hevc.mov' : '.webm');
             video.style.display = 'block';
             canvas.style.display = 'none';
             if (!videoWired) {
                 videoWired = true;
                 video.addEventListener('ended', function () { finish(false); });
                 video.addEventListener('playing', function () { clearTimeout(stall); });
-                video.addEventListener('error', fallback, true);
+                video.addEventListener('error', fallback);
             }
             // Slow network: if the render hasn't started within 2.5 s, skip straight to the page
             stall = setTimeout(function () { finish(true); }, 2500);
