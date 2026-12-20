@@ -797,6 +797,9 @@
             .work-grid { grid-template-columns: repeat(4, 1fr); }
         }
 
+        .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+        .dept-social { margin-top: 0.55rem; }
+
         /* ---------- SOCIAL ICONS ---------- */
         .social-row {
             display: flex;
@@ -1376,37 +1379,44 @@
             </div>
         </section>
 
-        <!-- DEPARTMENTS: one simple button each -->
+        <!-- SERVICES: commercial finishing split by discipline, plus social -->
         <section class="block" aria-labelledby="deptHeading">
-            <h2 class="section-label" id="deptHeading"><span class="num">02</span> By department</h2>
-            <div class="link-list">
-                <a href="colour.html" class="link-btn">
+            <h2 class="section-label" id="deptHeading"><span class="num">02</span> Commercial finishing</h2>
+            <div class="dept-grid">
+                <a href="video-editing-toronto.html" class="link-btn">
                     <div class="btn-left">
-                        <i class="fa-solid fa-palette"></i>
-                        <div class="btn-details">
-                            <span class="btn-title">Colour</span>
-                            <span class="btn-hint">Stills and grades</span>
-                        </div>
+                        <i class="fa-solid fa-scissors"></i>
+                        <div class="btn-details"><span class="btn-title">Edit</span></div>
                     </div>
                     <i class="fa-solid fa-chevron-right btn-arrow"></i>
                 </a>
                 <a href="sound.html" class="link-btn">
                     <div class="btn-left">
                         <i class="fa-solid fa-wave-square"></i>
-                        <div class="btn-details">
-                            <span class="btn-title">Sound Design</span>
-                            <span class="btn-hint">Mix and stems</span>
-                        </div>
+                        <div class="btn-details"><span class="btn-title">Sound</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+                <a href="colour.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-palette"></i>
+                        <div class="btn-details"><span class="btn-title">Colour</span></div>
                     </div>
                     <i class="fa-solid fa-chevron-right btn-arrow"></i>
                 </a>
                 <a href="design.html" class="link-btn">
                     <div class="btn-left">
                         <i class="fa-solid fa-pen-nib"></i>
-                        <div class="btn-details">
-                            <span class="btn-title">Titles &amp; Design</span>
-                            <span class="btn-hint">Title sequences and covers</span>
-                        </div>
+                        <div class="btn-details"><span class="btn-title">Design</span></div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                </a>
+            </div>
+            <div class="link-list dept-social">
+                <a href="creators.html" class="link-btn">
+                    <div class="btn-left">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <div class="btn-details"><span class="btn-title">Social &amp; creator editing</span></div>
                     </div>
                     <i class="fa-solid fa-chevron-right btn-arrow"></i>
                 </a>
@@ -1438,15 +1448,6 @@
         <section class="block" aria-labelledby="moreHeading">
             <h2 class="section-label" id="moreHeading"><span class="num">04</span> More</h2>
             <div class="link-list">
-                <a href="creators.html" class="link-btn">
-                    <div class="btn-left">
-                        <i class="fa-solid fa-microphone"></i>
-                        <div class="btn-details">
-                            <span class="btn-title">Social &amp; creator editing</span>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right btn-arrow"></i>
-                </a>
                 <a href="index.html" class="link-btn">
                     <div class="btn-left">
                         <i class="fa-solid fa-globe"></i>
