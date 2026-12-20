@@ -821,9 +821,8 @@
         @media (min-width: 1024px) {
             .links-container { max-width: 1120px; padding-left: 2.5rem; padding-right: 2.5rem; }
             .book-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-            [aria-labelledby="deptHeading"] .link-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            [aria-labelledby="moreHeading"] .link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            [aria-labelledby="moreHeading"] .video-list-dropdown { grid-column: 1 / -1; }
+            [aria-labelledby="deptHeading"] .link-list,
+            [aria-labelledby="moreHeading"] .link-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (prefers-reduced-motion: reduce) {
             .social-icon, .social-icon svg { transition: color 0.2s ease; transform: none !important; }
