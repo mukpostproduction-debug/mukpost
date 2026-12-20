@@ -369,18 +369,19 @@
         }
         #intro.intro-done {
             opacity: 0;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.45s ease;
             pointer-events: none;
         }
-        /* Page content gently rises in as the sand clears */
+        /* After the sand clears, the page glides up from the bottom into place */
         html.intro-on .links-container {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translate3d(0, 55vh, 0);
         }
         html.intro-reveal .links-container {
             opacity: 1;
-            transform: none;
-            transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+            transform: translate3d(0, 0, 0);
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
+            will-change: transform;
         }
 
         /* ---------- HERO ---------- */
@@ -2035,7 +2036,7 @@
             setTimeout(function () {
                 root.classList.remove('intro-on');
                 overlay.parentNode && overlay.parentNode.removeChild(overlay);
-            }, fast ? 360 : 380);
+            }, 500);
             if (window.mukTrackEvent) { try { window.mukTrackEvent('links_intro', { event_label: fast ? 'skipped' : 'completed' }); } catch (e) {} }
         }
         overlay.addEventListener('click', function () { finish(true); });
@@ -2053,7 +2054,6 @@
                 '<source src="' + base + '.webm" type="video/webm">';
             video.style.display = 'block';
             canvas.style.display = 'none';
-            backdrop.style.display = 'none';
             video.addEventListener('ended', function () { finish(false); });
             // Slow network: if the render hasn't started within 2.5 s, skip straight to the page
             var stall = setTimeout(function () { finish(true); }, 2500);
@@ -2171,13 +2171,11 @@
                         ctx.globalAlpha = 1;
                     }
 
-                    // Wipe: dark backdrop recedes top-to-bottom behind the falling sand
+                    // Sand curtain sweeps down; the page glides up once it has cleared (see finish)
                     if (t > WIPE_START) {
                         var p = Math.min(1, (t - WIPE_START) / (WIPE_END - WIPE_START));
                         p = p * p * (3 - 2 * p); // smoothstep
                         var edge = p * H;
-                        backdrop.style.clipPath = 'inset(' + edge.toFixed(1) + 'px 0 0 0)';
-                        if (p > 0.15) root.classList.add('intro-reveal');
                         // spawn dust along the edge
                         var spawn = Math.min(EXTRA - eCount, W < 700 ? 9 : 14);
                         for (var q = 0; q < spawn; q++, eCount++) {
