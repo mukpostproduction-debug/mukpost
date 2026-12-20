@@ -409,7 +409,7 @@
             line-height: 1.35;
             text-wrap: balance;
         }
-        .hero-tagline .accent { color: var(--mp-salmon); }
+        .hero-tagline .accent { color: var(--mp-indigo-ui); }
         .hero-meta {
             margin-top: 0.85rem;
             font-family: var(--font-mono);
@@ -487,13 +487,13 @@
             border: 1px solid #ffffff;
             box-shadow: 0 6px 28px rgba(255, 255, 255, 0.14);
         }
-        .btn-book:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(248, 166, 149, 0.28); }
+        .btn-book:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(139, 144, 232, 0.28); }
         .btn-email {
             background: transparent;
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.28);
         }
-        .btn-email:hover { border-color: var(--mp-salmon); color: var(--mp-salmon); }
+        .btn-email:hover { border-color: var(--mp-indigo-ui); color: var(--mp-indigo-ui); }
         .btn-sub {
             display: block;
             font-family: var(--font);
@@ -525,7 +525,7 @@
             height: 1px;
             background: var(--border);
         }
-        .section-label .num { color: var(--mp-salmon); }
+        .section-label .num { color: var(--mp-indigo-ui); }
 
         /* ---------- FEATURED WORK ---------- */
         .featured-card {
@@ -597,7 +597,7 @@
             text-decoration: none;
             transition: border-color 0.2s ease, color 0.2s ease;
         }
-        .chip:hover { border-color: var(--mp-salmon); color: #fff; }
+        .chip:hover { border-color: var(--mp-indigo-ui); color: #fff; }
         .chip .fa-youtube { color: #ff3333; }
         .work-links {
             display: grid;
@@ -2287,8 +2287,8 @@
                         // soft glow line on the edge
                         if (p < 1) {
                             var grad = ctx.createLinearGradient(0, edge - 24, 0, edge + 2);
-                            grad.addColorStop(0, 'rgba(248,166,149,0)');
-                            grad.addColorStop(1, 'rgba(248,166,149,0.22)');
+                            grad.addColorStop(0, 'rgba(139,144,232,0)');
+                            grad.addColorStop(1, 'rgba(139,144,232,0.22)');
                             ctx.fillStyle = grad;
                             ctx.fillRect(0, edge - 24, W, 26);
                         }
