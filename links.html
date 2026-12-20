@@ -421,21 +421,13 @@
 
         /* ---------- BOOK WORK ---------- */
         .book {
-            background: linear-gradient(180deg, #121218 0%, #0c0c10 100%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.35rem 1.35rem !important;
+            background: none;
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0;
+            padding: 1.75rem 0 0 !important;
             position: relative;
             overflow: hidden;
-        }
-        .book::before {
-            content: "";
-            position: absolute;
-            inset: -40% -20% auto auto;
-            width: 70%;
-            height: 120%;
-            background: radial-gradient(closest-side, rgba(139, 144, 232, 0.16), transparent);
-            pointer-events: none;
         }
         .book > * { position: relative; z-index: 1; }
         .book-top {
@@ -446,29 +438,6 @@
             gap: 0.5rem;
             margin-bottom: 1rem;
         }
-        .status-pill-live {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.3rem 0.75rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.38);
-            border-radius: var(--radius-full);
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            font-weight: 700;
-            color: var(--accent-emerald);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .pulse-dot {
-            width: 7px; height: 7px;
-            border-radius: 50%;
-            background: var(--accent-emerald);
-            box-shadow: 0 0 8px var(--accent-emerald);
-            animation: mukPulse 2s ease-in-out infinite;
-        }
-        @keyframes mukPulse { 50% { opacity: 0.35; } }
         .book-where {
             font-family: var(--font-mono);
             font-size: 0.64rem;
@@ -478,10 +447,13 @@
             text-transform: uppercase;
         }
         .book h2 {
-            font-size: clamp(1.5rem, 6.4vw, 1.9rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin: 0 0 0.55rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin: 0 0 1rem;
         }
         .book-desc {
             font-size: 0.9rem;
@@ -576,14 +548,6 @@
             transition: transform 0.6s var(--ease-out);
         }
         .featured-thumb:hover img { transform: scale(1.03); }
-        .featured-thumb .status-pill-live {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
         .play-badge {
             position: absolute;
             inset: 0;
@@ -758,11 +722,6 @@
             color: var(--text-dim);
             white-space: nowrap;
         }
-        .item-tag.is-new {
-            color: var(--accent-emerald);
-            border-color: rgba(16, 185, 129, 0.3);
-            background: rgba(16, 185, 129, 0.1);
-        }
 
         /* ---------- FOOTER ---------- */
         .links-footer {
@@ -784,7 +743,6 @@
             text-transform: uppercase;
             color: var(--text-dim);
         }
-        .pipeline-badge .pulse-dot { width: 6px; height: 6px; }
 
         /* ---------- STICKY MOBILE BOOK BUTTON ---------- */
         .sticky-book {
@@ -810,7 +768,7 @@
 
         @media (min-width: 769px) {
             .hero { padding-top: 5.5rem !important; }
-            .book { padding: 2rem 2rem 1.8rem !important; }
+            .book { padding: 2rem 0 0 !important; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1275,15 +1233,7 @@
 
         <!-- BOOK WORK (primary goal of the page) -->
         <section class="book" id="book" aria-labelledby="bookHeading">
-            <div class="book-top">
-                <span class="status-pill-live">
-                    <span class="pulse-dot"></span>
-                    <span>Now booking 2027</span>
-                </span>
-                <span class="book-where">Estimates within 24h</span>
-            </div>
-            <h2 id="bookHeading">Start a project with Muk Post.</h2>
-            <p class="book-desc">Edit, colour and sound design under one roof.</p>
+            <h2 id="bookHeading">Booking 2027 &middot; Estimates within 24h</h2>
             <div class="book-actions" id="bookActions">
                 <!-- Opens the 3-step inquiry checklist (dialog below). Without JS it falls back to email. -->
                 <a href="mailto:contact@mukpost.com?subject=Project%20booking" class="btn-book" data-inquiry data-cta="book_work_main">
@@ -1303,7 +1253,6 @@
             <div class="featured-card">
                 <a href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener noreferrer" class="featured-thumb" aria-label="Watch sweartogod! music video on YouTube">
                     <img src="portfolio-assets/thumbs/donatjackson-sweartogod-thumb.jpg" alt="Donat Jackson - sweartogod! Music Video" width="1280" height="960" loading="lazy">
-                    <span class="status-pill-live"><span class="pulse-dot"></span><span>Featured</span></span>
                     <span class="play-badge"><span><i class="fa-solid fa-play"></i></span></span>
                 </a>
                 <div class="featured-body">
@@ -1531,7 +1480,6 @@
         <!-- FOOTER -->
         <footer class="links-footer">
             <div class="pipeline-badge">
-                <span class="pulse-dot"></span>
                 <span>35TB+ High-Speed SSD/HDD &bull; Ready For Projects</span>
             </div>
             <div>&copy; 2026 <a href="https://mukpost.com">Muk Post</a>. All rights reserved.</div>
