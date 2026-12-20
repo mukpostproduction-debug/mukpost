@@ -824,7 +824,7 @@
         @media (min-width: 1024px) {
             .links-container { max-width: 1120px; padding-left: 2.5rem; padding-right: 2.5rem; }
             .book-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-            [aria-labelledby="deptHeading"] .link-list,
+            .dept-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
             [aria-labelledby="moreHeading"] .link-list { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
         }
         @media (prefers-reduced-motion: reduce) {
