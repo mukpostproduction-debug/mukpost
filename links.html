@@ -1296,7 +1296,7 @@
          Placeholder = canvas particles. Final Blender render plugs in via USE_VIDEO_INTRO below. -->
     <div id="intro" aria-hidden="true">
         <div id="introBackdrop"></div>
-        <video id="introVideo" muted playsinline preload="none"></video>
+        <video id="introVideo" muted playsinline webkit-playsinline preload="auto"></video>
         <canvas id="introCanvas"></canvas>
         <button type="button" id="introSkip" tabindex="-1">Tap to skip</button>
     </div>
@@ -2045,31 +2045,33 @@
             var portrait = window.innerHeight >= window.innerWidth;
             var base = VIDEO_DIR + (portrait ? 'links-intro-portrait' : 'links-intro-landscape');
             video.poster = base + '-poster.jpg';
-            // Pick one file up front: HEVC with alpha for Safari/iPhone, VP9 WebM with alpha elsewhere.
-            // (With <source> fallbacks, the unsupported first source fires 'error' and would trip the canvas fallback.)
-            var hevc = video.canPlayType('video/mp4; codecs="hvc1"');
-            var webm = video.canPlayType('video/webm; codecs="vp9"');
-            if (!hevc && !webm) { fallback(); return; }
-            var ua = navigator.userAgent;
-            var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
-                        (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua));
-            video.src = base + ((hevc && (apple || !webm)) ? '-hevc.mov' : '.webm');
+            // One opaque H.264 MP4 (sand on #0a0a0a) plays on every phone, iPhone included.
+            // The page stays behind a dark backdrop during the intro, so the render needs no alpha.
+            video.muted = true;
+            video.setAttribute('playsinline', '');
+            video.setAttribute('webkit-playsinline', '');
+            if (!video.canPlayType('video/mp4; codecs="avc1.640029"') && !video.canPlayType('video/mp4')) { fallback('no-mp4'); return; }
+            video.src = base + '.mp4';
             video.style.display = 'block';
             canvas.style.display = 'none';
             if (!videoWired) {
                 videoWired = true;
                 video.addEventListener('ended', function () { finish(false); });
                 video.addEventListener('playing', function () { clearTimeout(stall); });
-                video.addEventListener('error', fallback);
+                video.addEventListener('error', function () { fallback('error-' + (video.error ? video.error.code : '?')); });
             }
-            // Slow network: if the render hasn't started within 2.5 s, skip straight to the page
-            stall = setTimeout(function () { finish(true); }, 2500);
+            // Slow network: the poster (intact M) shows while it loads; if it hasn't started within 4 s, open the page
+            stall = setTimeout(function () { finish(true); }, 4000);
             delete video.dataset.failed;
             video.load();
             var p = video.play();
-            if (p && p.catch) p.catch(fallback);
-            function fallback() {
+            if (p && p.catch) p.catch(function (e) {
+                if (e && e.name === 'AbortError') return; // interrupted by a reload of the source, not a failure
+                fallback('play-' + (e && e.name));
+            });
+            function fallback(reason) {
                 if (finished || video.dataset.failed) return;
+                if (window.mukTrackEvent) { try { window.mukTrackEvent('links_intro', { event_label: 'video_fallback_' + reason }); } catch (e) {} }
                 video.dataset.failed = '1';
                 video.style.display = 'none';
                 canvas.style.display = '';
@@ -2203,7 +2205,7 @@
             overlay.classList.remove('intro-done');
             root.classList.remove('intro-reveal');
             root.classList.add('intro-on');
-            safety = setTimeout(function () { finish(true); }, 8000);
+            safety = setTimeout(function () { finish(true); }, 10000);
             if (USE_VIDEO_INTRO) playVideo(); else runCanvas();
         }
 
