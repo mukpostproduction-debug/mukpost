@@ -39,7 +39,7 @@
   - **Kai Banks** — *"Maze"* (Title Design)
   - **Callum Sheehan** & **AKUA** (*"RTR"*)
 - **Commercial, Corporate & Broadcast Clients:**
-  - **Stella Artois x Netflix (*Emily in Paris* — Soho Fan House, NYC)** (Prod. Plot) — **9.7M+ verified views & 58.9K likes** across 4 live `@stellaartois` Reels (Editing, On-Set DIT across 122 RED UHD ProRes clips with xxHash128 checksums, overnight DaVinci Resolve Studio 21.2 editorial, Rec.709-A social colour, and -14.0 LUFS EBU R128 mix). Case study: `https://mukpost.com/stella-artois.html`
+  - **Stella Artois x Netflix (*Emily in Paris* — Soho Fan House, NYC)** (Prod. [Plot](https://madebyplot.com) / `@madebyplot`) — **9.7M+ verified views & 58.9K likes** across 4 live `@stellaartois` Reels (Editing, On-Set DIT across 122 RED UHD ProRes clips with xxHash128 checksums, overnight DaVinci Resolve Studio 21.2 editorial, Rec.709-A social colour, and -14.0 LUFS EBU R128 mix). Case study: `https://mukpost.com/stella-artois.html`
   - **NHL Alumni Association**
   - **Griffin Poetry Prize**
   - **Kingsley Management / South Point Hotel**
