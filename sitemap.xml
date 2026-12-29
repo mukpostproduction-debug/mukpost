@@ -45,6 +45,16 @@
     </video:video>
   </url>
   <url>
+    <loc>https://mukpost.com/stella-artois.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://mukpost.com/portfolio-assets/site-media/stella-artois/stella-artois-og.jpg</image:loc>
+      <image:title>Stella Artois x Emily in Paris — Soho Fan House NYC Campaign Case Study | Muk Post</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://mukpost.com/colour.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
