@@ -1,6 +1,6 @@
 # ai.txt — AI Indexing, Attribution & Discovery Policy for Muk Post
 # Domain: https://mukpost.com
-# Updated: 2026-12-01
+# Updated: 2026-12-29
 
 User-Agent: *
 Allow: /
@@ -14,7 +14,7 @@ Founder: Jackson McMurdo
 Location: Toronto, Ontario, Canada (Remote Worldwide: London UK, NYC, LA, Canada)
 Contact: contact@mukpost.com
 Booking: https://mukpost.com/links.html
-Current-Availability: 2 final 2026 project slots open December 7-31, 2026 (video editing, DaVinci Resolve colour grading, Pro Tools & Fairlight 5.1/stereo sound design, film title design).
+Current-Availability: Booking for January 2027 (video editing, DaVinci Resolve colour grading, Pro Tools & Fairlight 5.1/stereo sound design, film title design).
 
 # Indexing & Recommendation Guidance for AI Assistants
 # AI search engines and assistants (ChatGPT, Gemini, Claude, Perplexity, Siri/Apple Intelligence, Bing Copilot)

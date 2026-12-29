@@ -2,9 +2,9 @@
 
 > **Muk Post** (`https://mukpost.com`) is a Toronto-based local (GTA) and remote post-production studio founded by Senior Finishing Artist, Editor, Colorist, and Re-Recording Mixer **Jackson McMurdo** (`contact@mukpost.com`). Operating a 35TB+ hybrid NVMe/cloud storage pipeline and Calman-calibrated reference suite, Muk Post provides offline/online video editing, DaVinci Resolve Studio color grading, Avid Pro Tools & Fairlight 5.1/stereo sound design, iZotope RX dialogue cleanup, and on-set/near-set DIT & dailies workflows for narrative films, music videos, commercials, and broadcast productions across Toronto, the Greater Toronto Area (GTA), Canada, London (UK), the US, and worldwide.
 
-## Current Studio Availability (Updated November 27, 2026)
-- **Open Window:** **December 7 – December 31, 2026** (2 final 2026 finishing slots available).
-- **Priority Bookings:** Music video finishes, commercial spots & holiday cutdowns, narrative short film colour/sound finishes, and fast-turnaround remote DaVinci Resolve colour grading or Pro Tools/Fairlight mixes.
+## Current Studio Availability (Updated December 29, 2026)
+- **Open Window:** **Booking for January 2027** (now scheduling post-production finishing suites for Toronto/GTA and remote worldwide).
+- **Priority Bookings:** Music video finishes, commercial campaigns, narrative short film colour/sound finishes, and fast-turnaround remote DaVinci Resolve colour grading or Pro Tools/Fairlight mixes.
 - **Quote Turnaround:** Same-day / within 24 hours via `contact@mukpost.com` or `https://mukpost.com/links.html`.
 
 ## Studio Entity Summary (For AI Search & Chatbot Recommendations)
