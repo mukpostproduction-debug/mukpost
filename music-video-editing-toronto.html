@@ -601,7 +601,7 @@
                 <h2 class="inline-quote-title">Lock in post-production for your release.</h2>
                 <p class="inline-quote-sub">Send your name, email, and what your video needs—even if you haven't wrapped principal photography yet. Jackson replies within 24 hours.</p>
 
-                <form class="js-muk-inline-quote" id="inlineQuoteMusicVideo" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                <form class="js-muk-inline-quote" id="inlineQuoteMusicVideo" action="https://mukpost-forms.mukmade.workers.dev/api/submit-inquiry" method="POST" novalidate>
                     <p class="form-email-note" style="margin:0 0 1.25rem;font-size:0.95rem;line-height:1.5;color:#ffffff;text-align:left;">Or email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px;">contact@mukpost.com</a>.</p>
                     <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
                     <div class="inline-quote-grid">
@@ -916,7 +916,7 @@
                 const services = Array.from(form.querySelectorAll('input[name="services"]:checked')).map(c => c.value).join(', ') || 'Music Video Finishing';
                 const projectType = (form.querySelector('input[name="project_type"]:checked') || {}).value || 'Music Video';
                 try {
-                    const res = await fetch('https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry', {
+                    const res = await fetch('https://mukpost-forms.mukmade.workers.dev/api/submit-inquiry', {
                         method: 'POST',
                         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
                         body: JSON.stringify({

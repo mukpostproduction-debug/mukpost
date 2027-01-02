@@ -1504,7 +1504,7 @@
                         <h2 class="inline-quote-title">Have a UK commercial, music video, or film ready for post?</h2>
                         <p class="inline-quote-sub">Share your contact details for a fast flat-rate estimate with overnight GMT turnaround.</p>
 
-                        <form class="js-muk-inline-quote" id="inlineQuoteLondonPost" action="https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry" method="POST" novalidate>
+                        <form class="js-muk-inline-quote" id="inlineQuoteLondonPost" action="https://mukpost-forms.mukmade.workers.dev/api/submit-inquiry" method="POST" novalidate>
                             <p class="form-email-note" style="margin:0 0 1.25rem;font-size:0.95rem;line-height:1.5;color:#ffffff;text-align:left;">Or email <a href="mailto:contact@mukpost.com" style="color:#ffffff;text-decoration:underline;text-underline-offset:3px;">contact@mukpost.com</a>.</p>
                             <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
                             <div class="inline-quote-grid">
@@ -2088,7 +2088,7 @@
                         if (step3Error) step3Error.style.display = 'none';
 
                         try {
-                            const response = await fetch('https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry', {
+                            const response = await fetch('https://mukpost-forms.mukmade.workers.dev/api/submit-inquiry', {
                                 method: 'POST',
                                 headers: {
                                     'Accept': 'application/json',
