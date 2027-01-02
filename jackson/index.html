@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jackson McMurdo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://mukpost.com/jackson/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jackson McMurdo">
+<meta property="og:description" content="Post-production and websites, based in Toronto.">
+<meta property="og:url" content="https://mukpost.com/jackson/">
+<meta property="og:image" content="https://mukpost.com/jackson/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Jackson McMurdo, Toronto. Film portfolio, Muk Post, Muk Made and recent work.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b4999">
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* set by the still on screen, see "stills" in the script */
+  --wall:#0b4999;--ink:#98cdfe;--bar:#070322;--bartext:#98cdfe;--accent:#98cdfe;--onaccent:#070322;
+  --pole:34px;      /* centre of the pole from the left edge */
+  --text:96px;      /* where the words start */
+}
+@property --wall{syntax:"<color>";inherits:true;initial-value:#0b4999}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#98cdfe}
+@property --bar{syntax:"<color>";inherits:true;initial-value:#070322}
+@property --bartext{syntax:"<color>";inherits:true;initial-value:#98cdfe}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#98cdfe}
+@property --onaccent{syntax:"<color>";inherits:true;initial-value:#070322}
+@media(prefers-reduced-motion:no-preference){:root{transition:--wall .8s,--ink .8s,--bar .8s,--bartext .8s,--accent .8s,--onaccent .8s}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wall);color:var(--ink);font:500 16px/1.4 Hanken,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;background:var(--accent);color:var(--onaccent)}
+
+.page{display:flex;flex-direction:column;container-type:inline-size}
+.left,.right{display:contents}
+
+header{padding:22px 20px 0}
+h1{font:800 22.5cqw/.84 Anybody,Hanken,sans-serif;letter-spacing:-.02em;margin-left:-.03em}
+h1 span{display:block;width:max-content;white-space:nowrap}
+h1 .a{font-stretch:86.5%}
+h1 .b{font-stretch:76%}
+header p{font-size:min(17px,4.3cqw);line-height:1.35;margin-top:14px;text-wrap:balance}
+
+/* every set of links hangs off its own pole */
+.set{position:relative;padding:22px 0 30px}
+.set svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.set ul{list-style:none;padding:0;position:relative}
+.set li{padding-left:var(--text)}
+.row{display:block;padding:15px 20px 11px 0}
+.row b{display:block;font:750 27px/1.05 Anybody,Hanken,sans-serif;font-stretch:92%;letter-spacing:-.01em}
+.row small{display:block;font-size:15px;margin-top:4px}
+.watch .row b{font-size:21px}
+
+.film{position:relative;background:var(--bar);color:var(--bartext)}
+.film a{display:block}
+.film a:focus-visible{outline-offset:-6px;outline-color:var(--accent);background:var(--bar);color:var(--bartext)}
+.stills{position:relative;aspect-ratio:3/2;overflow:hidden}
+.stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.stills img.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .stills img{transition:opacity .8s,transform 7s linear}
+  .stills img.on{transform:scale(1.05)}
+}
+.cap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 20px}
+.cap b{display:block;font:750 22px/1.05 Anybody,Hanken,sans-serif;font-stretch:92%}
+.cap small{display:block;font-size:14px;line-height:1.3;margin-top:3px}
+.cap i{font-style:normal;font-weight:700;background:var(--accent);color:var(--onaccent);padding:10px 16px;white-space:nowrap}
+.strip{display:flex;height:32px}
+.strip button{flex:1;border:0;padding:0;min-width:0;cursor:pointer;background:var(--c);border-radius:0;transition:flex-grow .5s}
+.strip button[aria-current=true]{flex-grow:2.6}
+.strip button:focus-visible{outline:3px solid var(--bartext);outline-offset:-5px}
+.strip #hold{flex:0 0 48px;background:var(--bar);color:var(--bartext);display:grid;place-items:center}
+.strip svg{width:14px;height:14px;fill:currentColor}
+
+.social li{padding-top:13px;padding-right:12px}
+.social h2{font:600 15px/1.2 Hanken,sans-serif}
+.social p{display:flex;flex-wrap:wrap;column-gap:18px;margin-right:-8px}
+.social a{font:700 17px/44px Anybody,Hanken,sans-serif;font-stretch:86%;min-width:44px}
+.social{padding-bottom:56px}
+
+svg .wood{fill:var(--ink)}
+svg .grain{stroke:var(--wall);stroke-width:1;fill:none;stroke-linecap:round}
+svg .wire{stroke:var(--ink);stroke-width:1.6;fill:none}
+
+@media(hover:hover){.social a:hover{background:var(--accent);color:var(--onaccent)}}
+
+@media(min-width:900px){
+  :root{--pole:84px;--text:176px}
+  .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);container-type:normal;min-height:100vh}
+  .left{display:block;position:sticky;z-index:1;top:0;align-self:start;container-type:inline-size;padding-bottom:24px}
+  .right{display:block;padding-top:24px}
+  header{padding:30px 0 0 40px}
+  h1{font-size:min(22.2cqw,24vh)}
+  header p{font-size:19px;margin-top:20px}
+  .stills{aspect-ratio:auto;height:max(240px,calc(100vh - 37.3cqw - 232px))}
+  .cap{padding:12px 20px 12px 40px}
+  .row b{font-size:38px}.row small{font-size:17px}.watch .row b{font-size:28px}
+  .row{padding:20px 32px 14px 0}
+}
+</style>
+<noscript><style>.set li{border-bottom:2px solid}</style></noscript>
+</head>
+<body>
+<main class="page">
+  <div class="left">
+    <section class="film" aria-label="Recent work">
+      <a id="work" href="https://www.instagram.com/reel/DhgjTm7Rff5/" target="_blank" rel="noopener">
+        <div class="stills"><img class="on" src="ear-blue.jpg" alt="" width="1200" height="800"></div>
+        <div class="cap"><span><b>ear, “Real Life”</b><small>Live in Toronto. Flashing lights</small></span><i>Watch</i></div>
+      </a>
+      <div class="strip"></div>
+    </section>
+    <header>
+      <h1><span class="a">Jackson</span><span class="b">McMurdo</span></h1>
+      <p>Post-production and websites, based in Toronto.</p>
+    </header>
+  </div>
+  <div class="right">
+    <nav class="set" aria-label="Main links">
+      <ul>
+        <li><a class="row" href="https://pylonpictures.com/roster/jackson-mcmurdo.html" target="_blank" rel="noopener"><b>Pylon Pictures</b><small>Portfolio. Filmmaker &amp; Post-Production</small></a></li>
+        <li><a class="row" href="https://mukpost.com" target="_blank" rel="noopener"><b>Muk Post</b><small>Edit. Colour. Sound Design.</small></a></li>
+        <li><a class="row" href="https://mukmade.com" target="_blank" rel="noopener"><b>Muk Made</b><small>Websites and tools for small businesses</small></a></li>
+      </ul>
+    </nav>
+    <nav class="set watch" aria-label="More to watch">
+      <ul>
+        <li><a class="row" href="https://www.instagram.com/reel/DhgjTm7Rff5/" target="_blank" rel="noopener"><b>ear, “Real Life”</b><small>Shot, cut, graded, VFX and sound by me. Flashing lights</small></a></li>
+        <li><a class="row" href="https://www.youtube.com/watch?v=a3y5_lFqbsE" target="_blank" rel="noopener"><b>sweartogod!</b><small>Donat Jackson. Edit, colour and titles</small></a></li>
+        <li><a class="row" href="https://youtu.be/WLd4CU83VUE" target="_blank" rel="noopener"><b>A Pylon in a Pear Tree</b><small>Pylon Pictures’ Christmas special</small></a></li>
+      </ul>
+    </nav>
+    <nav class="set social" aria-label="Socials and email">
+      <ul>
+        <li><h2>Me</h2><p><a href="https://www.linkedin.com/in/jackson-mcmurdo-8907aa198" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:contact@mukpost.com">contact@mukpost.com</a></p></li>
+        <li><h2>Muk Post</h2><p><a href="https://www.instagram.com/muk.post/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@MukPost" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.net/@muk.post" target="_blank" rel="noopener">Threads</a><a href="https://www.linkedin.com/company/muk-post/home/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/muk_post" target="_blank" rel="noopener">X</a></p></li>
+        <li><h2>Pylon Pictures</h2><p><a href="https://www.instagram.com/pylonpictures/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Pylon-Pictures" target="_blank" rel="noopener">YouTube</a></p></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const NS = 'http://www.w3.org/2000/svg';
+  const make = (parent, tag, attrs) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return parent.appendChild(e);
+  };
+  const wires = [];
+
+  // An insulator: three stacked discs on a pin.
+  const insulator = (g, x, y, s) => {
+    for (const [dy, w, h] of [[-4, 9, 4], [-9, 11, 4], [-14, 7, 5]])
+      make(g, 'rect', {class: 'wood', x: x - w * s / 2, y: y + dy * s, width: w * s, height: h * s, rx: 2 * s});
+  };
+
+  const draw = set => {
+    const box = set.getBoundingClientRect();
+    const css = getComputedStyle(document.documentElement);
+    const px = parseFloat(css.getPropertyValue('--pole')), tx = parseFloat(css.getPropertyValue('--text'));
+    const s = tx > 120 ? 1.35 : 1, W = box.width, H = box.height;
+    set.querySelector('svg')?.remove();
+    const svg = make(set, 'svg', {'aria-hidden': 'true'});
+    set.prepend(svg);
+    const lis = [...set.querySelectorAll('li')];
+    const top = 4, arm = top + 24 * s, half = (tx > 120 ? 62 : 32);
+
+    // pole, two arms, braces
+    make(svg, 'path', {class: 'wood', d: `M${px - 5 * s} ${top + 3}q${5 * s} -6 ${10 * s} 0L${px + 6 * s} ${H + (set.matches(':last-child') ? 0 : 12)}H${px - 6 * s}Z`});
+    for (const y of [arm, arm + 26 * s]) {
+      make(svg, 'rect', {class: 'wood', x: px - half, y, width: half * 2, height: 6 * s});
+      make(svg, 'path', {class: 'wire', d: `M${px - half * .6} ${y + 5 * s}L${px} ${y + 20 * s}L${px + half * .6} ${y + 5 * s}`});
+    }
+    let g = '';
+    for (let y = arm + 54 * s, i = 0; y < H - 20; y += 23, i++) g += `M${px + [-2, 2, 0, 3, -3][i % 5] * s} ${y}v${9 + (i * 7) % 13}`;
+    make(svg, 'path', {class: 'grain', d: g});
+
+    // one insulator and one wire for each link; the longest drop hangs nearest the pole
+    lis.forEach((li, i) => {
+      const upper = i === 0;
+      const ax = px + half * (upper ? .88 : i === 1 ? .72 : .4);
+      const ay = (upper ? arm : arm + 26 * s);
+      insulator(svg, ax, ay, s);
+      insulator(svg, 2 * px - ax, ay, s);
+      make(svg, 'path', {class: 'wire', d: `M${2 * px - ax} ${ay - 9 * s}Q${px - half - 6} ${ay + 40} ${-8} ${ay + 46 + i * 9}`});
+      const r = li.getBoundingClientRect();
+      const ry = r.bottom - box.top, x0 = ax, y0 = ay - 9 * s, drop = ry - y0;
+      const path = make(svg, 'path', {class: 'wire'});
+      const wire = {li, d: 0, v: 0, shape: d =>
+        `M${x0} ${y0}C${x0 + 3 * s + i * 2} ${y0 + drop * .62} ${tx - 26 * s} ${ry + d * .3} ${tx - 4} ${ry + d * .6}S${W * .72} ${ry + 9 + d * 1.5} ${W + 4} ${ry - 5}`};
+      wire.path = path;
+      path.setAttribute('d', wire.shape(0));
+      wires.push(wire);
+    });
+  };
+
+  // a plucked wire: a damped spring, and the words ride on it
+  let running = false, last = 0;
+  const tick = now => {
+    const dt = Math.min((now - last) / 1000, .03); last = now;
+    let busy = false;
+    for (const w of wires) {
+      if (!w.d && !w.v) continue;
+      w.v += (-620 * w.d - 5.5 * w.v) * dt;
+      w.d += w.v * dt;
+      if (Math.abs(w.d) < .08 && Math.abs(w.v) < 2) w.d = w.v = 0; else busy = true;
+      w.path.setAttribute('d', w.shape(w.d));
+      w.li.style.transform = w.d ? `translateY(${(w.d * .7).toFixed(2)}px)` : '';
+    }
+    running = busy;
+    if (busy) requestAnimationFrame(tick);
+  };
+  const pluck = (w, force) => {
+    if (still.matches || !w) return;
+    w.v += force;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+  };
+
+  const sets = [...document.querySelectorAll('.set')];
+  const drawAll = () => { wires.length = 0; sets.forEach(s => { s.querySelectorAll('li').forEach(l => l.style.transform = ''); draw(s); }); };
+  drawAll();
+  let width = innerWidth;
+  const resized = new ResizeObserver(() => drawAll());
+  resized.observe(document.querySelector('.right .set') );
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; drawAll(); } });
+  document.fonts?.ready.then(drawAll);
+
+  const find = e => wires.find(w => w.li.contains(e.target));
+  for (const ul of document.querySelectorAll('.set ul')) {
+    ul.addEventListener('pointerdown', e => pluck(find(e), 190));
+    ul.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('a') && !e.relatedTarget?.closest?.('a')) pluck(find(e), 120); });
+    ul.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) pluck(find(e), 120); });
+  }
+  // once, on arrival: the first three wires settle
+  document.fonts?.ready.then(() => [0, 1, 2].forEach(i => setTimeout(() => pluck(wires[i], 170), 250 + i * 130)));
+
+  // the stills. Every colour is a colour from that still:
+  // page, words and wires, caption bar, caption words, button, button words
+  const ear = ['https://www.instagram.com/reel/DhgjTm7Rff5/', 'ear, “Real Life”', 'Live in Toronto. Flashing lights'];
+  const swear = ['https://www.youtube.com/watch?v=a3y5_lFqbsE', 'sweartogod!', 'Donat Jackson. Edit, colour and titles'];
+  const pear = ['https://youtu.be/WLd4CU83VUE', 'A Pylon in a Pear Tree', 'Pylon Pictures’ Christmas special'];
+  const stills = [
+    ['ear-blue', ear, '#0b4999', '#98cdfe', '#070322', '#98cdfe', '#98cdfe', '#070322'],
+    ['ear-red', ear, '#82010d', '#f4a21c', '#150008', '#f4a21c', '#f4a21c', '#150008'],
+    ['ear-amber', ear, '#d2956f', '#421609', '#421609', '#fcecde', '#fbdab9', '#421609'],
+    ['ear-violet', ear, '#c96ead', '#22010a', '#22010a', '#f9cde4', '#ffeac7', '#22010a'],
+    ['swear-house', swear, '#e1e1e3', '#293223', '#293223', '#f1f0ee', '#caaca4', '#141414'],
+    ['swear-flame', swear, '#494b49', '#fbe99e', '#131210', '#fbe99e', '#f8b96f', '#131210'],
+    ['pear', pear, '#344d1f', '#e7e2e6', '#0c161c', '#e7e2e6', '#a00e09', '#e7e2e6']
+  ];
+  const names = ['--wall', '--ink', '--bar', '--bartext', '--accent', '--onaccent'];
+  const work = document.getElementById('work'), frame = work.querySelector('.stills'), strip = document.querySelector('.strip');
+  const imgs = stills.map(([file], i) => {
+    if (!i) return frame.firstElementChild;
+    const m = new Image(1200, 800); m.alt = ''; m.dataset.src = file + '.jpg';
+    return frame.appendChild(m);
+  });
+  const loadAll = () => imgs.forEach(m => { if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } });
+  let now = 0, held = still.matches, onscreen = true, timer;
+
+  const show = async i => {
+    const [, [href, title, line], ...colours] = stills[i];
+    now = i;
+    loadAll();
+    try { await imgs[i].decode(); } catch {}
+    if (now !== i) return;
+    imgs.forEach((m, k) => m.classList.toggle('on', k === i));
+    names.forEach((n, k) => document.documentElement.style.setProperty(n, colours[k]));
+    document.querySelector('meta[name=theme-color]').content = colours[0];
+    work.href = href;
+    work.querySelector('b').textContent = title;
+    work.querySelector('small').textContent = line;
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+  };
+  const queue = () => {
+    clearTimeout(timer);
+    if (held || !onscreen || document.hidden) return;
+    timer = setTimeout(async () => { await show((now + 1) % stills.length); queue(); }, 5000);
+  };
+
+  const dots = stills.map(([, [, title], colour], i) => {
+    const b = document.createElement('button');
+    b.style.setProperty('--c', colour);
+    b.setAttribute('aria-label', `Still ${i + 1}, ${title}`);
+    b.addEventListener('click', () => { setHeld(true); show(i); });
+    return strip.appendChild(b);
+  });
+  const hold = document.createElement('button');
+  hold.id = 'hold';
+  strip.appendChild(hold);
+  const setHeld = v => {
+    held = v;
+    hold.setAttribute('aria-label', held ? 'Play the stills' : 'Pause the stills');
+    hold.innerHTML = held ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0l12 7-12 7z"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg>';
+    queue();
+  };
+  hold.addEventListener('click', () => { setHeld(!held); if (!held) show((now + 1) % stills.length); });
+
+  new IntersectionObserver(([e]) => { onscreen = e.isIntersecting; queue(); }, {threshold: .2}).observe(frame);
+  document.addEventListener('visibilitychange', queue);
+  dots[0].setAttribute('aria-current', true);
+  setHeld(held);
+  if (document.readyState === 'complete') loadAll(); else addEventListener('load', loadAll);
+}
+</script>
+</body>
+</html>
