@@ -14,7 +14,7 @@
 <meta name="description" content="Jackson McMurdo, Toronto. Film portfolio, Muk Post, Muk Made and recent work.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#0b4999">
+<meta name="theme-color" content="#82010d">
 <style>
 @font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -22,16 +22,16 @@
 :root{
   color-scheme:light;
   /* set by the still on screen, see "stills" in the script */
-  --wall:#0b4999;--ink:#98cdfe;--bar:#070322;--bartext:#98cdfe;--accent:#98cdfe;--onaccent:#070322;
+  --wall:#82010d;--ink:#f4a21c;--bar:#150008;--bartext:#f4a21c;--accent:#f4a21c;--onaccent:#150008;
   --pole:34px;      /* centre of the pole from the left edge */
   --text:96px;      /* where the words start */
 }
-@property --wall{syntax:"<color>";inherits:true;initial-value:#0b4999}
-@property --ink{syntax:"<color>";inherits:true;initial-value:#98cdfe}
-@property --bar{syntax:"<color>";inherits:true;initial-value:#070322}
-@property --bartext{syntax:"<color>";inherits:true;initial-value:#98cdfe}
-@property --accent{syntax:"<color>";inherits:true;initial-value:#98cdfe}
-@property --onaccent{syntax:"<color>";inherits:true;initial-value:#070322}
+@property --wall{syntax:"<color>";inherits:true;initial-value:#82010d}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#f4a21c}
+@property --bar{syntax:"<color>";inherits:true;initial-value:#150008}
+@property --bartext{syntax:"<color>";inherits:true;initial-value:#f4a21c}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#f4a21c}
+@property --onaccent{syntax:"<color>";inherits:true;initial-value:#150008}
 @media(prefers-reduced-motion:no-preference){:root{transition:--wall .8s,--ink .8s,--bar .8s,--bartext .8s,--accent .8s,--onaccent .8s}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--wall);color:var(--ink);font:500 16px/1.4 Hanken,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -69,6 +69,7 @@ header p{font-size:min(17px,4.3cqw);line-height:1.35;margin-top:14px;text-wrap:b
   .stills img.on{transform:scale(1.05)}
 }
 .cap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 20px}
+.cap{min-height:64px}@media(max-width:370px){.cap{min-height:88px}}
 .cap b{display:block;font:750 22px/1.05 Anybody,Hanken,sans-serif;font-stretch:92%}
 .cap small{display:block;font-size:14px;line-height:1.3;margin-top:3px}
 .cap i{font-style:normal;font-weight:700;background:var(--accent);color:var(--onaccent);padding:10px 16px;white-space:nowrap}
@@ -110,9 +111,9 @@ svg .wire{stroke:var(--ink);stroke-width:1.6;fill:none}
 <body>
 <main class="page">
   <div class="left">
-    <section class="film" aria-label="Recent work">
+    <section class="film" aria-label="Selected shots">
       <a id="work" href="https://www.instagram.com/reel/DhgjTm7Rff5/" target="_blank" rel="noopener">
-        <div class="stills"><img class="on" src="ear-blue.jpg" alt="" width="1200" height="800"></div>
+        <div class="stills"><img class="on" src="ear-red.jpg" alt="" width="1200" height="800"></div>
         <div class="cap"><span><b>ear, “Real Life”</b><small>Live in Toronto. Flashing lights</small></span><i>Watch</i></div>
       </a>
       <div class="strip"></div>
@@ -245,17 +246,17 @@ svg .wire{stroke:var(--ink);stroke-width:1.6;fill:none}
 
   // the stills. Every colour is a colour from that still:
   // page, words and wires, caption bar, caption words, button, button words
-  const ear = ['https://www.instagram.com/reel/DhgjTm7Rff5/', 'ear, “Real Life”', 'Live in Toronto. Flashing lights'];
-  const swear = ['https://www.youtube.com/watch?v=a3y5_lFqbsE', 'sweartogod!', 'Donat Jackson. Edit, colour and titles'];
-  const pear = ['https://youtu.be/WLd4CU83VUE', 'A Pylon in a Pear Tree', 'Pylon Pictures’ Christmas special'];
   const stills = [
-    ['ear-blue', ear, '#0b4999', '#98cdfe', '#070322', '#98cdfe', '#98cdfe', '#070322'],
-    ['ear-red', ear, '#82010d', '#f4a21c', '#150008', '#f4a21c', '#f4a21c', '#150008'],
-    ['ear-amber', ear, '#d2956f', '#421609', '#421609', '#fcecde', '#fbdab9', '#421609'],
-    ['ear-violet', ear, '#c96ead', '#22010a', '#22010a', '#f9cde4', '#ffeac7', '#22010a'],
-    ['swear-house', swear, '#e1e1e3', '#293223', '#293223', '#f1f0ee', '#caaca4', '#141414'],
-    ['swear-flame', swear, '#494b49', '#fbe99e', '#131210', '#fbe99e', '#f8b96f', '#131210'],
-    ['pear', pear, '#344d1f', '#e7e2e6', '#0c161c', '#e7e2e6', '#a00e09', '#e7e2e6']
+    ['ear-red', ['https://www.instagram.com/reel/DhgjTm7Rff5/', 'ear, “Real Life”', 'Live in Toronto. Flashing lights'], '#82010d', '#f4a21c', '#150008', '#f4a21c', '#f4a21c', '#150008'],
+    ['mkgee', ['https://pylonpictures.com/roster/jackson-mcmurdo.html#/mkgee-live', 'Mk.gee live', 'Shot, cut, graded. Flashing lights'], '#9fc8ca', '#06070c', '#05060b', '#d3e5e7', '#c7dfe1', '#06070c'],
+    ['needmoretime-fence', ['https://www.youtube.com/watch?v=m3GzM8sJ_V8', 'needmoretime!', 'Donat Jackson. Colour and titles'], '#cfb63f', '#010101', '#010101', '#cfb63f', '#f37006', '#010101'],
+    ['chanel-beads', ['https://pylonpictures.com/roster/jackson-mcmurdo.html#/chanel-beads-live', 'Chanel Beads live', 'Shot, cut and graded'], '#b5b5b5', '#0d0d0d', '#0d0d0d', '#c7c7c7', '#c7c7c7', '#0d0d0d'],
+    ['spike', ['https://pylonpictures.com/roster/jackson-mcmurdo.html#/spike', 'SP!KE', 'Dir. Maya Chariandy. I shot and cut it'], '#d1c3b6', '#220001', '#220001', '#f4e6dd', '#762416', '#f4e6dd'],
+    ['needmoretime-room', ['https://www.youtube.com/watch?v=m3GzM8sJ_V8', 'needmoretime!', 'Donat Jackson. Colour and titles'], '#1f6378', '#edefea', '#141d24', '#c4bfb9', '#b52525', '#f1f7eb'],
+    ['glaive', ['https://pylonpictures.com/roster/jackson-mcmurdo.html#/glaive-live', 'Glaive live', 'Shot, cut, graded. Flashing lights'], '#0a0a0a', '#c4c4c4', '#000000', '#c4c4c4', '#c4c4c4', '#0a0a0a'],
+    ['360', ['https://www.youtube.com/watch?v=CKdqD851gQ0', 'insyt., “360°”', 'Colour, co-edit and titles'], '#2d5111', '#f1eccf', '#0b190a', '#d7dcb4', '#f0870a', '#0a1205'],
+    ['jam', ['https://pylonpictures.com/roster/jackson-mcmurdo.html#/between-friends-jam', 'JAM!', 'Between Friends. Flashing lights'], '#5c354a', '#e9dee4', '#130a0f', '#cdbcc4', '#cda1b2', '#130a0f'],
+    ['beer-league', ['https://www.youtube.com/watch?v=zOgTcW_rOoQ', 'Beer League', 'Lady Marge. Colour and titles'], '#162b48', '#dcd1cb', '#0b1013', '#dcd1cb', '#8f2e37', '#dcd1cb']
   ];
   const names = ['--wall', '--ink', '--bar', '--bartext', '--accent', '--onaccent'];
   const work = document.getElementById('work'), frame = work.querySelector('.stills'), strip = document.querySelector('.strip');
@@ -284,7 +285,7 @@ svg .wire{stroke:var(--ink);stroke-width:1.6;fill:none}
   const queue = () => {
     clearTimeout(timer);
     if (held || !onscreen || document.hidden) return;
-    timer = setTimeout(async () => { await show((now + 1) % stills.length); queue(); }, 5000);
+    timer = setTimeout(async () => { await show((now + 1) % stills.length); queue(); }, 4000);
   };
 
   const dots = stills.map(([, [, title], colour], i) => {
