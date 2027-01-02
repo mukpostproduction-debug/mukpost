@@ -405,81 +405,93 @@
 
         /* HERO & OPENING ANIMATIONS */
         .hero {
-            min-height: 84vh;
+            position: relative;
+            min-height: min(100svh, 980px);
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            justify-content: flex-end;
+            padding: 0;
             border-bottom: none;
-            padding: 120px 2rem 60px;
+            overflow: hidden;
+            background: #000000;
         }
 
-        /* HERO LOGO ANIMATION STAGE */
-        .hero-m-stage {
+        .hero-footage {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-footage video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 38%;
+            display: block;
+        }
+
+        .hero-footage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.72) 32%, rgba(10, 10, 10, 0) 68%);
+            pointer-events: none;
+        }
+
+        .hero-copy {
             position: relative;
-            width: clamp(210px, 32vw, 320px);
-            aspect-ratio: 1 / 1;
-            margin: 0 auto 2.2rem;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 2rem 4rem;
+            padding-top: 120px;
+            padding-bottom: 56px;
+        }
+
+        .hero-credit {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            user-select: none;
-            background: transparent;
+            gap: 0.9rem;
+            text-align: right;
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: #d6d6d6;
+            min-width: 250px;
+            justify-content: flex-end;
         }
 
-        .hero-m-video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+        .hero-credit strong {
             display: block;
-            background: transparent;
-            border: none;
-            outline: none;
-            mix-blend-mode: lighten; /* Eliminates black background & TV-range pedestal without brightening #0a0a0a */
-            transition: transform 0.4s var(--ease-out), opacity 0.3s ease;
+            color: #ffffff;
+            font-weight: 600;
         }
 
-        .hero-m-static {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.4s var(--ease-out);
+        .hero-pause {
+            order: 2;
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            background: rgba(10, 10, 10, 0.5);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .hero-m-stage.settled .hero-m-static {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .hero-m-stage.settled .hero-m-video {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .hero-m-stage:hover .hero-m-video,
-        .hero-m-stage:hover .hero-m-static {
-            transform: scale(1.025);
-        }
+        .hero-pause:hover { border-color: #ffffff; }
 
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(2.2rem, 4.4vw, 3.5rem);
-            line-height: 1.1;
+            font-size: clamp(2.1rem, 4.4vw, 4rem);
+            line-height: 1.06;
             letter-spacing: -0.03em;
             color: #ffffff;
             font-weight: 800;
-            max-width: 880px;
-            margin: 0 auto 1rem;
-            opacity: 1;
-            transform: none;
+            max-width: 17ch;
+            margin: 0 0 1rem;
             text-wrap: balance;
         }
 
@@ -487,15 +499,15 @@
             font-size: clamp(0.98rem, 1.6vw, 1.12rem);
             line-height: 1.6;
             color: var(--text-secondary);
-            max-width: 740px;
-            margin: 0 auto 1.85rem;
+            max-width: 60ch;
+            margin: 0 0 1.6rem;
             opacity: 1;
         }
 
         .hero-cta-row {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             flex-wrap: wrap;
             gap: 0.9rem;
             margin-bottom: 0.35rem;
@@ -1981,8 +1993,18 @@
 
         /* MOBILE RESPONSIVENESS OVERRIDES */
         @media (max-width: 768px) {
-            .hero { min-height: auto; padding: 105px 1.2rem 45px; }
-            .hero-m-stage { width: clamp(170px, 55vw, 240px); margin-bottom: 1.6rem; }
+            .hero { min-height: auto; padding-top: 72px; background: var(--bg); }
+            .hero-footage { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+            .hero-footage video { object-position: center; }
+            .hero-footage::after { display: none; }
+            .hero-copy { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 0; padding-bottom: 40px; }
+            .hero-credit { order: -1; text-align: left; justify-content: space-between; min-width: 0; padding: 0.75rem 0 1.1rem; }
+            .hero h1 { max-width: none; font-size: clamp(1.75rem, 7.6vw, 2.4rem); }
+            .hero-copy > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+            .hero-cta-row { order: 1; width: 100%; margin: 0.4rem 0 1.4rem; gap: 0.6rem; }
+            .hero-subhead { order: 2; margin-bottom: 0; }
+            .hero-availability-pill { order: 3; }
+            .hero-cta-row > a { flex: 1 1 100%; }
             .work-cat { margin-bottom: 4.5rem; }
             .studio-btn { width: 100%; justify-content: center; }
             .tech-stack-label { border-right: none; width: 100%; margin-bottom: 0.5rem; }
@@ -1994,9 +2016,36 @@
             .works-catalog-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
         }
 
-        @media (max-width: 375px) {
-            .hero h1 { letter-spacing: 0.25em; font-size: 0.68rem; }
+        /* AGENCY JOBS */
+        .agency-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.8vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            color: #ffffff;
+            margin: 0 0 1rem;
         }
+        .agency-lede { font-size: 1.05rem; line-height: 1.65; color: var(--text-secondary); max-width: 58ch; margin: 0 0 3.5rem; }
+        .agency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+        .agency-grid h3 { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0 0 1.25rem; }
+        .agency-steps, .agency-jobs { list-style: none; margin: 0; padding: 0; }
+        .agency-steps { counter-reset: step; }
+        .agency-steps li { counter-increment: step; position: relative; padding: 0 0 1.5rem 2.6rem; color: var(--text-secondary); font-size: 0.98rem; line-height: 1.6; }
+        .agency-steps li::before { content: counter(step); position: absolute; left: 0; top: -0.12rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #ffffff; }
+        .agency-steps strong { display: block; color: #ffffff; font-weight: 600; }
+        .agency-jobs li { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--border-hover); line-height: 1.5; font-size: 0.98rem; }
+        .agency-jobs li:last-child { border-bottom: 1px solid var(--border-hover); }
+        .agency-jobs a { color: #ffffff; text-decoration: underline; text-decoration-color: var(--border-active); text-underline-offset: 4px; }
+        .agency-jobs a:hover { text-decoration-color: #ffffff; }
+        .agency-jobs span { color: var(--text-secondary); }
+        @media (max-width: 768px) {
+            .agency-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .agency-jobs li { grid-template-columns: 1fr; gap: 0.15rem; }
+        }
+        .agency-quote { margin: 4rem 0 0; max-width: 46ch; }
+        .agency-quote blockquote { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.3; color: #ffffff; }
+        .agency-quote figcaption { color: var(--text-secondary); font-size: 0.95rem; }
 
         .storage-btn-interactive {
             cursor: pointer;
@@ -2118,26 +2167,31 @@
 
     <main id="main">
         <!-- HERO -->
-        <section class="hero container">
-            <div class="hero-m-stage" id="heroMStage" title="Muk Post · Click to replay animation">
-                <video id="heroMVideo" 
-                       class="hero-m-video"
-                       poster="portfolio-assets/logos/muk-m_white_landed.png" 
-                       autoplay muted playsinline preload="metadata">
-                    <source src="portfolio-assets/videos/muk_m_logo_white_land_web.mp4" type="video/mp4">
+        <section class="hero" aria-label="Muk Post">
+            <div class="hero-footage">
+                <video id="heroFootage" poster="portfolio-assets/thumbs/home-hero-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Short clips from projects finished at Muk Post">
+                    <source src="portfolio-assets/videos/home-hero-phone.mp4" type="video/mp4" media="(max-width: 768px)">
+                    <source src="portfolio-assets/videos/home-hero.mp4" type="video/mp4">
                 </video>
-                <img src="portfolio-assets/logos/muk-m_white_landed.png" alt="Muk Post M mark" class="hero-m-static" id="heroMStatic" width="720" height="720">
             </div>
-            <h1>Video editing, colour grading, and sound post in Toronto.</h1>
-            <p class="hero-subhead">Offline/online editorial, DaVinci Resolve Studio colour, and Pro Tools 5.1 mixing for commercials, music videos, and narrative film — locally in Toronto and remotely worldwide.</p>
-            <div class="hero-cta-row">
-                <a href="#contact" class="hero-cta-primary">Request a Project Quote &rarr;</a>
-                <a href="#work" class="hero-cta-secondary">Watch Showreels</a>
+            <div class="hero-copy container">
+                <div>
+                    <h1>Video editing, colour grading, and sound post in Toronto.</h1>
+                    <p class="hero-subhead">Offline and online editorial, DaVinci Resolve Studio colour, and Pro Tools 5.1 mixing for commercials, music videos, and narrative film. In Toronto and remotely worldwide.</p>
+                    <div class="hero-cta-row">
+                        <a href="#contact" class="hero-cta-primary">Request a Project Quote</a>
+                        <a href="#work" class="hero-cta-secondary">Watch Showreels</a>
+                    </div>
+                    <button type="button" class="hero-availability-pill" onclick="openInquiryModal()" data-inquiry>
+                        <span class="hero-availability-dot" aria-hidden="true"></span>
+                        <span>Booking for January 2027 &middot; 3-Step Spec Estimator &#8599;</span>
+                    </button>
+                </div>
+                <div class="hero-credit">
+                    <button type="button" class="hero-pause" id="heroPause" aria-label="Pause footage"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path id="heroPauseIcon" d="M3 1h3v12H3zM8 1h3v12H8z"/></svg></button>
+                    <span><strong id="heroCreditTitle">Donat Jackson, &ldquo;needmoretime!&rdquo;</strong><span id="heroCreditRole">Edit, colour, VFX, sound, titles</span></span>
+                </div>
             </div>
-            <button type="button" class="hero-availability-pill" onclick="openInquiryModal()" data-inquiry>
-                <span class="hero-availability-dot" aria-hidden="true"></span>
-                <span>Booking for January 2027 &middot; 3-Step Spec Estimator &#8599;</span>
-            </button>
         </section>
 
 
@@ -2320,6 +2374,57 @@
                             </div>
                             <div class="work-card-title">Stella Artois &times; Emily in Paris</div>
                             <div class="work-meta">Commercial Campaign &bull; Soho Fan House, NYC &bull; Prod. Plot &bull; 4 Live Reels</div>
+                        </div>
+                    </a>
+
+                    <!-- Active Worldwide - The Robbery -->
+                    <a href="colour.html#robbery-project" class="work-video-card" data-category="colour sound" style="text-decoration:none;color:inherit;">
+                        <div class="work-thumb-wrap">
+                            <img src="stills-activeworldwide-robbery/Still_Robbery_39.jpg" alt="Active Worldwide, The Robbery, graded still" loading="lazy" decoding="async" width="1280" height="960">
+                            <div class="work-play-btn"><i class="fa-solid fa-images"></i></div>
+                            <span class="work-duration">Commercial &middot; Stills</span>
+                        </div>
+                        <div class="work-card-info">
+                            <div class="work-card-top">
+                                <span class="work-role-tag">Colour &bull; Sound</span>
+                                <span class="work-year">2026</span>
+                            </div>
+                            <div class="work-card-title">Active Worldwide, "The Robbery"</div>
+                            <div class="work-meta">Commercial &bull; Directed by Mason Cline</div>
+                        </div>
+                    </a>
+
+                    <!-- Active Worldwide - It's Never Enough -->
+                    <a href="colour.html#neverenough-project" class="work-video-card" data-category="colour sound design" style="text-decoration:none;color:inherit;">
+                        <div class="work-thumb-wrap">
+                            <img src="stills-activeworldwide-never-enough/Still_NeverEnough_12.jpg" alt="Active Worldwide, It&rsquo;s Never Enough, graded still" loading="lazy" decoding="async" width="1280" height="960">
+                            <div class="work-play-btn"><i class="fa-solid fa-images"></i></div>
+                            <span class="work-duration">Commercial &middot; Stills</span>
+                        </div>
+                        <div class="work-card-info">
+                            <div class="work-card-top">
+                                <span class="work-role-tag">Colour &bull; Sound &bull; VFX</span>
+                                <span class="work-year">2026</span>
+                            </div>
+                            <div class="work-card-title">Active Worldwide, "It&rsquo;s Never Enough"</div>
+                            <div class="work-meta">Commercial &bull; Directed by Mason Cline &bull; DoP Dario Butera</div>
+                        </div>
+                    </a>
+
+                    <!-- Care402 -->
+                    <a href="colour.html#care402-project" class="work-video-card" data-category="colour" style="text-decoration:none;color:inherit;">
+                        <div class="work-thumb-wrap">
+                            <img src="stills-care402/Still_Care402_03.jpg" alt="Care402 commercial, graded still" loading="lazy" decoding="async" width="1080" height="1080">
+                            <div class="work-play-btn"><i class="fa-solid fa-images"></i></div>
+                            <span class="work-duration">Commercial &middot; Stills</span>
+                        </div>
+                        <div class="work-card-info">
+                            <div class="work-card-top">
+                                <span class="work-role-tag">Colour</span>
+                                <span class="work-year">2026</span>
+                            </div>
+                            <div class="work-card-title">Care402</div>
+                            <div class="work-meta">Commercial &bull; Directed by Declan McKenna</div>
                         </div>
                     </a>
 
@@ -2528,6 +2633,37 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- AGENCY JOBS -->
+        <section id="agencies" class="container">
+            <h2 class="agency-title">How agency jobs run.</h2>
+            <p class="agency-lede">Hand over the whole finish, or just the part you need covered. Either way, Jackson McMurdo is your contact from the first call to the last file.</p>
+            <div class="agency-grid">
+                <div>
+                    <h3>From brief to master</h3>
+                    <ol class="agency-steps">
+                        <li><strong>Quote</strong>Send the brief or a rough cut. An itemized quote comes back within 24 hours.</li>
+                        <li><strong>Work</strong>Jackson McMurdo runs the job, and you talk to Jackson directly.</li>
+                        <li><strong>Review</strong>Every version goes up on Frame.io. Your notes land on the exact frame.</li>
+                        <li><strong>Delivery</strong>Masters, social formats and separate sound stems, built to your spec.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>What clients handed over</h3>
+                    <ul class="agency-jobs">
+                        <li><a href="stella-artois.html">Stella Artois &times; Emily in Paris, for Plot</a><span>Edit, DIT, social finish</span></li>
+                        <li><a href="colour.html#robbery-project">Active Worldwide, &ldquo;The Robbery&rdquo;</a><span>Colour and sound</span></li>
+                        <li><a href="colour.html#neverenough-project">Active Worldwide, &ldquo;It&rsquo;s Never Enough&rdquo;</a><span>Colour, sound and VFX</span></li>
+                        <li><a href="colour.html#care402-project">Care402</a><span>Colour</span></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- CLIENT QUOTE: stays hidden until there is a real, approved quote. Remove "hidden" and fill in both lines. -->
+            <figure class="agency-quote" id="clientQuote" hidden>
+                <blockquote></blockquote>
+                <figcaption></figcaption>
+            </figure>
         </section>
 
         <!-- CAPABILITIES & WORKFLOW -->
@@ -3219,55 +3355,53 @@
         });
 
         // ==========================================================================
-        // HERO M LOGO ANIMATION (Plays once on load, sits permanently on White M)
+        // HERO FOOTAGE: credit line follows the cut, pause button, reduced motion
         // ==========================================================================
-        (function initHeroLogoAnimation() {
-            const stage = document.getElementById('heroMStage');
-            const video = document.getElementById('heroMVideo');
+        (function initHeroFootage() {
+            const video = document.getElementById('heroFootage');
+            const btn = document.getElementById('heroPause');
+            const title = document.getElementById('heroCreditTitle');
+            const role = document.getElementById('heroCreditRole');
+            if (!video || !btn || !title || !role) return;
 
-            if (!stage || !video) return;
-
-            function settleOnWhite() {
-                stage.classList.add('settled');
+            const nmt = ['Donat Jackson, \u201cneedmoretime!\u201d', 'Edit, colour, VFX, sound, titles'];
+            const insyt = ['insyt. \u201c360\u00b0\u201d', 'Co-edit, colour, titles, sound'];
+            const marge = ['Lady Marge, \u201cBeer League\u201d', 'Colour, live audio, titles'];
+            const cues = [
+                [0, nmt], [2.208, insyt], [3.792, marge],
+                [6, ['ear, \u201cReal Life\u201d', 'Edit, colour, VFX, sound']],
+                [7.083, insyt],
+                [9.292, ['Donat Jackson, \u201csweartogod!\u201d', 'Edit, colour, titles']],
+                [10.875, nmt],
+                [12.875, ['Last Night, 16mm short film', 'Edit, colour, sound']],
+                [14.958, marge], [16.958, nmt]
+            ];
+            let current = -1;
+            function tick() {
+                let i = 0;
+                while (i + 1 < cues.length && video.currentTime >= cues[i + 1][0] - 0.02) i++;
+                if (i !== current) {
+                    current = i;
+                    title.textContent = cues[i][1][0];
+                    role.textContent = cues[i][1][1];
+                }
+                if (!video.paused) requestAnimationFrame(tick);
             }
-
+            function paint() {
+                btn.setAttribute('aria-label', video.paused ? 'Play footage' : 'Pause footage');
+                document.getElementById('heroPauseIcon').setAttribute('d', video.paused ? 'M3 1l10 6-10 6z' : 'M3 1h3v12H3zM8 1h3v12H8z');
+            }
+            video.addEventListener('play', () => { paint(); tick(); });
+            video.addEventListener('pause', paint);
+            btn.addEventListener('click', () => { video.paused ? video.play().catch(() => {}) : video.pause(); });
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                video.removeAttribute('autoplay');
                 video.pause();
-                settleOnWhite();
             } else {
-                const skipBlackLeadIn = () => {
-                    if (video.currentTime < 0.68) {
-                        try { video.currentTime = 0.68; } catch (_) {}
-                    }
-                };
-                if (video.readyState >= 1) skipBlackLeadIn();
-                else video.addEventListener('loadedmetadata', skipBlackLeadIn, { once: true });
-
-                // Once the video finishes playing through, lock onto the crisp White M
-                video.addEventListener('ended', settleOnWhite);
-
-                video.addEventListener('timeupdate', () => {
-                    // When reached the final White M hold
-                    if (video.currentTime >= 3.65) {
-                        settleOnWhite();
-                    }
-                });
-
-                // If browser blocks autoplay or Low Power Mode stalls on black frame 0, settle on crisp White M stencil
-                video.play().catch(() => {
-                    settleOnWhite();
-                });
-                setTimeout(() => {
-                    if (video.paused || video.currentTime < 0.72) settleOnWhite();
-                }, 1400);
+                video.play().catch(() => {});
             }
-
-            // Replay animation on click
-            stage.addEventListener('click', () => {
-                stage.classList.remove('settled');
-                try { video.currentTime = 0.68; } catch (_) { video.currentTime = 0; }
-                video.play().catch(e => { settleOnWhite(); });
-            });
+            paint();
+            if (!video.paused) tick();
         })();
     </script>
 
@@ -3417,7 +3551,6 @@
                     <div class="inquiry-field-group">
                         <label class="inquiry-label" for="inquiryBudget">Target Budget <small>(CAD / USD)</small></label>
                         <select id="inquiryBudget" name="budget" class="inquiry-select">
-                            <option value="Free Trial Pilot ($0 / 3 Free Clips)">Free Trial Pilot ($0 / 3 Free Clips)</option>
                             <option value="Under $1,500">Under $1,500</option>
                             <option value="$1,500 – $3,500" selected>$1,500 &ndash; $3,500</option>
                             <option value="$3,500 – $7,500">$3,500 &ndash; $7,500</option>
@@ -3592,48 +3725,10 @@
                     });
                 });
 
-                // URL Query & Hash parameter auto-population for Free Trial & Campaigns
-                function checkUrlParams() {
-                    const urlParams = new URLSearchParams(window.location.search);
-                    const hash = window.location.hash.toLowerCase();
-                    const isTrial = urlParams.get('trial') === 'free' || urlParams.get('trial') === 'true' || urlParams.get('ref') === 'free' || hash.includes('trial');
-
-                    if (hash === '#inquiry' || isTrial) {
-                        setTimeout(() => {
-                            window.openInquiryModal();
-                            if (isTrial) {
-                                // Pre-configure for Free Trial Pilot
-                                const otherRadio = form.querySelector('input[name="project_type"][value="Custom / Turnkey Post"]');
-                                if (otherRadio) otherRadio.checked = true;
-
-                                const editCb = form.querySelector('input[name="services"][value="Offline Editing"]');
-                                const motionCb = form.querySelector('input[name="services"][value="Motion & Titling"]');
-                                const colourCb = form.querySelector('input[name="services"][value="Colour Grading"]');
-                                const audioCb = form.querySelector('input[name="services"][value="Sound Design & Mix"]');
-                                if (editCb) editCb.checked = true;
-                                if (motionCb) motionCb.checked = true;
-                                if (colourCb) colourCb.checked = true;
-                                if (audioCb) audioCb.checked = true;
-
-                                const budgetSelect = document.getElementById('inquiryBudget');
-                                if (budgetSelect) {
-                                    budgetSelect.value = "Free Trial Pilot ($0 / 3 Free Clips)";
-                                }
-
-                                const runtimeInput = document.getElementById('inquiryRuntime');
-                                if (runtimeInput && !runtimeInput.value) {
-                                    runtimeInput.value = "3 Free Vertical Clips (9:16) from 1 Longform Episode";
-                                }
-
-                                const detailsInput = document.getElementById('inquiryDetails');
-                                if (detailsInput && !detailsInput.value) {
-                                    detailsInput.value = "[FREE TRIAL PILOT — 3 CLIPS]\nYouTube Video Link / Drive Link: \nKey takeaway / favorite timestamp (optional): ";
-                                }
-                            }
-                        }, 400);
-                    }
+                // Open the estimator directly from a #inquiry link
+                if (window.location.hash.toLowerCase() === '#inquiry') {
+                    setTimeout(() => window.openInquiryModal(), 400);
                 }
-                checkUrlParams();
 
                 // Step 1 -> Step 2
                 if (step1Next) {
@@ -3721,10 +3816,7 @@
 
                         const projectDetails = detailsInput ? detailsInput.value.trim() : '';
 
-                        const isTrialPilot = budget.includes('Free Trial') || projectDetails.includes('FREE TRIAL');
-                        const emailSubject = isTrialPilot
-                            ? `[FREE TRIAL PILOT — 3 CLIPS] ${nameVal} (@${instagram || 'creator'})`
-                            : `[Muk Post Quote Request] ${projectType} — ${nameVal} (${services})`;
+                        const emailSubject = `[Muk Post Quote Request] ${projectType} — ${nameVal} (${services})`;
 
                         const attr = window.mukGetAttribution ? window.mukGetAttribution() : {};
                         const payload = {
