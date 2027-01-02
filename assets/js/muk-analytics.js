@@ -17,7 +17,7 @@
   var TEAM_KEY = 'muk_team_exclude';
   var FIRST_TOUCH_KEY = 'muk_first_touch_v1';
   var TEAM_COOKIE = 'muk_team_exclude=1; Path=/; Max-Age=315360000; SameSite=Lax';
-  var MUK_INTAKE_ENDPOINT = 'https://mukpost-intake.jackson-1eb.workers.dev/api/submit-inquiry';
+  var MUK_INTAKE_ENDPOINT = 'https://mukpost-forms.mukmade.workers.dev/api/submit-inquiry';
   window.MUK_INTAKE_ENDPOINT = MUK_INTAKE_ENDPOINT;
 
   function hasTeamUrlParam() {
