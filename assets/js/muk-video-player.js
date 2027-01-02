@@ -9,7 +9,7 @@
   if (window.__MUK_PLAYER_BOOTED) return;
   window.__MUK_PLAYER_BOOTED = true;
 
-  var STREAM_BASE = 'https://mukpost-intake.jackson-1eb.workers.dev/stream/';
+  var STREAM_BASE = 'https://mukpost-forms.mukmade.workers.dev/stream/';
 
   // Available stream tiers per portfolio slug (preset defaults to 720p for fast start)
   var STREAM_CATALOG = {
