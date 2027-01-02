@@ -2043,9 +2043,11 @@
             .agency-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .agency-jobs li { grid-template-columns: 1fr; gap: 0.15rem; }
         }
-        .agency-quote { margin: 4rem 0 0; max-width: 46ch; }
+        .agency-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); margin-top: 4rem; }
+        .agency-quote { margin: 0; max-width: 680px; }
         .agency-quote blockquote { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.3; color: #ffffff; }
         .agency-quote figcaption { color: var(--text-secondary); font-size: 0.95rem; }
+        .agency-quote figcaption strong { color: #ffffff; font-weight: 600; }
 
         .storage-btn-interactive {
             cursor: pointer;
@@ -2659,11 +2661,13 @@
                     </ul>
                 </div>
             </div>
-            <!-- CLIENT QUOTE: stays hidden until there is a real, approved quote. Remove "hidden" and fill in both lines. -->
-            <figure class="agency-quote" id="clientQuote" hidden>
-                <blockquote></blockquote>
-                <figcaption></figcaption>
-            </figure>
+            <!-- CLIENT QUOTES: word for word from Google reviews, each one okayed by Jackson. Add the next <figure> beside this one. -->
+            <div class="agency-quotes">
+                <figure class="agency-quote">
+                    <blockquote>&ldquo;my go to post house, always hits timeline and super easy to work with.&rdquo;</blockquote>
+                    <figcaption><strong>Mason Cline</strong>, director. Google review</figcaption>
+                </figure>
+            </div>
         </section>
 
         <!-- CAPABILITIES & WORKFLOW -->
